@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Home } from './pages/Home'
+import { Kiosk } from './pages/Kiosk'
 import { Placeholder } from './pages/Placeholder'
 import { restaurantNav, superadminNav } from './shells/nav'
 import { Shell } from './shells/Shell'
@@ -16,6 +17,7 @@ export function App() {
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="*" element={<Placeholder />} />
       </Route>
+      <Route path="/kiosk/kds" element={<Kiosk />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

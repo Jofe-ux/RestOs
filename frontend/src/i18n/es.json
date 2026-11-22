@@ -54,6 +54,30 @@
     "phase0": "Fase 0: base multi-tenant. Las pantallas funcionales llegan en las fases siguientes.",
     "pickShell": "Elige un panel",
     "restaurant": "Panel del restaurante",
-    "superadmin": "Superadministración"
+    "superadmin": "Superadministración",
+    "openMenu": "Abrir menú"
+  },
+  "connectivity": {
+    "offline": {
+      "title": "Sin conexión",
+      "hint": "Se conserva lo que ya está cargado. Cobrar, anular y abrir caja requieren conexión."
+    },
+    "syncing": {
+      "title": "Sincronizando…",
+      "hint": "{{count}} acciones pendientes de respuesta del servidor."
+    }
+  },
+  "pin": {
+    "clear": "Borrar",
+    "backspace": "Borrar último dígito",
+    "entered": "{{count}} de {{total}} dígitos"
+  },
+  "approval": {
+    "required": "Autorización requerida",
+    "cancel": "Cancelar",
+    "hint": "Un supervisor con permiso debe ingresar su PIN personal. El servidor lo verifica."
+  },
+  "kiosk": {
+    "kds": "Pantalla de cocina (modo quiosco)"
   }
 }

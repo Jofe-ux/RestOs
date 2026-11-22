@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { brand } from '../brand'
 import { BackendStatus } from '../components/BackendStatus'
+import { ConnectivityBanner } from '../components/ConnectivityBanner'
 import { Icon } from '../components/ui'
 import type { NavGroup } from './nav'
 
@@ -12,18 +14,23 @@ interface ShellProps {
 
 /**
  * Shell único por tipo de panel (A-11): sidebar agrupado + cabecera. El del restaurante es claro y el de
- * superadmin oscuro, como en los diseños de Stitch. Las entradas se ocultarán por permiso en la fase 2.
+ * superadmin oscuro, como en los diseños de Stitch. En pantallas menores a `lg` el menú es un cajón
+ * que se abre con el botón de la cabecera. Las entradas se ocultarán por permiso en la fase 2.
  */
 export function Shell({ groups, variant }: ShellProps) {
   const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
   const dark = variant === 'superadmin'
   const subtitle = dark ? t('shell.superadminSubtitle') : t('shell.restaurantSubtitle')
   return (
     <div className="min-h-screen bg-background text-on-surface" data-shell={variant}>
+      {open && <div className="fixed inset-0 z-40 bg-[#0F172A]/40 lg:hidden" data-testid="scrim" onClick={() => setOpen(false)} />}
       <aside
-        className={`fixed left-0 top-0 z-50 flex h-screen w-72 flex-col justify-between overflow-y-auto shadow-[0_1px_8px_rgba(0,0,0,0.04)] ${
-          dark ? 'bg-inverse-surface text-inverse-on-surface' : 'bg-surface-container-lowest'
-        }`}
+        id="main-menu"
+        data-open={open}
+        className={`fixed left-0 top-0 z-50 flex h-screen w-72 flex-col justify-between overflow-y-auto shadow-[0_1px_8px_rgba(0,0,0,0.04)] transition-transform duration-200 lg:translate-x-0 ${
+          open ? 'translate-x-0' : '-translate-x-full'
+        } ${dark ? 'bg-inverse-surface text-inverse-on-surface' : 'bg-surface-container-lowest'}`}
       >
         <div className="flex flex-col">
           <div className="flex h-16 shrink-0 items-center gap-3 px-6">
@@ -47,8 +54,9 @@ export function Shell({ groups, variant }: ShellProps) {
                     to={item.path}
                     data-permission={item.permission}
                     data-module={item.module}
+                    onClick={() => setOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center gap-3 rounded-lg px-3 py-2 transition-colors ${
+                      `flex min-h-[44px] items-center gap-3 rounded-lg px-3 py-2 transition-colors ${
                         isActive
                           ? 'bg-primary-container font-bold text-on-primary-container'
                           : dark
@@ -73,14 +81,25 @@ export function Shell({ groups, variant }: ShellProps) {
           <span className="text-label-sm opacity-70">{brand.version}</span>
         </div>
       </aside>
-      <div className="pl-72">
-        <header className="fixed left-72 right-0 top-0 z-40 flex h-16 items-center justify-between bg-surface-container-lowest/80 px-8 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl">
-          <div className="flex items-center gap-4">
+      <div className="lg:pl-72">
+        <header className="fixed left-0 right-0 top-0 z-30 flex h-16 items-center justify-between bg-surface-container-lowest/80 px-4 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl lg:left-72 lg:px-8">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label={t('shell.openMenu')}
+              aria-controls="main-menu"
+              aria-expanded={open}
+              onClick={() => setOpen((v) => !v)}
+              className="flex h-11 w-11 items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container lg:hidden"
+            >
+              <Icon name="menu" className="text-[24px]" />
+            </button>
             <span className="text-headline-sm">{brand.name}</span>
           </div>
           <BackendStatus />
         </header>
-        <main className="min-h-screen px-8 pb-8 pt-24">
+        <main className="min-h-screen px-4 pb-8 pt-20 lg:px-8 lg:pt-24">
+          <ConnectivityBanner />
           <Outlet />
         </main>
       </div>
