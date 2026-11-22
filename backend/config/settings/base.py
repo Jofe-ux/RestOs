@@ -1,0 +1,136 @@
+"""Configuración base de RestoOS (monolito modular).
+
+Dos alias de base de datos hablan con la MISMA base PostgreSQL pero con roles distintos
+(docs/MODELO_MULTI_TENANT.md §4):
+
+* ``default``  -> restoos_app      (sujeto a RLS; peticiones de tenant)
+* ``platform`` -> restoos_platform (solo tablas de plataforma)
+
+Una operación lógica nunca abarca ambos alias en la misma transacción.
+"""
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+
+def env(name: str, default: str | None = None) -> str:
+    value = os.environ.get(name, default)
+    if value is None:
+        raise RuntimeError(f"Falta la variable de entorno {name}")
+    return value
+
+
+SECRET_KEY = env("DJANGO_SECRET_KEY")
+DEBUG = env("DJANGO_DEBUG", "0") == "1"
+ALLOWED_HOSTS = [h for h in env("DJANGO_ALLOWED_HOSTS", "localhost").split(",") if h]
+
+INSTALLED_APPS = [
+    "corsheaders",
+    "channels",
+    "rest_framework",
+    "drf_spectacular",
+    "apps.tenancy",
+    "apps.core",
+]
+
+MIDDLEWARE = [
+    "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    # Fija el contexto de tenant dentro de una transacción y revalida la membresía (MODELO_MULTI_TENANT §5).
+    "apps.tenancy.middleware.TenantContextMiddleware",
+]
+
+ROOT_URLCONF = "config.urls"
+ASGI_APPLICATION = "config.asgi.application"
+WSGI_APPLICATION = "config.wsgi.application"
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+def _db(user_var: str, password_var: str, name_var: str = "DB_NAME") -> dict:
+    return {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": env(name_var, "restoos"),
+        "USER": env(user_var),
+        "PASSWORD": env(password_var),
+        "HOST": env("DB_HOST", "db"),
+        "PORT": env("DB_PORT", "5432"),
+        # Conexiones persistentes: hacen que ISO-12 (no heredar contexto) sea una prueba real.
+        "CONN_MAX_AGE": int(env("DB_CONN_MAX_AGE", "60")),
+        # Preparado para PgBouncer en modo transacción (se valida después, ver ARQUITECTURA §12).
+        "DISABLE_SERVER_SIDE_CURSORS": True,
+        # El contexto de tenant lo gestiona el middleware con una transacción explícita.
+        "ATOMIC_REQUESTS": False,
+        # Con PgBouncer en modo transacción no se pueden usar sentencias preparadas del lado del servidor.
+        "OPTIONS": {"prepare_threshold": None} if env("DB_POOLER", "0") == "1" else {},
+    }
+
+
+DATABASES = {
+    "default": _db("DB_APP_USER", "RESTOOS_APP_PASSWORD"),
+    "platform": _db("DB_PLATFORM_USER", "RESTOOS_PLATFORM_PASSWORD"),
+}
+DATABASE_ROUTERS = ["apps.tenancy.routers.PlatformRouter"]
+
+REDIS_URL = env("REDIS_URL", "redis://redis:6379/0")
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.redis.RedisCache",
+        "LOCATION": REDIS_URL,
+        "KEY_PREFIX": "restoos",
+    }
+}
+# Sesiones del servidor en Redis (P-01): cookie HttpOnly, Secure fuera de desarrollo.
+SESSION_ENGINE = "django.contrib.sessions.backends.cache"
+SESSION_COOKIE_NAME = "restoos_sid"
+SESSION_COOKIE_HTTPONLY = True
+SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_AGE = 12 * 3600
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {"hosts": [REDIS_URL]},
+    }
+}
+
+CORS_ALLOWED_ORIGINS = [o for o in env("DJANGO_CORS_ORIGINS", "").split(",") if o]
+CORS_ALLOW_CREDENTIALS = True
+CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
+
+REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": ["apps.tenancy.authentication.TenantSessionAuthentication"],
+    "DEFAULT_PERMISSION_CLASSES": ["apps.tenancy.permissions.IsTenantMember"],
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "UNAUTHENTICATED_USER": None,
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+}
+SPECTACULAR_SETTINGS = {
+    "TITLE": "RestoOS API",
+    "DESCRIPTION": "API de RestoOS (nombre provisional). Fase 0: base multi-tenant.",
+    "VERSION": "0.1.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+}
+
+LANGUAGE_CODE = "es"
+TIME_ZONE = "UTC"
+USE_TZ = True
+USE_I18N = True
+
+CELERY_BROKER_URL = REDIS_URL
+CELERY_TASK_ALWAYS_EAGER = False
+
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {"context_processors": ["django.template.context_processors.request"]},
+    }
+]

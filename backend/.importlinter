@@ -1,0 +1,35 @@
+[importlinter]
+root_packages =
+    apps
+include_external_packages = False
+
+# Límites del monolito modular (docs/ARQUITECTURA_TECNICA.md §3, P-15).
+# Cada módulo de producto es una app; solo puede depender de la interfaz pública de otra.
+
+[importlinter:contract:capas]
+name = tenancy es la base: core puede depender de tenancy, nunca al revés
+type = layers
+layers =
+    apps.core
+    apps.tenancy
+
+[importlinter:contract:tenancy-aislado]
+name = tenancy no importa ningún módulo de producto
+type = forbidden
+source_modules =
+    apps.tenancy
+forbidden_modules =
+    apps.core
+
+[importlinter:contract:interfaz-publica-tenancy]
+name = los módulos usan solo la interfaz pública de tenancy (base, context, rls)
+type = forbidden
+allow_indirect_imports = True
+source_modules =
+    apps.core
+forbidden_modules =
+    apps.tenancy.middleware
+    apps.tenancy.views
+    apps.tenancy.routers
+    apps.tenancy.authentication
+    apps.tenancy.models

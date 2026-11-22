@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed":"#370e00","surface-dim":"#cbdbf5","secondary-container":"#fea619","surface-tint":"#006c49","on-primary-fixed":"#002113","on-secondary-fixed":"#2a1700","on-error":"#ffffff","on-error-container":"#93000a","outline":"#6c7a71","background":"#f8f9ff","tertiary":"#a73a00","on-tertiary-fixed-variant":"#7f2b00","on-surface":"#0b1c30","primary-fixed-dim":"#4edea3","on-tertiary":"#ffffff","surface-variant":"#d3e4fe","error-container":"#ffdad6","on-secondary-container":"#684000","on-primary":"#ffffff","primary-fixed":"#6ffbbe","on-tertiary-container":"#682100","on-surface-variant":"#3c4a42","surface-bright":"#f8f9ff","secondary-fixed":"#ffddb8","primary":"#006c49","inverse-primary":"#4edea3","on-background":"#0b1c30","on-primary-container":"#00422b","outline-variant":"#bbcabf","surface-container-high":"#dce9ff","inverse-surface":"#213145","tertiary-container":"#ff7d47","surface":"#f8f9ff","secondary-fixed-dim":"#ffb95f","on-secondary-fixed-variant":"#653e00","inverse-on-surface":"#eaf1ff","on-primary-fixed-variant":"#005236","surface-container-highest":"#d3e4fe","primary-container":"#10b981","tertiary-fixed-dim":"#ffb599","on-secondary":"#ffffff","surface-container-lowest":"#ffffff","error":"#ba1a1a","surface-container-low":"#eff4ff","secondary":"#855300","tertiary-fixed":"#ffdbce","surface-container":"#e5eeff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"1.5rem","space-sm":"0.5rem","space-lg":"1rem","margin-mobile":"0.75rem","space-md":"0.75rem",margin:"1.5rem","gutter-dense":"0.5rem",gutter:"1rem","space-xs":"0.25rem"},fontFamily:{"label-lg":["Inter"],"body-lg":["Inter"],"headline-sm":["Inter"],"headline-lg":["Inter"],"headline-xl-mobile":["Inter"],"headline-md":["Inter"],"label-md":["Inter"],"body-sm":["Inter"],"headline-xl":["Inter"],"currency-display":["Inter"],"label-sm":["Inter"],"body-md":["Inter"]},fontSize:{"label-lg":["14px",{lineHeight:"20px",letterSpacing:"0.01em",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"headline-sm":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"600"}],"headline-lg":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"600"}],"headline-xl-mobile":["24px",{lineHeight:"32px",letterSpacing:"-0.015em",fontWeight:"700"}],"headline-md":["20px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"600"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"600"}],"body-sm":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"400"}],"headline-xl":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"700"}],"currency-display":["18px",{lineHeight:"24px",letterSpacing:"-0.01em",fontWeight:"700"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 flex items-center px-6 gap-3 shrink-0"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[22px]">restaurant</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-none tracking-tight">RestoOS</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Panel del restaurante</span></div></div><nav class="px-3 py-4 flex flex-col gap-6" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Operaciones & Sala</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="dashboard-admin" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-md text-body-md">Dashboard Admin</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="punto-de-venta-pos" href="#"><span class="material-symbols-outlined text-[18px]">point_of_sale</span><span class="font-body-md text-body-md">Punto de Venta POS</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="mesas-y-salon" href="#"><span class="material-symbols-outlined text-[18px]">table_restaurant</span><span class="font-body-md text-body-md">Mesas y Salón</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="editor-visual-de-salon" href="#"><span class="material-symbols-outlined text-[18px]">floor</span><span class="font-body-md text-body-md">Editor Visual de Salón</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-bold rounded-lg" data-path="reservas-lista-de-espera" href="#"><span class="material-symbols-outlined text-[18px]">event_seat</span><span class="font-body-md text-body-md">Reservas & Espera</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="delivery-para-llevar" href="#"><span class="material-symbols-outlined text-[18px]">two_wheeler</span><span class="font-body-md text-body-md">Delivery & Para Llevar</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="cocina-kds" href="#"><span class="material-symbols-outlined text-[18px]">skillet</span><span class="font-body-md text-body-md">Cocina KDS</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Gestión Culinaria</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="administracion-de-menu" href="#"><span class="material-symbols-outlined text-[18px]">menu_book</span><span class="font-body-md text-body-md">Administración de Menú</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="inventario" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span class="font-body-md text-body-md">Inventario</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="recetas-y-escandallos" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-body-md text-body-md">Recetas y Escandallos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="compras-y-proveedores" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span class="font-body-md text-body-md">Compras y Proveedores</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Clientes & Fidelización</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="clientes-crm-lealtad" href="#"><span class="material-symbols-outlined text-[18px]">loyalty</span><span class="font-body-md text-body-md">Clientes CRM & Lealtad</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="notificaciones-alertas" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="font-body-md text-body-md">Notificaciones & Alertas</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Finanzas & Config</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="reportes-financieros" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-body-md text-body-md">Reportes Financieros</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="gastos" href="#"><span class="material-symbols-outlined text-[18px]">receipt</span><span class="font-body-md text-body-md">Gastos Operativos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="apertura-de-caja" href="#"><span class="material-symbols-outlined text-[18px]">lock_open</span><span class="font-body-md text-body-md">Apertura de Caja</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="cierre-de-caja" href="#"><span class="material-symbols-outlined text-[18px]">lock_clock</span><span class="font-body-md text-body-md">Cierre de Caja</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="autorizaciones" href="#"><span class="material-symbols-outlined text-[18px]">verified_user</span><span class="font-body-md text-body-md">Autorizaciones</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="impresoras" href="#"><span class="material-symbols-outlined text-[18px]">print</span><span class="font-body-md text-body-md">Impresoras</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="usuarios-y-roles" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span class="font-body-md text-body-md">Usuarios y Roles</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="auditoria" href="#"><span class="material-symbols-outlined text-[18px]">history</span><span class="font-body-md text-body-md">Auditoría</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="configuracion" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-md">Configuración General</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="mi-suscripcion" href="#"><span class="material-symbols-outlined text-[18px]">workspace_premium</span><span class="font-body-md text-body-md">Mi Suscripción</span></a></div></nav></div><div class="p-4 bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">SaaS Sincronizado</span></div><span class="font-label-sm text-label-sm text-outline">Diseño v0.1</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-primary text-[18px]">store</span>
+<span class="font-label-md text-label-md text-on-surface">Calacoto / Central</span>
+<span class="material-symbols-outlined text-outline text-[16px]">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed">
+<span class="material-symbols-outlined text-[14px]">lock_open</span>
+<span class="font-label-sm text-label-sm">Caja Abierta (Turno AM)</span>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full">
+</span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="font-label-md text-label-md text-on-surface leading-tight">Alejandro Ramos</span>
+<span class="font-body-sm text-body-sm text-outline leading-tight">Administrador General</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive View State Controller Script -->
+<script>
+    function switchReservationTab(tabId) {
+      const tabs = ['tab-list', 'tab-timeline', 'tab-floor'];
+      const buttons = ['btn-list', 'btn-timeline', 'btn-floor'];
+      
+      tabs.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      buttons.forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          btn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+          btn.classList.add('text-on-surface-variant');
+        }
+      });
+
+      const activeView = document.getElementById('tab-' + tabId);
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeView) activeView.classList.remove('hidden');
+      if (activeBtn) {
+        activeBtn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm');
+        activeBtn.classList.remove('text-on-surface-variant');
+      }
+    }
+
+    function notifyWaitlistGuest(guestName, phone) {
+      const toast = document.getElementById('notification-toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (toast && toastMsg) {
+        toastMsg.innerText = `WhatsApp enviado a ${guestName} (${phone}): "¡Su mesa en RestoOS La Terraza está lista!"`;
+        toast.classList.remove('translate-y-24', 'opacity-0');
+        setTimeout(() => {
+          toast.classList.add('translate-y-24', 'opacity-0');
+        }, 4000);
+      }
+    }
+
+    function filterReservations(status) {
+      const chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(chip => {
+        chip.classList.remove('bg-on-surface', 'text-surface-container-lowest');
+        chip.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+      });
+      const activeChip = document.getElementById('filter-' + status);
+      if (activeChip) {
+        activeChip.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        activeChip.classList.add('bg-on-surface', 'text-surface-container-lowest');
+      }
+
+      const rows = document.querySelectorAll('.reservation-row');
+      rows.forEach(row => {
+        if (status === 'all' || row.dataset.status === status) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    }
+
+    function searchGuestTable() {
+      const input = document.getElementById('search-guest-input').value.toLowerCase();
+      const rows = document.querySelectorAll('.reservation-row');
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        if (text.includes(input)) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+<!-- Ambient Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-space-lg py-space-md rounded-xl shadow-2xl flex items-center gap-space-md transition-all duration-300 transform translate-y-24 opacity-0" id="notification-toast">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[18px]">send</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary-fixed-dim uppercase tracking-wider">Aviso Automático Despachado</span>
+<span class="font-body-sm text-body-sm text-surface-container-lowest" id="toast-message">Notificación enviada con éxito.</span>
+</div>
+<button class="ml-2 text-outline-variant hover:text-surface-container-lowest" onclick="document.getElementById('notification-toast').classList.add('translate-y-24', 'opacity-0')">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="p-space-xl space-y-space-xl">
+<!-- 1. Page Header & Control Hub -->
+<div class="flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-space-lg">
+<div class="space-y-1">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">Front of House • Hostess</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-ping"></span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Sincronización en Tiempo Real</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Reservas &amp; Lista de Espera</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Gestión en tiempo real de reservas, asignación de mesas y control de lista de espera activa.</p>
+</div>
+<!-- Controls & Quick Actions -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Date Selector -->
+<div class="flex items-center bg-surface-container-lowest rounded-xl p-1 shadow-sm">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container text-on-surface-variant transition-colors" title="Día Anterior">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<div class="flex items-center gap-2 px-space-md py-1 cursor-pointer hover:bg-surface-container/50 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_today</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface leading-tight">Hoy, Jue 24 Oct 2024</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Servicio Regular</span>
+</div>
+</div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container text-on-surface-variant transition-colors" title="Día Siguiente">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<!-- Service Shift Selector -->
+<div class="relative bg-surface-container-lowest rounded-xl shadow-sm px-space-md py-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">restaurant</span>
+<div class="flex flex-col pr-6">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Turno Actual</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Cena (19:30 - 23:30)</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-outline-variant absolute right-3 pointer-events-none">expand_more</span>
+</div>
+<!-- Venue / Sucursal Selector -->
+<div class="hidden lg:flex items-center gap-2 bg-surface-container-lowest rounded-xl shadow-sm px-space-md py-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">storefront</span>
+<div class="flex flex-col pr-4">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Ubicación</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate max-w-[130px]">Calacoto • La Paz</span>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-space-xs ml-auto 2xl:ml-0">
+<button class="px-space-md py-2.5 rounded-xl bg-surface-container-lowest hover:bg-surface-container text-on-surface shadow-sm font-label-md text-label-md flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px]">print</span>
+<span class="hidden sm:inline">Hoja de Sala</span>
+</button>
+<button class="px-space-md py-2.5 rounded-xl bg-surface-container-lowest hover:bg-surface-container text-on-surface shadow-sm font-label-md text-label-md flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px] text-tertiary-container">person_add</span>
+<span>+ Lista Espera</span>
+</button>
+<button class="px-space-lg py-2.5 rounded-xl bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-label-md text-label-md flex items-center gap-2 shadow-sm shadow-primary-container/20 transition-all">
+<span class="material-symbols-outlined text-[20px]">event_available</span>
+<span>+ Nueva Reserva</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 2. Operational Metrics & Service KPIs (Bento Ribbon) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Total Reservas Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Reservas Hoy</span>
+<span class="material-symbols-outlined text-[20px] text-primary">book_online</span>
+</div>
+<div class="mt-space-md space-y-1">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">48</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-normal">reservas</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium">164 comensales totales</p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center gap-1.5 flex-wrap">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-primary font-label-sm text-label-sm">32 Conf.</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-container/20 text-on-primary-container font-label-sm text-label-sm">10 Sent.</span>
+<span class="px-1.5 py-0.5 rounded bg-secondary-fixed text-secondary font-label-sm text-label-sm">6 Pend.</span>
+</div>
+</div>
+<!-- Ocupación Estimada Card with Spark Ring -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Ocupación Proyectada</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">pie_chart</span>
+</div>
+<div class="mt-space-md flex items-center justify-between">
+<div>
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg text-on-surface">88%</span>
+<span class="material-symbols-outlined text-primary text-[18px]">trending_up</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Capacidad máxima: 190 pax</p>
+</div>
+<!-- Inline Mini Progress Ring -->
+<div class="relative w-12 h-12 flex items-center justify-center">
+<svg class="w-12 h-12 transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="88, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-label-sm text-label-sm text-on-surface font-bold">88%</span>
+</div>
+</div>
+<div class="mt-space-md">
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 88%"></div>
+</div>
+</div>
+</div>
+<!-- En Espera Activa (Walk-in) Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Lista Espera (Walk-in)</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-tertiary font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span> Activa
+          </span>
+</div>
+<div class="mt-space-md space-y-1">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-tertiary">5</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-normal">grupos (17 pax)</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-tertiary-container">schedule</span>
+<span>Espera prom: <strong>18 min</strong></span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm">Turno rotación: Ágil</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold cursor-pointer hover:underline">Ver fila →</span>
+</div>
+</div>
+<!-- Mesas Asignadas / Disponibles Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Mesas en Cena</span>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">table_restaurant</span>
+</div>
+<div class="mt-space-md space-y-1">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface">22 <span class="font-headline-sm text-headline-sm text-on-surface-variant font-normal">/ 28</span></span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">6 mesas libres ahora mismo</p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center gap-2">
+<div class="flex-1 bg-surface-container h-1.5 rounded-full overflow-hidden flex">
+<div class="bg-primary-container h-full" style="width: 78.5%"></div>
+<div class="bg-surface-variant h-full" style="width: 21.5%"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">6 libres</span>
+</div>
+</div>
+<!-- No Show / Cancelaciones Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Cancelaciones / No-Show</span>
+<span class="material-symbols-outlined text-[20px] text-error">event_busy</span>
+</div>
+<div class="mt-space-md space-y-1">
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-error">2</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-normal">reservas</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tasa baja: 3.8% (Meta: &lt;5%)</p>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between text-on-surface-variant">
+<span class="font-label-sm text-label-sm text-primary font-semibold">1 reasignada a Walk-in</span>
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+</div>
+</div>
+</div>
+<!-- 3. Main Workspace: Split Columns (70% Reservas & Timeline | 30% Live Waitlist & Fast Salon) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- LEFT / CENTRAL SECTION: 70% (8 cols in 12-col grid) -->
+<div class="lg:col-span-8 space-y-space-lg flex flex-col">
+<!-- Controls Bar: View Modes & Live Filter -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<!-- View Switcher Tabs -->
+<div class="inline-flex bg-surface-container-low p-1 rounded-xl">
+<button class="px-space-md py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-sm transition-all flex items-center gap-1.5" id="btn-list" onclick="switchReservationTab('list')">
+<span class="material-symbols-outlined text-[16px]">format_list_bulleted</span>
+<span>Cronológica</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" id="btn-timeline" onclick="switchReservationTab('timeline')">
+<span class="material-symbols-outlined text-[16px]">view_timeline</span>
+<span>Gantt de Mesas</span>
+</button>
+<button class="px-space-md py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-1.5" id="btn-floor" onclick="switchReservationTab('floor')">
+<span class="material-symbols-outlined text-[16px]">grid_view</span>
+<span>Cuadrícula Salón</span>
+</button>
+</div>
+<!-- Live Table Search Input -->
+<div class="relative w-full md:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px] text-outline-variant">search</span>
+<input class="w-full pl-9 pr-space-md py-1.5 bg-surface-container-low rounded-lg font-body-sm text-body-sm text-on-surface placeholder:text-outline-variant focus:outline-none focus:ring-2 focus:ring-primary-container" id="search-guest-input" onkeyup="searchGuestTable()" placeholder="Buscar cliente, teléfono o mesa..." type="text"/>
+</div>
+</div>
+<!-- Filter Chips Ribbon -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1">
+<button class="filter-chip px-space-md py-1.5 rounded-lg bg-on-surface text-surface-container-lowest font-label-sm text-label-sm whitespace-nowrap transition-all flex items-center gap-1.5" id="filter-all" onclick="filterReservations('all')">
+<span>Todas</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container-lowest/20 text-surface-container-lowest font-bold">48</span>
+</button>
+<button class="filter-chip px-space-md py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm whitespace-nowrap transition-all flex items-center gap-1.5" id="filter-seated" onclick="filterReservations('seated')">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>En Mesa / Sentados</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container font-bold text-on-surface">10</span>
+</button>
+<button class="filter-chip px-space-md py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm whitespace-nowrap transition-all flex items-center gap-1.5" id="filter-confirmed" onclick="filterReservations('confirmed')">
+<span class="w-2 h-2 rounded-full bg-surface-variant"></span>
+<span>Confirmadas</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container font-bold text-on-surface">32</span>
+</button>
+<button class="filter-chip px-space-md py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm whitespace-nowrap transition-all flex items-center gap-1.5" id="filter-pending" onclick="filterReservations('pending')">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span>Pendientes Confirmar</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container font-bold text-on-surface">4</span>
+</button>
+<button class="filter-chip px-space-md py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-sm text-label-sm whitespace-nowrap transition-all flex items-center gap-1.5" id="filter-cancelled" onclick="filterReservations('cancelled')">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Canceladas / No Show</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container font-bold text-on-surface">2</span>
+</button>
+</div>
+<!-- VIEW TAB 1: Lista Cronológica Detallada -->
+<div class="space-y-space-md flex-1" id="tab-list">
+<!-- Fila 1: Carlos Méndez (VIP Gold, Sentado) -->
+<div class="reservation-row bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md" data-status="seated">
+<!-- Left Info: Time, Guest & Pax -->
+<div class="flex items-start gap-space-md">
+<div class="flex flex-col items-center justify-center w-14 h-14 rounded-xl bg-primary-container/10 text-on-primary-container shrink-0">
+<span class="font-headline-sm text-headline-sm font-bold leading-tight">20:00</span>
+<span class="font-label-sm text-label-sm uppercase">Llegó 19:55</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Carlos Méndez</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">star</span> VIP Gold (12 visitas)
+                  </span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-on-primary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span> Sentado en Mesa
+                  </span>
+</div>
+<div class="flex items-center gap-space-md text-body-sm font-body-sm text-on-surface-variant flex-wrap">
+<span class="flex items-center gap-1 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[16px] text-primary">groups</span> 4 pax
+                  </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">table_bar</span> Mesa: <strong class="text-on-surface">M-06</strong> (Salón Principal)
+                  </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">call</span> +591 715-99882
+                  </span>
+</div>
+<div class="pt-1 flex items-center gap-2 flex-wrap">
+<span class="text-secondary font-label-sm text-label-sm bg-secondary-fixed-dim/20 px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">celebration</span> Aniversario de bodas
+                  </span>
+<span class="text-on-surface-variant font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded">
+                    Prefiere mesa junto a ventanal
+                  </span>
+<span class="text-primary font-label-sm text-label-sm bg-primary-fixed/30 px-2 py-0.5 rounded">
+                    Cortesía: Botella vino reserva
+                  </span>
+</div>
+</div>
+</div>
+<!-- Right: Action Buttons -->
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-center">
+<button class="px-space-md py-2 rounded-lg bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-label-sm text-label-sm flex items-center gap-1.5 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+<span>Comanda en Vivo</span>
+</button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-all" title="Liberar o Cobrar Mesa">
+<span>Liberar Mesa</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Fila 2: Lucía Valenzuela (Confirmada por WhatsApp) -->
+<div class="reservation-row bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md" data-status="confirmed">
+<div class="flex items-start gap-space-md">
+<div class="flex flex-col items-center justify-center w-14 h-14 rounded-xl bg-surface-container text-on-surface shrink-0">
+<span class="font-headline-sm text-headline-sm font-bold leading-tight">20:15</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">En 10 min</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Lucía Valenzuela</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">done_all</span> Confirmada (WhatsApp)
+                  </span>
+</div>
+<div class="flex items-center gap-space-md text-body-sm font-body-sm text-on-surface-variant flex-wrap">
+<span class="flex items-center gap-1 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[16px] text-primary">groups</span> 2 pax
+                  </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">table_bar</span> Mesa: <strong class="text-on-surface">M-12</strong> (Terraza Climatizada)
+                  </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">call</span> +591 720-44119
+                  </span>
+</div>
+<div class="pt-1 flex items-center gap-2 flex-wrap">
+<span class="text-error font-label-sm text-label-sm bg-error-container text-on-error-container px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">no_meals</span> 1 Celíaco (Sin Gluten)
+                  </span>
+<span class="text-on-surface-variant font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded">
+                    Mesa tranquila / Sin corriente
+                  </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-center">
+<button class="px-space-md py-2 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-label-sm text-label-sm flex items-center gap-1.5 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[16px]">how_to_reg</span>
+<span>Registrar Llegada</span>
+</button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-all">
+<span>Modificar</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Fila 3: Martín Arze (Empresarial - En camino) -->
+<div class="reservation-row bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md" data-status="confirmed">
+<div class="flex items-start gap-space-md">
+<div class="flex flex-col items-center justify-center w-14 h-14 rounded-xl bg-surface-container text-on-surface shrink-0">
+<span class="font-headline-sm text-headline-sm font-bold leading-tight">20:30</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">En 25 min</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Martín Arze</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">business</span> Corporativo • Banco BCP
+                  </span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed-dim/40 text-on-secondary-container font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">directions_car</span> En camino (SMS)
+                  </span>
+</div>
+<div class="flex items-center gap-space-md text-body-sm font-body-sm text-on-surface-variant flex-wrap">
+<span class="flex items-center gap-1 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[16px] text-primary">groups</span> 8 pax
+                  </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">join_inner</span> Mesas: <strong class="text-on-surface">M-18 + M-19</strong> (Zona Lounge VIP)
+                  </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">call</span> +591 772-55011
+                  </span>
+</div>
+<div class="pt-1 flex items-center gap-2 flex-wrap">
+<span class="text-on-surface-variant font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded">
+                    Cena ejecutiva • Comprobante con NIT al cierre
+                  </span>
+<span class="text-secondary font-label-sm text-label-sm bg-secondary-fixed-dim/30 px-2 py-0.5 rounded">
+                    Requiere proyector auxiliar opcional
+                  </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-center">
+<button class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Check-in Rápido</span>
+</button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-all">
+<span>Reasignar Mesas</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Fila 4: Sofía Morales (Pendiente de confirmación) -->
+<div class="reservation-row bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md" data-status="pending">
+<div class="flex items-start gap-space-md">
+<div class="flex flex-col items-center justify-center w-14 h-14 rounded-xl bg-secondary-fixed/50 text-secondary shrink-0">
+<span class="font-headline-sm text-headline-sm font-bold leading-tight">20:45</span>
+<span class="font-label-sm text-label-sm uppercase">Sin Rpta</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Sofía Morales</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/20 text-on-secondary-container font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> Pendiente Confirmación
+                  </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+                    Recomendada: Mesa M-04
+                  </span>
+</div>
+<div class="flex items-center gap-space-md text-body-sm font-body-sm text-on-surface-variant flex-wrap">
+<span class="flex items-center gap-1 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[16px] text-primary">groups</span> 3 pax
+                  </span>
+<span class="flex items-center gap-1 text-error">
+<span class="material-symbols-outlined text-[16px]">priority_high</span> Mesa sin fijar
+                  </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">call</span> +591 706-88432
+                  </span>
+</div>
+<div class="pt-1 flex items-center gap-2 flex-wrap">
+<span class="text-tertiary font-label-sm text-label-sm bg-tertiary-fixed px-2 py-0.5 rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">child_care</span> Requiere 1 silla para bebé
+                  </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-center">
+<button class="px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-all" onclick="notifyWaitlistGuest('Sofía Morales', '+591 706-88432')">
+<span class="material-symbols-outlined text-[16px] text-primary">chat</span>
+<span>Recordatorio WhatsApp</span>
+</button>
+<button class="px-space-md py-2 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary-container/90 font-label-sm text-label-sm transition-all">
+<span>Asignar M-04</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Fila 5: Diego Paredes (Confirmada Web / Cumpleaños) -->
+<div class="reservation-row bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md" data-status="confirmed">
+<div class="flex items-start gap-space-md">
+<div class="flex flex-col items-center justify-center w-14 h-14 rounded-xl bg-surface-container text-on-surface shrink-0">
+<span class="font-headline-sm text-headline-sm font-bold leading-tight">21:00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Web Direct</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Diego Paredes</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">language</span> Web RestoOS
+                  </span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">cake</span> Cumpleaños
+                  </span>
+</div>
+<div class="flex items-center gap-space-md text-body-sm font-body-sm text-on-surface-variant flex-wrap">
+<span class="flex items-center gap-1 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[16px] text-primary">groups</span> 6 pax
+                  </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">table_bar</span> Mesa: <strong class="text-on-surface">M-15</strong> (Salón Jardín)
+                  </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">call</span> +591 762-90112
+                  </span>
+</div>
+<div class="pt-1 flex items-center gap-2 flex-wrap">
+<span class="text-on-surface-variant font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded">
+                    Coordinar postre sorpresa con vela al final del servicio
+                  </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-center">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Check-in</span>
+</button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-all">
+<span>Detalles</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Fila 6: Andrea Quiroga (Confirmada Teléfono / Primera Visita) -->
+<div class="reservation-row bg-surface-container-lowest p-space-lg rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col md:flex-row md:items-center justify-between gap-space-md" data-status="confirmed">
+<div class="flex items-start gap-space-md">
+<div class="flex flex-col items-center justify-center w-14 h-14 rounded-xl bg-surface-container text-on-surface shrink-0">
+<span class="font-headline-sm text-headline-sm font-bold leading-tight">21:15</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Teléfono</span>
+</div>
+<div class="space-y-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Andrea Quiroga</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">phone</span> Teléfono
+                  </span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed/40 text-on-primary-container font-label-sm text-label-sm font-semibold">
+                    1ª Visita
+                  </span>
+</div>
+<div class="flex items-center gap-space-md text-body-sm font-body-sm text-on-surface-variant flex-wrap">
+<span class="flex items-center gap-1 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[16px] text-primary">groups</span> 2 pax
+                  </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">table_bar</span> Mesa: <strong class="text-on-surface">M-02</strong> (Barra Gourmet)
+                  </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">call</span> +591 788-33441
+                  </span>
+</div>
+<div class="pt-1 flex items-center gap-2 flex-wrap">
+<span class="text-on-surface-variant font-label-sm text-label-sm bg-surface-container px-2 py-0.5 rounded">
+                    Interés en maridaje de autor de mixología
+                  </span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-center">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-all">
+<span class="material-symbols-outlined text-[16px]">check</span>
+<span>Check-in</span>
+</button>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm transition-all">
+<span>Detalles</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- VIEW TAB 2: Gantt / Línea de Tiempo de Mesas (Hidden by Default) -->
+<div class="hidden bg-surface-container-lowest p-space-lg rounded-xl shadow-sm space-y-space-md" id="tab-timeline">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ocupación Temporal de Mesas (Turno Noche)</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Escala: 30 min / bloque</span>
+</div>
+<!-- Gantt Header Timeline -->
+<div class="overflow-x-auto">
+<div class="min-w-[650px] space-y-3">
+<div class="grid grid-cols-9 gap-1 text-center font-label-sm text-label-sm text-on-surface-variant py-2 bg-surface-container-low rounded-lg">
+<span class="text-left pl-3 font-semibold text-on-surface">Mesa / Cap.</span>
+<span>19:30</span>
+<span>20:00</span>
+<span>20:30</span>
+<span>21:00</span>
+<span>21:30</span>
+<span>22:00</span>
+<span>22:30</span>
+<span>23:00</span>
+</div>
+<!-- Row M-06 -->
+<div class="grid grid-cols-9 gap-1 items-center bg-surface-container-lowest py-2 border-b border-surface-container-high/40">
+<div class="pl-3 flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">M-06</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 pax • Salón</span>
+</div>
+<div class="col-span-8 relative h-8 bg-surface-container-low rounded flex items-center px-1">
+<div class="absolute left-[12%] w-[45%] h-6 bg-primary-container text-on-primary-container rounded flex items-center px-2 text-label-sm font-semibold truncate shadow-sm">
+                    Méndez (Sentado 19:55)
+                  </div>
+</div>
+</div>
+<!-- Row M-12 -->
+<div class="grid grid-cols-9 gap-1 items-center bg-surface-container-lowest py-2 border-b border-surface-container-high/40">
+<div class="pl-3 flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">M-12</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 pax • Terraza</span>
+</div>
+<div class="col-span-8 relative h-8 bg-surface-container-low rounded flex items-center px-1">
+<div class="absolute left-[20%] w-[35%] h-6 bg-surface-variant text-on-surface rounded flex items-center px-2 text-label-sm font-semibold truncate shadow-sm">
+                    Valenzuela (20:15)
+                  </div>
+</div>
+</div>
+<!-- Row M-18 + 19 -->
+<div class="grid grid-cols-9 gap-1 items-center bg-surface-container-lowest py-2 border-b border-surface-container-high/40">
+<div class="pl-3 flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">M-18+19</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">8 pax • VIP Lounge</span>
+</div>
+<div class="col-span-8 relative h-8 bg-surface-container-low rounded flex items-center px-1">
+<div class="absolute left-[30%] w-[50%] h-6 bg-secondary-fixed text-secondary rounded flex items-center px-2 text-label-sm font-semibold truncate shadow-sm">
+                    Arze • Grupo BCP (20:30)
+                  </div>
+</div>
+</div>
+<!-- Row M-08 (Libre para Walk-in) -->
+<div class="grid grid-cols-9 gap-1 items-center bg-surface-container-lowest py-2">
+<div class="pl-3 flex flex-col">
+<span class="font-label-md text-label-md font-semibold text-on-surface">M-08</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 pax • Barra</span>
+</div>
+<div class="col-span-8 relative h-8 bg-primary-fixed/20 rounded flex items-center justify-center">
+<span class="font-label-sm text-label-sm text-primary font-semibold">Totalmente Disponible para Walk-in Inmediato</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- VIEW TAB 3: Cuadrícula de Salón / Floor Matrix (Hidden by Default) -->
+<div class="hidden bg-surface-container-lowest p-space-lg rounded-xl shadow-sm space-y-space-md" id="tab-floor">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Distribución en Tiempo Real de Salones</h3>
+<div class="flex items-center gap-3 font-label-sm text-label-sm">
+<span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-primary-container"></span> Ocupada</span>
+<span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-surface-container"></span> Libre</span>
+<span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-secondary-container"></span> Reservada próxima</span>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-space-md pt-2">
+<!-- Mesa 1 -->
+<div class="bg-primary-container/15 p-space-md rounded-xl flex flex-col items-center justify-center gap-1 shadow-sm text-center">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">M-01</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 pax • Barra</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold">Ocupada</span>
+</div>
+<!-- Mesa 2 -->
+<div class="bg-secondary-fixed/40 p-space-md rounded-xl flex flex-col items-center justify-center gap-1 shadow-sm text-center">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">M-02</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 pax • Barra</span>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-secondary font-label-sm text-label-sm font-semibold">Res. 21:15</span>
+</div>
+<!-- Mesa 6 -->
+<div class="bg-primary-container/15 p-space-md rounded-xl flex flex-col items-center justify-center gap-1 shadow-sm text-center">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">M-06</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 pax • Salón</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold">Méndez (VIP)</span>
+</div>
+<!-- Mesa 8 (Libre) -->
+<div class="bg-surface-container-low hover:bg-surface-container p-space-md rounded-xl flex flex-col items-center justify-center gap-1 shadow-sm text-center cursor-pointer transition-all">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">M-08</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 pax • Terraza</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-sm text-label-sm font-bold">¡Libre Ahora!</span>
+</div>
+<!-- Mesa 11 (Libre) -->
+<div class="bg-surface-container-low hover:bg-surface-container p-space-md rounded-xl flex flex-col items-center justify-center gap-1 shadow-sm text-center cursor-pointer transition-all">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">M-11</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">4 pax • Terraza</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-sm text-label-sm font-bold">¡Libre Ahora!</span>
+</div>
+<!-- Mesa 12 -->
+<div class="bg-secondary-fixed/40 p-space-md rounded-xl flex flex-col items-center justify-center gap-1 shadow-sm text-center">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">M-12</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 pax • Terraza</span>
+<span class="px-2 py-0.5 rounded bg-secondary-fixed text-secondary font-label-sm text-label-sm font-semibold">Res. 20:15</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT SECTION: 30% (4 cols in 12-col grid) Live Waitlist & Express Floor Info -->
+<div class="lg:col-span-4 space-y-space-lg flex flex-col">
+<!-- Live Waitlist Card Container -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary animate-pulse"></div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Lista de Espera en Vivo</h2>
+</div>
+<span class="px-2 py-0.5 rounded bg-tertiary-fixed text-tertiary font-label-sm text-label-sm font-bold">5 en fila</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Comensales walk-in aguardando asignación. Notifique vía WhatsApp cuando se desocupe la mesa.</p>
+<!-- Waitlist Item 1: Familia Fernández (Posición #1) -->
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-3 relative overflow-hidden shadow-xs hover:shadow-sm transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-on-surface text-surface-container-lowest flex items-center justify-center font-label-sm text-label-sm font-bold">#1</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold">Familia Fernández</h4>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-primary">groups</span>
+<strong>4 pax</strong> • +591 765-43210
+                  </div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-tertiary font-bold bg-tertiary-fixed px-1.5 py-0.5 rounded">Hace 14 min</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Est: ~5 min</p>
+</div>
+</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant bg-surface-container-lowest/60 p-2 rounded-lg">
+<strong class="text-on-surface">Preferencia:</strong> Salón interior o terraza climatizada.
+            </div>
+<!-- Waitlist Fast Action Buttons -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<button class="px-space-sm py-2 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface font-label-sm text-label-sm flex items-center justify-center gap-1.5 transition-all" onclick="notifyWaitlistGuest('Familia Fernández', '+591 765-43210')">
+<span class="material-symbols-outlined text-[16px] text-primary">mark_chat_unread</span>
+<span>Avisar Mesa Lista</span>
+</button>
+<button class="px-space-sm py-2 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary-container/90 font-label-sm text-label-sm flex items-center justify-center gap-1.5 transition-all shadow-xs">
+<span class="material-symbols-outlined text-[16px]">chair</span>
+<span>Sentar en Mesa</span>
+</button>
+</div>
+</div>
+<!-- Waitlist Item 2: Juan Pablo Rios (Posición #2) -->
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-3 relative overflow-hidden shadow-xs hover:shadow-sm transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-sm text-label-sm font-bold">#2</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold">Juan Pablo Rios</h4>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-primary">groups</span>
+<strong>2 pax</strong> • +591 712-30044
+                  </div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded">Hace 9 min</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Est: ~12 min</p>
+</div>
+</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant bg-surface-container-lowest/60 p-2 rounded-lg">
+<strong class="text-on-surface">Preferencia:</strong> Cualquier mesa disponible, barra gourmet ok.
+            </div>
+<div class="grid grid-cols-2 gap-2 pt-1">
+<button class="px-space-sm py-2 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface font-label-sm text-label-sm flex items-center justify-center gap-1 transition-all" onclick="notifyWaitlistGuest('Juan Pablo Rios', '+591 712-30044')">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+<span>Notificar</span>
+</button>
+<button class="px-space-sm py-2 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-label-sm text-label-sm flex items-center justify-center gap-1 transition-all">
+<span>Asignar M-08</span>
+</button>
+</div>
+</div>
+<!-- Waitlist Item 3: Camila Zalles (Posición #3) -->
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-2 relative overflow-hidden shadow-xs hover:shadow-sm transition-all">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-label-sm text-label-sm font-bold">#3</span>
+<div>
+<h4 class="font-label-lg text-label-lg text-on-surface font-semibold">Camila Zalles</h4>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px] text-primary">groups</span>
+<strong>5 pax</strong> • +591 701-99233
+                  </div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-1.5 py-0.5 rounded">Hace 4 min</span>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Est: ~20 min</p>
+</div>
+</div>
+<div class="text-body-sm font-body-sm text-on-surface-variant bg-surface-container-lowest/60 p-2 rounded-lg">
+<strong class="text-on-surface">Preferencia:</strong> Zona no fumadores con espacio para cochecito infantil.
+            </div>
+</div>
+<!-- Add to waitlist CTA button -->
+<button class="w-full py-2.5 rounded-xl bg-surface-container hover:bg-surface-variant text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 transition-all">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Registrar nuevo comensal en espera</span>
+</button>
+</div>
+<!-- Salon Availability Snapshot Widget -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Disponibilidad de Mesas</h3>
+<span class="font-label-sm text-label-sm text-primary font-semibold">28 Mesas Activas</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="p-space-md rounded-xl bg-primary-fixed/20 space-y-1">
+<span class="font-label-sm text-label-sm uppercase text-primary font-bold">Libres Inmediatas</span>
+<p class="font-headline-md text-headline-md text-on-surface">2 mesas</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">M-08 (2p) • M-11 (4p)</p>
+</div>
+<div class="p-space-md rounded-xl bg-secondary-fixed/30 space-y-1">
+<span class="font-label-sm text-label-sm uppercase text-secondary font-bold">Por Desocupar</span>
+<p class="font-headline-md text-headline-md text-on-surface">1 mesa (&lt;15m)</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">M-05 (Cuenta pedida)</p>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg text-body-sm font-body-sm">
+<div class="flex items-center gap-2 text-on-surface">
+<span class="w-2 h-2 rounded-full bg-surface-variant"></span>
+<span>Mesas Ocupadas Servicio:</span>
+</div>
+<span class="font-semibold text-on-surface">18 mesas</span>
+</div>
+<div class="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg text-body-sm font-body-sm">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+<span>Bloqueadas / Mantenimiento:</span>
+</div>
+<span class="font-semibold text-on-surface">1 mesa (M-22)</span>
+</div>
+</div>
+<!-- Integrated Channels Widget -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm space-y-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Canales de Reserva Conectados</span>
+<span class="material-symbols-outlined text-[16px] text-primary">sync</span>
+</div>
+<div class="space-y-2 pt-1">
+<div class="flex items-center justify-between py-1 border-b border-surface-container-high/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">travel_explore</span>
+<span class="font-body-sm text-body-sm text-on-surface">Reservas en línea (funcionalidad futura)</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Activo ✓</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-surface-container-high/40">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">qr_code_2</span>
+<span class="font-body-sm text-body-sm text-on-surface">Menú Web &amp; Portal Propio</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Activo ✓</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary-container">smart_toy</span>
+<span class="font-body-sm text-body-sm text-on-surface">Bot Concierge WhatsApp</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">98% automatizado</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

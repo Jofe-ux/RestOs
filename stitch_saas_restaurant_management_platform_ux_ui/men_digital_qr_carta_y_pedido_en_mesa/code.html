@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;font-family:'Inter',sans-serif;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-surface": "#213145", "on-tertiary": "#ffffff", "on-error-container": "#93000a", "on-secondary-container": "#684000", "surface-container-low": "#eff4ff", "inverse-primary": "#4edea3", "secondary-container": "#fea619", "tertiary-fixed-dim": "#ffb599", "background": "#f8f9ff", "surface-dim": "#cbdbf5", "secondary-fixed-dim": "#ffb95f", "on-secondary-fixed": "#2a1700", "surface-container-lowest": "#ffffff", "tertiary-fixed": "#ffdbce", "on-tertiary-fixed": "#370e00", "on-secondary": "#ffffff", "surface-container": "#e5eeff", "on-secondary-fixed-variant": "#653e00", "secondary": "#855300", "primary-fixed-dim": "#4edea3", "error-container": "#ffdad6", "outline": "#6c7a71", "primary": "#006c49", "on-tertiary-container": "#682100", "on-background": "#0b1c30", "inverse-on-surface": "#eaf1ff", "tertiary": "#a73a00", "primary-fixed": "#6ffbbe", "primary-container": "#10b981", "surface-bright": "#f8f9ff", "surface": "#f8f9ff", "on-primary-fixed-variant": "#005236", "on-tertiary-fixed-variant": "#7f2b00", "on-error": "#ffffff", "on-primary-container": "#00422b", "surface-tint": "#006c49", "secondary-fixed": "#ffddb8", "on-primary-fixed": "#002113", "surface-container-high": "#dce9ff", "on-surface-variant": "#3c4a42", "surface-container-highest": "#d3e4fe", "on-primary": "#ffffff", "surface-variant": "#d3e4fe", "on-surface": "#0b1c30", "tertiary-container": "#ff7d47", "outline-variant": "#bbcabf", "error": "#ba1a1a" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin": "1.5rem", "space-xs": "0.25rem", "space-xl": "1.5rem", "gutter-dense": "0.5rem", "margin-mobile": "0.75rem", "space-md": "0.75rem", "space-lg": "1rem", "gutter": "1rem", "space-sm": "0.5rem" }, "fontFamily": { "body-lg": ["Inter"], "headline-sm": ["Inter"], "headline-lg": ["Inter"], "headline-xl-mobile": ["Inter"], "label-md": ["Inter"], "currency-display": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "headline-xl": ["Inter"], "label-sm": ["Inter"], "label-lg": ["Inter"], "headline-md": ["Inter"] }, "fontSize": { "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "currency-display": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } }</script></head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-20 px-space-md flex flex-col justify-center"><div class="flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="w-9 h-9 rounded-full bg-primary-container/20 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-primary text-[20px]">table_restaurant</span></div><div class="flex flex-col min-w-0"><div class="flex items-center gap-space-xs"><span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Mesa 04 • Terraza Jardín</span><span class="w-1.5 h-1.5 rounded-full bg-primary-container shrink-0"></span></div><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Restaurante La Terraza</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Llamar al mesero" class="h-11 px-space-md rounded-full bg-surface-container-low text-primary flex items-center gap-space-xs hover:bg-surface-container active:scale-95 transition-all"><span class="material-symbols-outlined text-[18px]">notifications_active</span><span class="font-label-md text-label-md whitespace-nowrap">Mozo</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div></header><main class="flex flex-col relative w-full pt-20 pb-40 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Subtle Kitchen Pulse & Table Welcome Banner -->
+<section class="px-space-md pt-space-md">
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-md shadow-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs min-w-0">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
+</span>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-wide truncate">Cocina Activa • Tiempo estimado 15-20 min</p>
+</div>
+<div class="flex items-center gap-space-xs px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[11px] font-medium shrink-0">
+<span class="material-symbols-outlined text-[14px] text-primary" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span>Ingredientes frescos</span>
+</div>
+</div>
+<div class="mt-space-sm flex flex-col">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-widest">Experiencia Gastronómica</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Sabores de La Terraza</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Explora nuestra carta digital y envía tus pedidos directos a cocina desde tu mesa.</p>
+</div>
+<!-- Quick Action Buttons Row -->
+<div class="mt-space-md grid grid-cols-2 gap-space-xs">
+<button class="flex items-center justify-center gap-space-xs h-11 px-space-sm rounded-lg bg-surface-container-low text-primary active:scale-95 transition-all" id="btn-call-waiter">
+<span class="material-symbols-outlined text-[18px]">room_service</span>
+<span class="font-label-md text-label-md">Llamar Mesero</span>
+</button>
+<button class="flex items-center justify-center gap-space-xs h-11 px-space-sm rounded-lg bg-surface-container-low text-secondary active:scale-95 transition-all" id="btn-request-bill">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+<span class="font-label-md text-label-md">Pedir Cuenta</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Live Search & Interactive Filter Pills -->
+<section class="px-space-md mt-space-md flex flex-col gap-space-xs">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-outline text-[20px] pointer-events-none">search</span>
+<input class="w-full h-11 pl-10 pr-10 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest transition-all shadow-sm" id="dish-search" placeholder="Buscar platillos, pastas, cortes o ingredientes..." type="text"/>
+<button class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-outline text-[18px] hover:text-on-surface" onclick="document.getElementById('dish-search').value='';">close</button>
+</div>
+<!-- Dietary Filter Tags -->
+<div class="flex items-center gap-space-xs overflow-x-auto py-1 no-scrollbar -mx-space-md px-space-md">
+<button class="filter-pill shrink-0 h-8 px-3 rounded-full bg-primary text-on-primary font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>Recomendación Chef</span>
+</button>
+<button class="filter-pill shrink-0 h-8 px-3 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[15px] text-tertiary-container" style="font-variation-settings: 'FILL' 1;">whatshot</span>
+<span>Más Pedidos</span>
+</button>
+<button class="filter-pill shrink-0 h-8 px-3 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[15px] text-primary" style="font-variation-settings: 'FILL' 1;">spa</span>
+<span>Vegetariano</span>
+</button>
+<button class="filter-pill shrink-0 h-8 px-3 rounded-full bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 shadow-sm active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[15px] text-secondary" style="font-variation-settings: 'FILL' 1;">grain</span>
+<span>Sin Gluten / Celíaco</span>
+</button>
+</div>
+</section>
+<!-- Horizontal Scrollable Category Navigation -->
+<section class="mt-space-md">
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar px-space-md">
+<a class="category-btn shrink-0 flex items-center gap-space-xs h-10 px-space-md rounded-lg bg-inverse-surface text-inverse-on-surface font-label-md text-label-md active:scale-95 transition-all" href="#especialidades">
+<span class="material-symbols-outlined text-[18px] text-primary-fixed">dinner_dining</span>
+<span>Platos Fuertes</span>
+</a>
+<a class="category-btn shrink-0 flex items-center gap-space-xs h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md active:scale-95 transition-all shadow-sm" href="#hamburguesas">
+<span class="material-symbols-outlined text-[18px] text-secondary">lunch_dining</span>
+<span>Hamburguesas</span>
+</a>
+<a class="category-btn shrink-0 flex items-center gap-space-xs h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md active:scale-95 transition-all shadow-sm" href="#pizzas">
+<span class="material-symbols-outlined text-[18px] text-tertiary">local_pizza</span>
+<span>Pizzas Leña</span>
+</a>
+<a class="category-btn shrink-0 flex items-center gap-space-xs h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md active:scale-95 transition-all shadow-sm" href="#entradas">
+<span class="material-symbols-outlined text-[18px] text-primary">tapas</span>
+<span>Entradas & Tapas</span>
+</a>
+<a class="category-btn shrink-0 flex items-center gap-space-xs h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md active:scale-95 transition-all shadow-sm" href="#bebidas">
+<span class="material-symbols-outlined text-[18px] text-secondary-container">wine_bar</span>
+<span>Bebidas</span>
+</a>
+<a class="category-btn shrink-0 flex items-center gap-space-xs h-10 px-space-md rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md active:scale-95 transition-all shadow-sm" href="#postres">
+<span class="material-symbols-outlined text-[18px] text-outline">cake</span>
+<span>Postres</span>
+</a>
+</div>
+</section>
+<!-- Section 1: Especialidades de la Casa & Populares -->
+<section class="px-space-md mt-space-xl flex flex-col gap-space-md" id="especialidades">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Especialidades & Populares</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Selecciones estrella preparadas al momento</p>
+</div>
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">3 platos</span>
+</div>
+<!-- Product Card 1: Hamburguesa Clásica La Terraza -->
+<div class="dish-card bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col transition-all hover:shadow-md">
+<div class="relative w-full h-48 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close-up gourmet handcrafted cheeseburger on artisan glazed brioche bun, 180g juicy beef patty with melted sharp cheddar cheese, crisp butterhead lettuce, ripe heirloom tomato slice, rustic garden restaurant wooden table with warm golden sunlight and soft green foliage bokeh." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkTzjJjnp58n50zHFbIc5FiYvoH_0Ksbgv6EmymEKwuWifar4V6pLWUw00I40XDtIi-nhcOcZvbjj2QmDprQNNzMS76k7KlK-Vf-pWF0FeHW57foF5YEA6N6Dwpro_DRbprAvIyXwn_f_hmjv2Qmmj6oC8sKi91Eb2X38qBQgIgD0bRQbg2V31NkDU_DP4KT7sL8Hnnu2jAZmoL7ZzokwIr7yTdJPgIqDQOCK_ilQ"/>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm shadow-md">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+<span>Top 1 Popular</span>
+</div>
+<div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-inverse-surface/80 backdrop-blur-md text-inverse-on-surface font-label-sm text-label-sm">
+<span>15 min</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col justify-between flex-1 gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between gap-space-xs">
+<h4 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Hamburguesa Clásica La Terraza</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">180g carne de res artesanal, queso cheddar madurado, cebolla caramelizada y pan brioche sellado en mantequilla.</p>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Carne de res</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Pan Brioche</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t-0">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Precio</span>
+<span class="font-currency-display text-currency-display text-primary">Bs. 45,00</span>
+</div>
+<button class="add-dish-btn h-10 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center gap-space-xs active:scale-95 transition-all shadow-sm" data-name="Hamburguesa Clásica La Terraza" data-price="45.00">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Agregar</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2: Pollo a la Plancha con Papas Rústicas -->
+<div class="dish-card bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col transition-all hover:shadow-md">
+<div class="relative w-full h-48 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Plated grilled chicken breast with golden herb grill marks, served with rosemary roasted rustic potato wedges, grilled zucchini and sweet baby carrots on a designer slate ceramic plate, clean warm culinary aesthetic, natural lighting, high end restaurant style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIeIBkwId51vS6bTZp_RiNeBVwcojMX_koWFCz_R4blBjOZO3X9BSxcJwjAPhhiNFnSeYRTTznY7WM22GAjEkbzv1vLOWVKlbIutWhQ9VdS8lXTkWjrGKrGwMw3MF5HC8wZr87CRudPh3qy7LG5_uhzqNyjBbddpI81qV0awBBEVYyfpWUUk6037t_GIcyHZlg1229owNb5Mpaen0MMzu_zV4eMECQwKcwuTUsjMw"/>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-md">
+<span class="material-symbols-outlined text-[14px]">health_and_safety</span>
+<span>Saludable</span>
+</div>
+<div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-inverse-surface/80 backdrop-blur-md text-inverse-on-surface font-label-sm text-label-sm">
+<span>18 min</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col justify-between flex-1 gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between gap-space-xs">
+<h4 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Pollo a la Plancha con Papas Rústicas</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Filete pechuga marinada en finas hierbas, romero fresco, acompañado de vegetales asados al carbón y papas doradas.</p>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container-low text-primary font-label-sm text-label-sm">Sin Gluten</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Hierbas frescas</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t-0">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Precio</span>
+<span class="font-currency-display text-currency-display text-primary">Bs. 35,00</span>
+</div>
+<button class="add-dish-btn h-10 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center gap-space-xs active:scale-95 transition-all shadow-sm" data-name="Pollo a la Plancha" data-price="35.00">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Agregar</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3: Pizza 4 Quesos Familiar -->
+<div class="dish-card bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col transition-all hover:shadow-md">
+<div class="relative w-full h-48 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Traditional wood fired artisanal four cheese pizza with charred blistered sourdough crust, bubbling melted mozzarella, creamy gorgonzola, aged parmesan shavings, and smoked provolone, sprinkled with fresh basil leaf, on rustic dark wooden board, warm oven glow ambience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqYYOdrSJwjcWoJ1zHmQjTyf4PQwtONsr1gvGHXX358RUNXJOqqkDSNQufGt2POZVVfpB_PXwDfiXrTewrL9gTQdXLr9etPgEnK5RtcMm6yhwqFlbB2Awtz-cXJMgologATyiotm4W0AseUy-xPJyfh2SOsAnTKMtR_LJUakc2ToaaNJBXl10wqi-j6oW011ZekJZK2lGSyeDwg2vZakFFDK11ISMbR1vuBCEWhrE"/>
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container text-on-tertiary font-label-sm text-label-sm shadow-md">
+<span class="material-symbols-outlined text-[14px]">groups</span>
+<span>Para Compartir (3-4 pax)</span>
+</div>
+<div class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-inverse-surface/80 backdrop-blur-md text-inverse-on-surface font-label-sm text-label-sm">
+<span>20 min</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col justify-between flex-1 gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-start justify-between gap-space-xs">
+<h4 class="font-headline-sm text-headline-sm text-on-surface leading-tight">Pizza 4 Quesos Familiar (Masa Madre)</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">Masa madre artesanal de 48h de fermentación lenta en horno a la leña, mozzarella fior di latte, gorgonzola, provolone y parmesano.</p>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Horno de leña</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Vegetariano</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs border-t-0">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Precio</span>
+<span class="font-currency-display text-currency-display text-primary">Bs. 90,00</span>
+</div>
+<button class="add-dish-btn h-10 px-space-md rounded-lg bg-primary-container text-on-primary-container font-label-md text-label-md flex items-center gap-space-xs active:scale-95 transition-all shadow-sm" data-name="Pizza 4 Quesos Familiar" data-price="90.00">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Agregar</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Bebidas Artesanales & Refrescos -->
+<section class="px-space-md mt-space-xl flex flex-col gap-space-md" id="bebidas">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Bebidas Artesanales & Cava</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Maridaje ideal y refrescos naturales</p>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase font-bold tracking-wider">Refrescantes</span>
+</div>
+<div class="grid grid-cols-1 gap-space-sm">
+<!-- Drink Item 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex items-center gap-space-md">
+<div class="relative w-24 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Refreshing frosted highball glass of craft mint and ginger lemonade with crushed frappe ice, garnished with fresh peppermint sprigs and lemon wheel slices, condensation droplets on glass, bright sunlight restaurant terrace setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUJveo_a3Dhh2zrNEUnklPg2J6q-yDuPQWBeXWOf6uN0u1yPSQz-Xo1_Ab8asZKmD-ARDD5GJf3HTxKxPRp131pVS7OpxUm04BZc8gA2vl5vT9fZuy8XChU95lN_Q4ay6tSkGnU0A0AiFMtiZBpUwqFqOg79iez8yce1HIQOQWOpA0-KaPSA8N55n4ikozO0NYVGoJClvai5lPqxK6-NabwcDGixAle0cMCPI_8gU"/>
+<span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-inverse-surface/80 text-inverse-on-surface text-[10px] font-bold">500ml</span>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0 py-0.5">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Limonada Menta & Jengibre</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-0.5">Jengibre orgánico macerado, hierbabuena fresca y hielo frappé.</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="font-currency-display text-currency-display text-primary">Bs. 15,00</span>
+<button class="add-dish-btn h-9 px-space-sm rounded-lg bg-surface-container-low text-primary hover:bg-primary hover:text-on-primary font-label-md text-label-md flex items-center gap-1 active:scale-95 transition-all" data-name="Limonada Menta & Jengibre" data-price="15.00">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Pedir</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Drink Item 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex items-center gap-space-md">
+<div class="relative w-24 h-24 rounded-lg overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Elegant clear wine glass filled with deep ruby red Cabernet Sauvignon wine, soft backlighting highlighting clarity and color, dark wooden table setting with grape leaves, high-end fine dining ambiance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-CjtivT2vVzSALynKWLW7tbAANrybLaUhT36zSt3MG72Kbhb9pHF7v2YLbN87fnRdOAzQNsINZocIrPyMF_lpwcOIdu1Dr_9wP9-eturXtZT45y0BIa3sZ21NZwmo5zunhLoG6c7O0bjXWxSBqHAaVAhLxO2pWw5EzkGwq0j6q8uZiP7UfV_SMFGmMWoMLNGGAoaEo67ltPH2ncQaUH-vKX2LMJr72-yMrSt2MJg"/>
+<span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-inverse-surface/80 text-inverse-on-surface text-[10px] font-bold">Copa</span>
+</div>
+<div class="flex flex-col justify-between flex-1 min-w-0 py-0.5">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface truncate">Copa Cabernet Sauvignon</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1 mt-0.5">Bodega Tarija selección de altura, notas de roble y frutos negros.</p>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="font-currency-display text-currency-display text-primary">Bs. 28,00</span>
+<button class="add-dish-btn h-9 px-space-sm rounded-lg bg-surface-container-low text-primary hover:bg-primary hover:text-on-primary font-label-md text-label-md flex items-center gap-1 active:scale-95 transition-all" data-name="Copa Vino Tinto Tarija" data-price="28.00">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Pedir</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Dietary Notification / Delight Toast -->
+<section class="px-space-md mt-space-xl mb-4">
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[20px]">info</span>
+</div>
+<div class="flex flex-col">
+<h5 class="font-headline-sm text-headline-sm text-on-surface">¿Alergias o preferencias especiales?</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Puedes especificar notas directas al chef (término de carne, sin sal agregada, aderezos aparte) al confirmar tu comanda.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Inline Interaction Logic -->
+<script>
+  (function initMenuInteractions() {
+    // Interactive buttons feedback & simulated addition
+    const addButtons = document.querySelectorAll('.add-dish-btn');
+    addButtons.forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        const dishName = this.dataset.name || 'Platillo';
+        const originalContent = this.innerHTML;
+        
+        // Tactile micro-feedback
+        this.innerHTML = '<span class="material-symbols-outlined text-[18px]">check</span><span>Agregado</span>';
+        this.classList.remove('bg-primary-container', 'text-on-primary-container', 'bg-surface-container-low', 'text-primary');
+        this.classList.add('bg-primary', 'text-on-primary');
+
+        setTimeout(() => {
+          this.innerHTML = originalContent;
+          this.classList.remove('bg-primary', 'text-on-primary');
+          this.classList.add('bg-primary-container', 'text-on-primary-container');
+        }, 1200);
+      });
+    });
+
+    // Filter pills toggling
+    const filterPills = document.querySelectorAll('.filter-pill');
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', function() {
+        filterPills.forEach(p => {
+          p.classList.remove('bg-primary', 'text-on-primary');
+          p.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        });
+        this.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+        this.classList.add('bg-primary', 'text-on-primary');
+      });
+    });
+
+    // Waiter & Bill calls notifications
+    const waiterBtn = document.getElementById('btn-call-waiter');
+    if (waiterBtn) {
+      waiterBtn.addEventListener('click', function() {
+        alert('Mozo notificado para Mesa 04 (Terraza Jardín). Se acercará en un momento.');
+      });
+    }
+
+    const billBtn = document.getElementById('btn-request-bill');
+    if (billBtn) {
+      billBtn.addEventListener('click', function() {
+        alert('Solicitud de cuenta enviada a caja para Mesa 04.');
+      });
+    }
+
+    // Dish live search filtering
+    const searchInput = document.getElementById('dish-search');
+    if (searchInput) {
+      searchInput.addEventListener('input', function(e) {
+        const query = e.target.value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.dish-card');
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          if (text.includes(query) || query === '') {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    }
+  })();
+</script></main><div class="fixed bottom-0 inset-x-0 z-50 pb-safe pointer-events-none"><div class="px-space-md mb-space-sm pointer-events-auto"><div class="w-full bg-inverse-surface text-inverse-on-surface rounded-xl shadow-[0_8px_20px_rgba(0,0,0,0.18)] p-space-sm flex items-center justify-between"><div class="flex items-center gap-space-md pl-space-xs"><div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[22px]">shopping_bag</span></div><div class="flex flex-col"><span class="font-label-sm text-label-sm text-inverse-primary uppercase tracking-wide">2 platillos agregados</span><span class="font-currency-display text-currency-display text-inverse-on-surface">Bs. 135,00</span></div></div><a class="h-11 px-space-lg rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:opacity-95 active:scale-95 transition-all shrink-0" data-path="mi-orden" href="#"><span>Ver Orden</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a></div></div><nav class="pointer-events-auto bg-surface/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-space-sm"><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 transition-all text-primary font-bold" data-path="menu-carta" href="#"><span class="material-symbols-outlined text-[22px]">restaurant_menu</span><span class="font-label-sm text-label-sm">Menú</span></a><a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-on-surface-variant transition-all" data-path="bebidas-y-cocteles" href="#"><span class="material-symbols-outlined text-[22px]">local_bar</span><span class="font-label-sm text-label-sm">Bebidas</span></a><a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-on-surface-variant transition-all" data-path="mi-orden" href="#"><span class="material-symbols-outlined text-[22px]">receipt_long</span><span class="font-label-sm text-label-sm">Cuenta</span></a><a class="flex flex-col items-center justify-center gap-0.5 w-16 h-12 text-on-surface-variant transition-all" data-path="asistencia-mesa" href="#"><span class="material-symbols-outlined text-[22px]">support_agent</span><span class="font-label-sm text-label-sm">Ayuda</span></a></div></nav></div></body></html>

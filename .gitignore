@@ -1,0 +1,24 @@
+# entorno
+.env
+*.local
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+backend/staticfiles/
+backend/schema.generated.yml
+# node
+node_modules/
+frontend/dist/
+frontend/dev-dist/
+# editores y sistema
+.idea/
+.DS_Store
+Thumbs.db
+# claude local
+.claude/
+infra/pgbouncer/userlist.txt
+stitch_respaldo_previo_a_normalizacion/

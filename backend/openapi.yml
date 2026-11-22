@@ -1,0 +1,136 @@
+openapi: 3.0.3
+info:
+  title: RestoOS API
+  version: 0.1.0
+  description: 'API de RestoOS (nombre provisional). Fase 0: base multi-tenant.'
+paths:
+  /api/v1/branches/:
+    get:
+      operationId: v1_branches_list
+      description: Sucursales del tenant de la sesión. El identificador de otro tenant
+        responde 404 (no 403).
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Branch'
+          description: ''
+    post:
+      operationId: v1_branches_create
+      description: Sucursales del tenant de la sesión. El identificador de otro tenant
+        responde 404 (no 403).
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Branch'
+        required: true
+      security:
+      - tenantSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Branch'
+          description: ''
+  /api/v1/branches/{id}/:
+    get:
+      operationId: v1_branches_retrieve
+      description: Sucursales del tenant de la sesión. El identificador de otro tenant
+        responde 404 (no 403).
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: Un Cadena UUID que identifique este branch.
+        required: true
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Branch'
+          description: ''
+  /api/v1/health/live/:
+    get:
+      operationId: v1_health_live_retrieve
+      summary: El proceso está vivo
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/health/ready/:
+    get:
+      operationId: v1_health_ready_retrieve
+      summary: Base de datos y Redis disponibles
+      tags:
+      - v1
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+components:
+  schemas:
+    Branch:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        code:
+          type: string
+          maxLength: 24
+        name:
+          type: string
+          maxLength: 120
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - code
+      - created_at
+      - id
+      - name
+  securitySchemes:
+    tenantSession:
+      type: apiKey
+      in: cookie
+      name: restoos_sid
+      description: Sesión del servidor (cookie HttpOnly).

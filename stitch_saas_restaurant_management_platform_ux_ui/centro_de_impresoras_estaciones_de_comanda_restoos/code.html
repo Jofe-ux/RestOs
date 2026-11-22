@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-error":"#ffffff","inverse-on-surface":"#eaf1ff","inverse-primary":"#4edea3","on-secondary-container":"#684000","secondary-container":"#fea619","on-surface":"#0b1c30","inverse-surface":"#213145","on-primary-container":"#00422b","surface-bright":"#f8f9ff","on-primary":"#ffffff","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#ffb95f","on-primary-fixed":"#002113","on-secondary":"#ffffff","on-secondary-fixed":"#2a1700","error":"#ba1a1a","error-container":"#ffdad6","on-error-container":"#93000a","outline":"#6c7a71","primary":"#006c49","tertiary-fixed-dim":"#ffb599","on-primary-fixed-variant":"#005236","surface-container":"#e5eeff","tertiary-fixed":"#ffdbce","tertiary-container":"#ff7d47","primary-fixed-dim":"#4edea3","on-tertiary-fixed-variant":"#7f2b00","secondary-fixed":"#ffddb8","surface-container-low":"#eff4ff","surface-container-high":"#dce9ff","surface":"#f8f9ff","primary-container":"#10b981","primary-fixed":"#6ffbbe","surface-container-highest":"#d3e4fe","surface-dim":"#cbdbf5","on-surface-variant":"#3c4a42","surface-tint":"#006c49","on-background":"#0b1c30","tertiary":"#a73a00","secondary":"#855300","surface-variant":"#d3e4fe","on-secondary-fixed-variant":"#653e00","on-tertiary":"#ffffff","background":"#f8f9ff","on-tertiary-fixed":"#370e00","on-tertiary-container":"#682100","outline-variant":"#bbcabf"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"1.5rem","space-xs":"0.25rem","space-xl":"1.5rem","space-md":"0.75rem","gutter-dense":"0.5rem","margin-mobile":"0.75rem","space-sm":"0.5rem","space-lg":"1rem","gutter":"1rem"},"fontFamily":{"label-md":["Inter"],"headline-xl":["Inter"],"body-md":["Inter"],"currency-display":["Inter"],"headline-md":["Inter"],"headline-xl-mobile":["Inter"],"headline-sm":["Inter"],"headline-lg":["Inter"],"body-sm":["Inter"],"label-lg":["Inter"],"body-lg":["Inter"],"label-sm":["Inter"]},"fontSize":{"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"currency-display":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 flex items-center px-6 gap-3 shrink-0"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[22px]">restaurant</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-none tracking-tight">RestoOS</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Panel del restaurante</span></div></div><nav class="px-3 py-4 flex flex-col gap-6" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Operaciones & Sala</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="dashboard-admin" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-md text-body-md">Dashboard Admin</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="punto-de-venta-pos" href="#"><span class="material-symbols-outlined text-[18px]">point_of_sale</span><span class="font-body-md text-body-md">Punto de Venta POS</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="mesas-y-salon" href="#"><span class="material-symbols-outlined text-[18px]">table_restaurant</span><span class="font-body-md text-body-md">Mesas y Salón</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="editor-visual-de-salon" href="#"><span class="material-symbols-outlined text-[18px]">floor</span><span class="font-body-md text-body-md">Editor Visual de Salón</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="reservas-lista-de-espera" href="#"><span class="material-symbols-outlined text-[18px]">event_seat</span><span class="font-body-md text-body-md">Reservas & Espera</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="delivery-para-llevar" href="#"><span class="material-symbols-outlined text-[18px]">two_wheeler</span><span class="font-body-md text-body-md">Delivery & Para Llevar</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="cocina-kds" href="#"><span class="material-symbols-outlined text-[18px]">skillet</span><span class="font-body-md text-body-md">Cocina KDS</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Gestión Culinaria</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="administracion-de-menu" href="#"><span class="material-symbols-outlined text-[18px]">menu_book</span><span class="font-body-md text-body-md">Administración de Menú</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="inventario" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span class="font-body-md text-body-md">Inventario</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="recetas-y-escandallos" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-body-md text-body-md">Recetas y Escandallos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="compras-y-proveedores" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span class="font-body-md text-body-md">Compras y Proveedores</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Clientes & Fidelización</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="clientes-crm-lealtad" href="#"><span class="material-symbols-outlined text-[18px]">loyalty</span><span class="font-body-md text-body-md">Clientes CRM & Lealtad</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="notificaciones-alertas" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="font-body-md text-body-md">Notificaciones & Alertas</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Finanzas & Config</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="reportes-financieros" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-body-md text-body-md">Reportes Financieros</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="gastos" href="#"><span class="material-symbols-outlined text-[18px]">receipt</span><span class="font-body-md text-body-md">Gastos Operativos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="apertura-de-caja" href="#"><span class="material-symbols-outlined text-[18px]">lock_open</span><span class="font-body-md text-body-md">Apertura de Caja</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="cierre-de-caja" href="#"><span class="material-symbols-outlined text-[18px]">lock_clock</span><span class="font-body-md text-body-md">Cierre de Caja</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="autorizaciones" href="#"><span class="material-symbols-outlined text-[18px]">verified_user</span><span class="font-body-md text-body-md">Autorizaciones</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-bold rounded-lg" data-path="impresoras" href="#"><span class="material-symbols-outlined text-[18px]">print</span><span class="font-body-md text-body-md">Impresoras</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="usuarios-y-roles" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span class="font-body-md text-body-md">Usuarios y Roles</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="auditoria" href="#"><span class="material-symbols-outlined text-[18px]">history</span><span class="font-body-md text-body-md">Auditoría</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="configuracion" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-md">Configuración General</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="mi-suscripcion" href="#"><span class="material-symbols-outlined text-[18px]">workspace_premium</span><span class="font-body-md text-body-md">Mi Suscripción</span></a></div></nav></div><div class="p-4 bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">SaaS Sincronizado</span></div><span class="font-label-sm text-label-sm text-outline">Diseño v0.1</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-primary text-[18px]">store</span>
+<span class="font-label-md text-label-md text-on-surface">Calacoto / Central</span>
+<span class="material-symbols-outlined text-outline text-[16px]">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed">
+<span class="material-symbols-outlined text-[14px]">lock_open</span>
+<span class="font-label-sm text-label-sm">Caja Abierta (Turno AM)</span>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full">
+</span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="font-label-md text-label-md text-on-surface leading-tight">Alejandro Ramos</span>
+<span class="font-body-sm text-body-sm text-outline leading-tight">Administrador General</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header><main class="w-full pt-16 px-8 min-h-screen bg-background"><div class="flex flex-col w-full">
+<!-- Content Container -->
+<div class="py-8 space-y-8">
+<!-- Top Breadcrumb & Executive Actions Header -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center gap-2 text-outline font-label-sm uppercase tracking-wider">
+<span>Finanzas & Config</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Dispositivos & Hardware</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">
+          Centro de Impresoras & Enrutamiento de Comandas
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+          Monitoreo de conectividad LAN/Wi-Fi/Bluetooth, estado de rollos de papel térmico y reglas de despacho de pedidos a cocina, barra y caja.
+        </p>
+</div>
+<!-- Action Buttons Bar -->
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-all duration-150 active:scale-95 shadow-sm" id="btn-restart-spooler" onclick="triggerSpoolerRestart()">
+<span class="material-symbols-outlined text-[18px] text-tertiary">restart_alt</span>
+<span class="font-label-md text-label-md">Reiniciar Spooler Local</span>
+</button>
+<button class="flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-all duration-150 active:scale-95 shadow-sm" onclick="triggerNetworkTest()">
+<span class="material-symbols-outlined text-[18px] text-secondary">print_connect</span>
+<span class="font-label-md text-label-md">Imprimir Test en Red</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container transition-all duration-150 active:scale-95 shadow-md" onclick="toggleModal('modal-add-printer')">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span class="font-label-md text-label-md">+ Conectar Nueva Impresora</span>
+</button>
+</div>
+</div>
+<!-- General Network & Spooler Health Monitor (KPI Bento) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<!-- Metric 1: Impresoras Conectadas -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-5 shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Impresoras Conectadas</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface">5 <span class="font-headline-md text-headline-md text-outline">/ 6</span></span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+                83.3% Online
+              </span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">print</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-2 text-secondary">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">1 dispositivo con advertencia de papel</span>
+</div>
+</div>
+<!-- Metric 2: Latencia Media LAN -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-5 shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Latencia Media LAN</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface">12<span class="font-label-md text-label-md text-outline font-normal"> ms</span></span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold">Excelente</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">speed</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-outline">Subred: 192.168.1.0/24</span>
+<!-- Inline Sparkline Metric -->
+<svg class="w-24 h-6" fill="none" viewbox="0 0 96 24">
+<path class="text-primary-container" d="M2 18 L18 14 L34 16 L50 9 L66 12 L82 8 L94 10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+<!-- Metric 3: Tickets Procesados Turno -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-5 shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Tickets Procesados Turno</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface">248</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">Turno AM</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[24px]">receipt_long</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">0 tickets perdidos en búfer de memoria</span>
+</div>
+</div>
+<!-- Metric 4: Servidor Spooler de Respaldo -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-5 shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Spooler & Failover</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-primary">Activo & Sinc.</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">alt_route</span>
+</div>
+</div>
+<div class="mt-4 pt-3 flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            Conmutación hacia: <strong class="text-on-surface">Pase Cocina</strong>
+</span>
+</div>
+</div>
+</div>
+<!-- Live Alerts Banner (Failover Triggered) -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-error-container text-on-error-container shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-error text-on-error flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">error</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg block leading-tight">Alerta de Desvío Automático: Impresora Delivery Offline</span>
+<span class="font-body-sm text-body-sm opacity-90">3 comandas de pedidos online fueron desviadas temporalmente a 'Impresora Pre-cuenta & Caja Principal' (192.168.1.105) para evitar demoras en cocina.</span>
+</div>
+</div>
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-lowest text-error font-label-md text-label-md hover:bg-surface-bright shadow-sm shrink-0 transition-colors" onclick="openDiagnostics('192.168.1.150')">
+        Ver Diagnóstico
+      </button>
+</div>
+<!-- Section Title & Filter Tabs -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+<div class="flex items-center gap-3">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Estaciones de Impresión Físicas</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">6 Terminales</span>
+</div>
+<div class="flex items-center gap-2 p-1 bg-surface-container-high rounded-xl">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm">Todas (6)</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md">Cocina & Barra (4)</button>
+<button class="px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md">Caja & Despacho (2)</button>
+</div>
+</div>
+<!-- Interactive Grid of Printing Devices (6 Detailed Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Card 1: Impresora Cocina Caliente -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="space-y-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm inline-flex items-center gap-1 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                En Línea (Online)
+              </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cocina Caliente</h3>
+<p class="font-body-sm text-body-sm text-outline">Parrilla, Hornos & Salteados</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">skillet</span>
+</div>
+</div>
+<!-- Model & Connectivity Specs -->
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex justify-between items-center">
+<span class="text-outline">Modelo:</span>
+<span class="font-semibold text-on-surface">Epson TM-T88VI</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline">IP / Puerto:</span>
+<span class="font-mono text-xs font-semibold text-on-surface">192.168.1.140:9100</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline">Interfaz:</span>
+<span class="inline-flex items-center gap-1 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary">lan</span> Ethernet LAN
+              </span>
+</div>
+</div>
+<!-- Thermal Paper Gauge -->
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">receipt</span> Rollo Térmico 80mm
+              </span>
+<span class="font-label-md text-label-md text-on-surface">78%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full transition-all duration-300" style="width: 78%"></div>
+</div>
+</div>
+<!-- Categories Routed -->
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1.5">Enrutamiento Activo:</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Carnes & Cortes</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Pastas Caseras</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Guarniciones Calientes</span>
+</div>
+</div>
+</div>
+<!-- Action Footer -->
+<div class="pt-5 mt-5 border-t border-surface-container-high/60 flex items-center justify-between gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors" onclick="printTestPage('192.168.1.140', 'Cocina Caliente')">
+<span class="material-symbols-outlined text-[16px]">print</span> Prueba
+          </button>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors" id="btn-pause-1" onclick="togglePause('printer-1')">
+              Pausar
+            </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-md text-label-md transition-colors" onclick="openConfig('Cocina Caliente', '192.168.1.140')">
+              Configurar
+            </button>
+</div>
+</div>
+</div>
+<!-- Card 2: Impresora Cuarto Frío & Pastelería -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="space-y-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm inline-flex items-center gap-1 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                En Línea (Online)
+              </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cuarto Frío & Pastelería</h3>
+<p class="font-body-sm text-body-sm text-outline">Garde Manger & Repostería</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">ac_unit</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex justify-between items-center">
+<span class="text-outline">Modelo:</span>
+<span class="font-semibold text-on-surface">Bixolon SRP-330II</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline">IP / Puerto:</span>
+<span class="font-mono text-xs font-semibold text-on-surface">192.168.1.141:9100</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline">Interfaz:</span>
+<span class="inline-flex items-center gap-1 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary">lan</span> Fast Ethernet
+              </span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">receipt</span> Rollo Térmico 80mm
+              </span>
+<span class="font-label-md text-label-md text-on-surface">45%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full transition-all duration-300" style="width: 45%"></div>
+</div>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1.5">Enrutamiento Activo:</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Ensaladas & Crudos</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Entradas Frías</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Postres & Heladería</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Ceviches</span>
+</div>
+</div>
+</div>
+<div class="pt-5 mt-5 border-t border-surface-container-high/60 flex items-center justify-between gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors" onclick="printTestPage('192.168.1.141', 'Cuarto Frío')">
+<span class="material-symbols-outlined text-[16px]">print</span> Prueba
+          </button>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors">
+              Pausar
+            </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-md text-label-md transition-colors" onclick="openConfig('Cuarto Frío & Pastelería', '192.168.1.141')">
+              Configurar
+            </button>
+</div>
+</div>
+</div>
+<!-- Card 3: Impresora Barra & Coctelería -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="space-y-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm inline-flex items-center gap-1 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                En Línea (Online)
+              </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Barra & Coctelería</h3>
+<p class="font-body-sm text-body-sm text-outline">Cocktails, Bebidas & Café</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">local_bar</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex justify-between items-center">
+<span class="text-outline">Modelo:</span>
+<span class="font-semibold text-on-surface">Star Micronics TSP143III</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline">IP / Puerto:</span>
+<span class="font-mono text-xs font-semibold text-on-surface">192.168.1.142:9100</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline">Interfaz:</span>
+<span class="inline-flex items-center gap-1 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary">wifi</span> Wi-Fi 5GHz (Señal: -48dBm)
+              </span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">receipt</span> Rollo Térmico 80mm
+              </span>
+<span class="font-label-md text-label-md text-on-surface">85%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full transition-all duration-300" style="width: 85%"></div>
+</div>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1.5">Enrutamiento Activo:</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Tragos de Autor</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Cervezas Artesanales</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Vinos por Copa</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Cafetería & Té</span>
+</div>
+</div>
+</div>
+<div class="pt-5 mt-5 border-t border-surface-container-high/60 flex items-center justify-between gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors" onclick="printTestPage('192.168.1.142', 'Barra')">
+<span class="material-symbols-outlined text-[16px]">print</span> Prueba
+          </button>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors">
+              Pausar
+            </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-md text-label-md transition-colors" onclick="openConfig('Barra & Coctelería', '192.168.1.142')">
+              Configurar
+            </button>
+</div>
+</div>
+</div>
+<!-- Card 4: Impresora Pre-cuenta & Caja Principal -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="space-y-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm inline-flex items-center gap-1 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                En Línea (Online)
+              </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pre-cuenta & Caja Central</h3>
+<p class="font-body-sm text-body-sm text-outline">Terminal Caja AM/PM</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">point_of_sale</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex justify-between items-center">
+<span class="text-outline">Modelo:</span>
+<span class="font-semibold text-on-surface">Epson TM-m30III</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline">IP / Conexión:</span>
+<span class="font-mono text-xs font-semibold text-on-surface">192.168.1.105 (Dual BT/LAN)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline">Dispositivo Anfitrión:</span>
+<span class="inline-flex items-center gap-1 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary">tablet_mac</span> iPad Pro Mostrador
+              </span>
+</div>
+</div>
+<div class="space-y-1.5">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">receipt</span> Rollo Térmico 80mm
+              </span>
+<span class="font-label-md text-label-md text-on-surface">92%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full transition-all duration-300" style="width: 92%"></div>
+</div>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1.5">Documentos Habilitados:</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Comprobantes internos</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Pre-cuentas Mesa</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Arqueo de Turno (Cierre X/Z)</span>
+</div>
+</div>
+</div>
+<div class="pt-5 mt-5 border-t border-surface-container-high/60 flex items-center justify-between gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors" onclick="printTestPage('192.168.1.105', 'Caja')">
+<span class="material-symbols-outlined text-[16px]">print</span> Prueba
+          </button>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors">
+              Pausar
+            </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-md text-label-md transition-colors" onclick="openConfig('Pre-cuenta & Caja', '192.168.1.105')">
+              Configurar
+            </button>
+</div>
+</div>
+</div>
+<!-- Card 5: Impresora Pase / Maître (Alerta Rollo Bajo) -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="space-y-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm inline-flex items-center gap-1 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                Rollo Bajo (10% Papel)
+              </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pase Cocina / Maître</h3>
+<p class="font-body-sm text-body-sm text-outline">Consolidado Mesa & Backup Central</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">soup_kitchen</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex justify-between items-center">
+<span class="text-outline">Modelo:</span>
+<span class="font-semibold text-on-surface">Epson TM-T20III</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline">IP / Puerto:</span>
+<span class="font-mono text-xs font-semibold text-on-surface">192.168.1.145:9100</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline">Interfaz:</span>
+<span class="inline-flex items-center gap-1 text-on-surface font-medium">
+<span class="material-symbols-outlined text-[16px] text-primary">lan</span> LAN Cableado
+              </span>
+</div>
+</div>
+<!-- Low Paper Alert Component -->
+<div class="space-y-1.5 p-3 rounded-lg bg-secondary-fixed/30">
+<div class="flex justify-between text-body-sm font-body-sm">
+<span class="text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">emergency</span> Quedan ~12 metros
+              </span>
+<span class="font-label-md text-label-md text-secondary">10%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full transition-all duration-300" style="width: 10%"></div>
+</div>
+<button class="w-full mt-2 py-1.5 px-3 rounded-lg bg-surface-container-lowest text-secondary hover:bg-secondary-fixed hover:text-on-secondary font-label-sm text-label-sm shadow-sm transition-colors text-center" onclick="confirmPaperReplacement('Pase Cocina')">
+              Confirmar Reemplazo de Rollo
+            </button>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1.5">Función Maître:</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Comanda Consolidada</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Espejo de Respaldo Failover</span>
+</div>
+</div>
+</div>
+<div class="pt-5 mt-5 border-t border-surface-container-high/60 flex items-center justify-between gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1 transition-colors" onclick="printTestPage('192.168.1.145', 'Pase')">
+<span class="material-symbols-outlined text-[16px]">print</span> Prueba
+          </button>
+<div class="flex items-center gap-1.5">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant font-label-md text-label-md transition-colors">
+              Pausar
+            </button>
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-md text-label-md transition-colors" onclick="openConfig('Pase Cocina / Maître', '192.168.1.145')">
+              Configurar
+            </button>
+</div>
+</div>
+</div>
+<!-- Card 6: Impresora Delivery & Empaque Takeout (OFFLINE) -->
+<div class="flex flex-col justify-between rounded-xl bg-surface-container-lowest p-6 shadow-sm hover:shadow-md transition-shadow duration-200">
+<div class="space-y-4">
+<div class="flex items-start justify-between gap-2">
+<div>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm inline-flex items-center gap-1 mb-2">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                Sin Conexión (Offline)
+              </span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Delivery & Takeout</h3>
+<p class="font-body-sm text-body-sm text-outline">Empaque & Despacho Rápido</p>
+</div>
+<div class="w-10 h-10 rounded-lg bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[22px]">two_wheeler</span>
+</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex justify-between items-center">
+<span class="text-outline">Modelo:</span>
+<span class="font-semibold text-on-surface">Xprinter XP-N160II</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline">IP Asignada:</span>
+<span class="font-mono text-xs font-semibold text-error">192.168.1.150 (Inalcanzable)</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-outline">Motivo Error:</span>
+<span class="inline-flex items-center gap-1 text-error font-medium">
+<span class="material-symbols-outlined text-[16px]">link_off</span> Enlace físico caído (Cable/RJ45)
+              </span>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-error-container/40 space-y-1">
+<span class="font-label-sm text-label-sm text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">swap_horiz</span> FAILOVER ACTIVO
+            </span>
+<p class="font-body-sm text-body-sm text-on-surface">
+              Los tickets de pedidos Web se redirigen automáticamente a la <strong class="text-primary">Impresora Pre-cuenta (Caja)</strong>.
+            </p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1.5">Categorías Afectadas:</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm opacity-60">Etiquetas Adhesivas</span>
+<span class="px-2 py-0.5 rounded-md bg-surface-container text-on-surface-variant font-label-sm text-label-sm opacity-60">Bolsa Delivery</span>
+</div>
+</div>
+</div>
+<div class="pt-5 mt-5 border-t border-surface-container-high/60 flex items-center justify-between gap-2">
+<button class="w-full py-2 px-3 rounded-lg bg-error text-on-error hover:opacity-90 font-label-md text-label-md flex items-center justify-center gap-2 transition-opacity shadow-sm" onclick="pingPrinter('192.168.1.150')">
+<span class="material-symbols-outlined text-[18px]">sync_problem</span>
+<span>Reconectar / Diagnóstico IP</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Smart Routing Matrix & Menu Category Allocation -->
+<div class="rounded-xl bg-surface-container-lowest p-6 shadow-sm space-y-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Matriz de Enrutamiento Inteligente de Platillos</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Configuración de despacho automático por familia de producto, avisos sonoros (buzzer) y copia de contingencia (Mirroring).
+          </p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-md text-label-md flex items-center gap-2 transition-colors shadow-sm" onclick="saveRoutingChanges()">
+<span class="material-symbols-outlined text-[18px]">save</span> Guardar Reglas de Despacho
+          </button>
+</div>
+</div>
+<!-- Routing Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-surface-container-high font-label-sm text-label-sm uppercase tracking-wider text-outline">
+<th class="py-3 px-4">Familia / Categoría de Menú</th>
+<th class="py-3 px-4">Impresora Principal</th>
+<th class="py-3 px-4">Copia Espejo (Mirror)</th>
+<th class="py-3 px-4 text-center">Formato de Comanda</th>
+<th class="py-3 px-4 text-center">Buzzer Acústico</th>
+<th class="py-3 px-4 text-center">Corte Automático</th>
+<th class="py-3 px-4 text-right">Estado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high font-body-md text-body-md text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4 font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">restaurant</span>
+                Carnes, Parrillas & Guarniciones
+              </td>
+<td class="py-3.5 px-4">
+<select class="bg-surface-container px-3 py-1.5 rounded-lg text-on-surface text-body-sm font-body-sm focus:outline-none focus:ring-2 focus:ring-primary">
+<option selected="">Impresora Cocina Caliente (192.168.1.140)</option>
+<option>Impresora Pase Cocina (192.168.1.145)</option>
+</select>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">content_copy</span> Pase Maître
+                </span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-sm text-label-sm">Letra Grande (Cocina)</span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="material-symbols-outlined text-primary text-[20px]">content_cut</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Activo</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4 font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">nutrition</span>
+                Ensaladas, Entradas Frías & Ceviches
+              </td>
+<td class="py-3.5 px-4">
+<select class="bg-surface-container px-3 py-1.5 rounded-lg text-on-surface text-body-sm font-body-sm focus:outline-none focus:ring-2 focus:ring-primary">
+<option selected="">Cuarto Frío & Pastelería (192.168.1.141)</option>
+<option>Cocina Caliente (192.168.1.140)</option>
+</select>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-outline text-body-sm font-body-sm italic">Sin copia</span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-sm text-label-sm">Estándar 80mm</span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="material-symbols-outlined text-primary text-[20px]">content_cut</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Activo</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4 font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">local_bar</span>
+                Coctelería, Cervezas, Vinos & Cafetería
+              </td>
+<td class="py-3.5 px-4">
+<select class="bg-surface-container px-3 py-1.5 rounded-lg text-on-surface text-body-sm font-body-sm focus:outline-none focus:ring-2 focus:ring-primary">
+<option selected="">Impresora Barra & Coctelería (192.168.1.142)</option>
+<option>Caja Principal (192.168.1.105)</option>
+</select>
+</td>
+<td class="py-3.5 px-4">
+<span class="text-outline text-body-sm font-body-sm italic">Sin copia</span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-sm text-label-sm">Compacto Bar</span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="material-symbols-outlined text-primary text-[20px]">content_cut</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">Activo</span>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4 font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">takeout_dining</span>
+                Pedidos Web / Para llevar
+              </td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 rounded bg-error-container text-on-error-container font-label-sm text-label-sm">Desviado a Caja Central</span>
+<span class="text-xs text-outline font-mono">(Fallback)</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">content_copy</span> Pase Maître
+                </span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-label-sm text-label-sm">Ticket Con Desglose</span>
+</td>
+<td class="py-3.5 px-4 text-center">
+<label class="inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-container peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</td>
+<td class="py-3.5 px-4 text-center">
+<span class="material-symbols-outlined text-primary text-[20px]">content_cut</span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">Redirigido</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Visor en vivo de Búfer de Impresión / Spooler (Live Spooler Telemetry) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Spooler Live Stream (2 cols) -->
+<div class="lg:col-span-2 rounded-xl bg-surface-container-lowest p-6 shadow-sm space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-primary-container animate-pulse"></div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Cola de Impresión Activa (Spooler Local RestoOS)</h3>
+</div>
+<button class="text-outline hover:text-on-surface font-label-sm text-label-sm flex items-center gap-1" onclick="clearCompletedSpool()">
+<span class="material-symbols-outlined text-[16px]">clear_all</span> Limpiar completados
+          </button>
+</div>
+<div class="space-y-2.5">
+<!-- Job 1 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center font-mono font-bold text-xs text-on-surface">#248</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface">Mesa 14 (Salón Principal)</span>
+<span class="text-xs text-outline">• Hace 12s</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                  Origen: <span class="font-semibold">Terminal POS 01 (Mozo: Daniel)</span> → Destino: <span class="font-semibold">Cocina Caliente</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done_all</span> Completado (0.8s)
+              </span>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" onclick="reprintJob('248')" title="Reimprimir">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+</button>
+</div>
+</div>
+<!-- Job 2 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center font-mono font-bold text-xs text-on-surface">#247</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface">Mesa 08 (Terraza)</span>
+<span class="text-xs text-outline">• Hace 1m</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                  Origen: <span class="font-semibold">Tablet Tablet Mozo 03</span> → Destino: <span class="font-semibold">Barra & Coctelería</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done_all</span> Completado (0.6s)
+              </span>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" onclick="reprintJob('247')" title="Reimprimir">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+</button>
+</div>
+</div>
+<!-- Job 3 (Reenrutado) -->
+<div class="p-3.5 rounded-xl bg-error-container/30 border border-error-container flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-error-container flex items-center justify-center font-mono font-bold text-xs text-error">#246</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface">Delivery Web #5921</span>
+<span class="text-xs text-outline">• Hace 3m</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                  Origen: <span class="font-semibold">API Integrator</span> → <span class="text-error font-medium">Fallo Delivery</span> → Reenrutado a <strong class="text-primary">Caja Principal</strong>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">alt_route</span> Reenrutado OK
+              </span>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" onclick="reprintJob('246')" title="Reimprimir">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+</button>
+</div>
+</div>
+<!-- Job 4 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center font-mono font-bold text-xs text-on-surface">#245</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface">Mesa 02 (Salón VIP)</span>
+<span class="text-xs text-outline">• Hace 5m</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                  Origen: <span class="font-semibold">Terminal POS 01</span> → Destino: <span class="font-semibold">Cuarto Frío & Pastelería</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done_all</span> Completado (0.7s)
+              </span>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" onclick="reprintJob('245')" title="Reimprimir">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+</button>
+</div>
+</div>
+<!-- Job 5 -->
+<div class="p-3.5 rounded-xl bg-surface-container-low flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-surface-container transition-colors">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center font-mono font-bold text-xs text-on-surface">#244</span>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface">Pre-cuenta Mesa 21</span>
+<span class="text-xs text-outline">• Hace 8m</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+                  Origen: <span class="font-semibold">Terminal POS Mostrador</span> → Destino: <span class="font-semibold">Caja Central</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">done_all</span> Completado (1.1s)
+              </span>
+<button class="p-1.5 rounded-lg hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface" onclick="reprintJob('244')" title="Reimprimir">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Station Protocol & Network Architecture Details (1 col) -->
+<div class="rounded-xl bg-surface-container-lowest p-6 shadow-sm flex flex-col justify-between space-y-6">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Protocolos & Seguridad ESC/POS</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+            El concentrador RestoOS Spooler v4.8 mantiene sockets TCP persistentes con tolerancia a cortes de energía en cocina.
+          </p>
+<div class="space-y-3 font-body-sm text-body-sm">
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<span class="text-outline">Emulación de Comandos:</span>
+<span class="font-semibold text-on-surface">ESC/POS Nativo</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<span class="text-outline">Buffer de Reintento:</span>
+<span class="font-semibold text-on-surface">3 Intentos / 15s</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<span class="text-outline">Cifrado de Impresión:</span>
+<span class="font-semibold text-primary">Red local</span>
+</div>
+<div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+<span class="text-outline">Codificación de Caracteres:</span>
+<span class="font-semibold text-on-surface">CP850 / UTF-8</span>
+</div>
+</div>
+</div>
+<!-- System Status Quick Banner -->
+<div class="p-4 rounded-xl bg-surface-container flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">dns</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface">Daemon de Impresión Local</div>
+<div class="font-body-sm text-body-sm text-outline">Puerto de escucha interno :631 / CUPS</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Modal for Adding New Printer -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-sm hidden flex items-center justify-center p-4" id="modal-add-printer">
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in duration-150">
+<div class="p-6 border-b border-surface-container-high flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">add_to_queue</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Conectar Nueva Impresora</h3>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="toggleModal('modal-add-printer')">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-6 space-y-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5">Nombre Identificador de Estación</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant focus:border-primary focus:outline-none text-body-md font-body-md text-on-surface" placeholder="Ej: Barra Terraza / Parrilla 2" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5">Fabricante / Marca</label>
+<select class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant focus:border-primary focus:outline-none text-body-md font-body-md text-on-surface">
+<option>Epson TM Series</option>
+<option>Star Micronics</option>
+<option>Bixolon</option>
+<option>Xprinter / Genérica ESC/POS</option>
+</select>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5">Tipo de Conexión</label>
+<select class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant focus:border-primary focus:outline-none text-body-md font-body-md text-on-surface">
+<option>Ethernet LAN (TCP/IP)</option>
+<option>Wi-Fi 2.4/5GHz</option>
+<option>Bluetooth 5.0</option>
+<option>USB Directo al POS</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="col-span-2">
+<label class="block font-label-md text-label-md text-on-surface mb-1.5">Dirección IP Estática</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant focus:border-primary focus:outline-none font-mono text-body-md text-on-surface" placeholder="192.168.1.155" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5">Puerto Raw</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low border border-outline-variant focus:border-primary focus:outline-none font-mono text-body-md text-on-surface" type="text" value="9100"/>
+</div>
+</div>
+<div class="pt-2">
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">Enviar comanda de bienvenida al conectar exitosamente</span>
+</label>
+</div>
+</div>
+<div class="p-6 border-t border-surface-container-high bg-surface-container-low flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-bright" onclick="toggleModal('modal-add-printer')">
+          Cancelar
+        </button>
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container shadow-sm" onclick="saveNewPrinter()">
+          Descubrir & Guardar Impresora
+        </button>
+</div>
+</div>
+</div>
+<!-- Interactive Toast Notification Container -->
+<div class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none" id="toast-notification">
+<div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl">
+<span class="material-symbols-outlined text-[20px] text-primary-fixed" id="toast-icon">check_circle</span>
+<span class="font-body-md text-body-md" id="toast-message">Operación completada con éxito</span>
+</div>
+</div>
+<!-- Vanilla Interaction Micro-Scripts -->
+<script>
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast-notification');
+      const msg = document.getElementById('toast-message');
+      const icon = document.getElementById('toast-icon');
+
+      msg.innerText = message;
+      if (isError) {
+        icon.innerText = 'error';
+        icon.className = 'material-symbols-outlined text-[20px] text-error';
+      } else {
+        icon.innerText = 'check_circle';
+        icon.className = 'material-symbols-outlined text-[20px] text-primary-fixed';
+      }
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3500);
+    }
+
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function triggerSpoolerRestart() {
+      const btn = document.getElementById('btn-restart-spooler');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      icon.classList.add('animate-spin');
+      showToast('Reiniciando servicio Spooler local CUPS...');
+      setTimeout(() => {
+        icon.classList.remove('animate-spin');
+        showToast('Servicio Spooler reiniciado. 6 colas sincronizadas.');
+      }, 1500);
+    }
+
+    function triggerNetworkTest() {
+      showToast('Enviando página de prueba sintética a 6 terminales en red...');
+    }
+
+    function printTestPage(ip, name) {
+      showToast('Imprimiendo prueba en: ' + name + ' (' + ip + ')');
+    }
+
+    function togglePause(printerId) {
+      showToast('Estado de impresora alternado (Pausa/Reanudación)');
+    }
+
+    function openConfig(name, ip) {
+      showToast('Abriendo configuración avanzada de ' + name);
+    }
+
+    function confirmPaperReplacement(stationName) {
+      showToast('Rollo de papel reseteado a 100% para: ' + stationName);
+    }
+
+    function pingPrinter(ip) {
+      showToast('Enviando paquete ICMP Ping a ' + ip + '... Esperando respuesta ARP', true);
+    }
+
+    function openDiagnostics(ip) {
+      showToast('Iniciando analizador de red para ' + ip);
+    }
+
+    function saveRoutingChanges() {
+      showToast('Reglas de enrutamiento y despacho guardadas exitosamente.');
+    }
+
+    function reprintJob(jobId) {
+      showToast('Reenviando trabajo #' + jobId + ' al buffer de destino.');
+    }
+
+    function clearCompletedSpool() {
+      showToast('Historial de trabajos completados purgado del búfer temporal.');
+    }
+
+    function saveNewPrinter() {
+      toggleModal('modal-add-printer');
+      showToast('Nueva impresora registrada y enrutada a la red RestoOS.');
+    }
+  </script>
+</div></main></div></body></html>

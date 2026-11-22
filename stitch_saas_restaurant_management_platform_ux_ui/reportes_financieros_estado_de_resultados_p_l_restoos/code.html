@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-highest":"#d3e4fe","on-tertiary":"#ffffff","surface":"#f8f9ff","secondary-fixed":"#ffddb8","surface-bright":"#f8f9ff","tertiary-fixed-dim":"#ffb599","inverse-surface":"#213145","surface-container":"#e5eeff","tertiary":"#a73a00","on-surface":"#0b1c30","surface-container-low":"#eff4ff","on-tertiary-fixed-variant":"#7f2b00","surface-container-lowest":"#ffffff","on-background":"#0b1c30","surface-container-high":"#dce9ff","on-surface-variant":"#3c4a42","error":"#ba1a1a","on-secondary-fixed":"#2a1700","outline":"#6c7a71","tertiary-fixed":"#ffdbce","on-secondary-container":"#684000","outline-variant":"#bbcabf","background":"#f8f9ff","on-error":"#ffffff","inverse-primary":"#4edea3","primary-container":"#10b981","on-primary-container":"#00422b","primary-fixed-dim":"#4edea3","secondary-fixed-dim":"#ffb95f","inverse-on-surface":"#eaf1ff","on-tertiary-container":"#682100","secondary-container":"#fea619","secondary":"#855300","on-error-container":"#93000a","on-primary":"#ffffff","on-primary-fixed":"#002113","primary":"#006c49","on-tertiary-fixed":"#370e00","on-primary-fixed-variant":"#005236","primary-fixed":"#6ffbbe","surface-tint":"#006c49","on-secondary":"#ffffff","tertiary-container":"#ff7d47","on-secondary-fixed-variant":"#653e00","surface-dim":"#cbdbf5","surface-variant":"#d3e4fe","error-container":"#ffdad6"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-mobile":"0.75rem","space-xl":"1.5rem","space-md":"0.75rem","margin":"1.5rem","gutter-dense":"0.5rem","gutter":"1rem","space-xs":"0.25rem","space-sm":"0.5rem","space-lg":"1rem"},fontFamily:{"headline-xl":["Inter"],"label-lg":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"label-md":["Inter"],"body-lg":["Inter"],"headline-md":["Inter"],"headline-xl-mobile":["Inter"],"label-sm":["Inter"],"body-md":["Inter"],"headline-sm":["Inter"],"currency-display":["Inter"]},fontSize:{"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"600"}],"currency-display":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 flex items-center px-6 gap-3 shrink-0"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[22px]">restaurant</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-none tracking-tight">RestoOS</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Panel del restaurante</span></div></div><nav class="px-3 py-4 flex flex-col gap-6" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Operaciones & Sala</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="dashboard-admin" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-md text-body-md">Dashboard Admin</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="punto-de-venta-pos" href="#"><span class="material-symbols-outlined text-[18px]">point_of_sale</span><span class="font-body-md text-body-md">Punto de Venta POS</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="mesas-y-salon" href="#"><span class="material-symbols-outlined text-[18px]">table_restaurant</span><span class="font-body-md text-body-md">Mesas y Salón</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="editor-visual-de-salon" href="#"><span class="material-symbols-outlined text-[18px]">floor</span><span class="font-body-md text-body-md">Editor Visual de Salón</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="reservas-lista-de-espera" href="#"><span class="material-symbols-outlined text-[18px]">event_seat</span><span class="font-body-md text-body-md">Reservas & Espera</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="delivery-para-llevar" href="#"><span class="material-symbols-outlined text-[18px]">two_wheeler</span><span class="font-body-md text-body-md">Delivery & Para Llevar</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="cocina-kds" href="#"><span class="material-symbols-outlined text-[18px]">skillet</span><span class="font-body-md text-body-md">Cocina KDS</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Gestión Culinaria</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="administracion-de-menu" href="#"><span class="material-symbols-outlined text-[18px]">menu_book</span><span class="font-body-md text-body-md">Administración de Menú</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="inventario" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span class="font-body-md text-body-md">Inventario</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="recetas-y-escandallos" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-body-md text-body-md">Recetas y Escandallos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="compras-y-proveedores" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span class="font-body-md text-body-md">Compras y Proveedores</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Clientes & Fidelización</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="clientes-crm-lealtad" href="#"><span class="material-symbols-outlined text-[18px]">loyalty</span><span class="font-body-md text-body-md">Clientes CRM & Lealtad</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="notificaciones-alertas" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="font-body-md text-body-md">Notificaciones & Alertas</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Finanzas & Config</span><a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-bold rounded-lg" data-path="reportes-financieros" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-body-md text-body-md">Reportes Financieros</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="gastos" href="#"><span class="material-symbols-outlined text-[18px]">receipt</span><span class="font-body-md text-body-md">Gastos Operativos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="apertura-de-caja" href="#"><span class="material-symbols-outlined text-[18px]">lock_open</span><span class="font-body-md text-body-md">Apertura de Caja</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="cierre-de-caja" href="#"><span class="material-symbols-outlined text-[18px]">lock_clock</span><span class="font-body-md text-body-md">Cierre de Caja</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="autorizaciones" href="#"><span class="material-symbols-outlined text-[18px]">verified_user</span><span class="font-body-md text-body-md">Autorizaciones</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="impresoras" href="#"><span class="material-symbols-outlined text-[18px]">print</span><span class="font-body-md text-body-md">Impresoras</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="usuarios-y-roles" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span class="font-body-md text-body-md">Usuarios y Roles</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="auditoria" href="#"><span class="material-symbols-outlined text-[18px]">history</span><span class="font-body-md text-body-md">Auditoría</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="configuracion" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-md">Configuración General</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="mi-suscripcion" href="#"><span class="material-symbols-outlined text-[18px]">workspace_premium</span><span class="font-body-md text-body-md">Mi Suscripción</span></a></div></nav></div><div class="p-4 bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">SaaS Sincronizado</span></div><span class="font-label-sm text-label-sm text-outline">Diseño v0.1</span></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-primary text-[18px]">store</span>
+<span class="font-label-md text-label-md text-on-surface">Calacoto / Central</span>
+<span class="material-symbols-outlined text-outline text-[16px]">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed">
+<span class="material-symbols-outlined text-[14px]">lock_open</span>
+<span class="font-label-sm text-label-sm">Caja Abierta (Turno AM)</span>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full">
+</span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="font-label-md text-label-md text-on-surface leading-tight">Alejandro Ramos</span>
+<span class="font-body-sm text-body-sm text-outline leading-tight">Administrador General</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-4rem)] px-space-xl py-space-xl"><div class="flex flex-col w-full gap-space-lg">
+<!-- Executive Control Header -->
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-primary uppercase font-bold tracking-wider">Gestión Financiera &amp; Rentabilidad</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Libro P&L (estimado)</span>
+</div>
+<div class="flex items-baseline gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">P&amp;L Operativo &amp; Estado de Resultados</h1>
+<span class="font-label-sm text-label-sm bg-primary-container/20 text-on-primary-container px-2 py-0.5 rounded font-semibold">Cierre Preliminar</span>
+</div>
+</div>
+<!-- Filters & Executive Actions -->
+<div class="flex flex-wrap items-center gap-space-sm w-full lg:w-auto">
+<!-- Period Selector -->
+<div class="flex items-center bg-surface-container-low px-space-md py-1.5 rounded-lg gap-space-xs shadow-sm">
+<span class="material-symbols-outlined text-outline text-[18px]">calendar_today</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-none">Período</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Octubre 2024 (vs Sep 24)</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px] ml-1">arrow_drop_down</span>
+</div>
+<!-- Branch Multi-select -->
+<div class="flex items-center bg-surface-container-low px-space-md py-1.5 rounded-lg gap-space-xs shadow-sm">
+<span class="material-symbols-outlined text-outline text-[18px]">domain</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-none">Centro Operativo</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold leading-tight">Sucursal Calacoto / Central</span>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px] ml-1">unfold_more</span>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-space-xs ml-auto lg:ml-0">
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] text-tertiary">policy</span>
+<span>Auditoría de Costos</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-label-md text-label-md transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Exportar P&amp;L (PDF/XLS)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Hero Metric Bento Grid: 5 Gold Standards of Restaurant Finance -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-space-md">
+<!-- Facturación Bruta -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Ventas Netas Totales</span>
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold mt-1">Bs. 384.500,00</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">payments</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="flex items-center font-label-sm text-label-sm text-primary font-bold">
+<span class="material-symbols-outlined text-[16px] mr-0.5">trending_up</span> +14.2% MoM
+        </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Meta mensual: 104%</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-primary"></div>
+</div>
+<!-- Food & Beverage Cost (CMV) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Food &amp; Bev Cost (CMV)</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold mt-1">Bs. 119.195,00</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-[22px]">restaurant</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="flex items-center font-label-sm text-label-sm text-primary font-bold bg-primary-container/15 px-1.5 py-0.5 rounded">
+          31.0% de Ventas
+        </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Benchmark: ≤ 32.0%</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-primary-container"></div>
+</div>
+<!-- Labor Cost (Nómina & Cargas) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase tracking-wider">Labor Cost (Nómina)</span>
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold mt-1">Bs. 92.280,00</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[22px]">badge</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="flex items-center font-label-sm text-label-sm text-on-surface font-bold bg-surface-container px-1.5 py-0.5 rounded">
+          24.0% de Ventas
+        </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cargas &amp; Turnos OK</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-outline"></div>
+</div>
+<!-- Prime Cost (Indicador de Oro) -->
+<div class="bg-surface-container-low p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Prime Cost (CMV+Labor)</span>
+<span class="material-symbols-outlined text-primary text-[14px]">star</span>
+</div>
+<span class="font-headline-lg text-headline-lg text-primary font-extrabold mt-1">55.0%</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">pie_chart</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-primary-container font-semibold bg-primary-container/20 px-1.5 py-0.5 rounded">
+          Bs. 211.475,00
+        </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Rango Excelente &lt;60%</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-primary"></div>
+</div>
+<!-- EBITDA Operativo -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary font-bold uppercase tracking-wider">EBITDA Operativo</span>
+<span class="font-headline-lg text-headline-lg text-on-surface font-extrabold mt-1">Bs. 84.590,00</span>
+</div>
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/50 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">account_balance</span>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex items-center justify-between">
+<span class="flex items-center font-label-sm text-label-sm text-on-secondary-container font-bold bg-secondary-container/20 px-1.5 py-0.5 rounded">
+          22.0% Margen Neto
+        </span>
+<span class="font-body-sm text-body-sm text-primary font-bold">+2.4% vs Q3</span>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-1 bg-secondary-container"></div>
+</div>
+</div>
+<!-- Main Visual & Analytical Section: 2 Columns (7 / 5 Grid) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+<!-- Left Column: Detailed P&L Statement (8 Cols) -->
+<div class="xl:col-span-8 flex flex-col gap-space-lg">
+<!-- Interactive Financial Visuals Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">Tendencia Operativa: Ventas Diarias vs Umbral Food Cost</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Seguimiento de las 4 semanas de Octubre 2024 con semáforo preventivo</span>
+</div>
+<div class="flex items-center gap-space-sm text-label-sm font-label-sm">
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-on-surface-variant">Ventas (BOB)</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-3 h-3 rounded-full bg-tertiary-container"></span>
+<span class="text-on-surface-variant">Food Cost % Real</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="w-3 h-0.5 bg-error"></span>
+<span class="text-error font-medium">Límite 32%</span>
+</div>
+</div>
+</div>
+<!-- Inline SVG Operational Trend Chart -->
+<div class="relative w-full h-48 bg-surface-container-low/40 rounded-lg p-space-sm overflow-hidden flex items-end">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 700 160">
+<!-- Grid Lines -->
+<line opacity="0.4" stroke="#bbcabf" stroke-dasharray="4 4" stroke-width="0.75" x1="0" x2="700" y1="40" y2="40"></line>
+<line opacity="0.4" stroke="#bbcabf" stroke-dasharray="4 4" stroke-width="0.75" x1="0" x2="700" y1="80" y2="80"></line>
+<line opacity="0.4" stroke="#bbcabf" stroke-dasharray="4 4" stroke-width="0.75" x1="0" x2="700" y1="120" y2="120"></line>
+<!-- Food Cost Threshold Reference Line (32% = y:68) -->
+<line stroke="#ba1a1a" stroke-dasharray="6 3" stroke-width="1.5" x1="0" x2="700" y1="68" y2="68"></line>
+<text fill="#ba1a1a" font-family="Inter" font-size="10" font-weight="600" x="630" y="64">Alerta 32%</text>
+<!-- Revenue Gradient Bars -->
+<rect fill="#006c49" height="95" opacity="0.85" rx="3" width="28" x="25" y="65"></rect>
+<rect fill="#006c49" height="108" opacity="0.85" rx="3" width="28" x="80" y="52"></rect>
+<rect fill="#006c49" height="115" opacity="0.85" rx="3" width="28" x="135" y="45"></rect>
+<rect fill="#006c49" height="130" opacity="0.85" rx="3" width="28" x="190" y="30"></rect>
+<rect fill="#006c49" height="102" opacity="0.85" rx="3" width="28" x="245" y="58"></rect>
+<rect fill="#006c49" height="118" opacity="0.85" rx="3" width="28" x="300" y="42"></rect>
+<rect fill="#006c49" height="135" opacity="0.85" rx="3" width="28" x="355" y="25"></rect>
+<rect fill="#006c49" height="122" opacity="0.85" rx="3" width="28" x="410" y="38"></rect>
+<rect fill="#006c49" height="112" opacity="0.85" rx="3" width="28" x="465" y="48"></rect>
+<rect fill="#006c49" height="138" opacity="0.85" rx="3" width="28" x="520" y="22"></rect>
+<rect fill="#006c49" height="142" opacity="0.85" rx="3" width="28" x="575" y="18"></rect>
+<rect fill="#006c49" height="125" opacity="0.85" rx="3" width="28" x="630" y="35"></rect>
+<!-- Food Cost % Polyline (Inverted Scale for visual alignment) -->
+<polyline fill="none" points="39,78 94,74 149,69 204,64 259,71 314,66 369,60 424,63 479,72 534,62 589,58 644,65" stroke="#ff7d47" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline>
+<!-- Points on Polyline -->
+<circle cx="39" cy="78" fill="#ff7d47" r="3.5"></circle>
+<circle cx="94" cy="74" fill="#ff7d47" r="3.5"></circle>
+<circle cx="149" cy="69" fill="#ff7d47" r="3.5"></circle>
+<circle cx="204" cy="64" fill="#ff7d47" r="3.5"></circle>
+<circle cx="259" cy="71" fill="#ff7d47" r="3.5"></circle>
+<circle cx="314" cy="66" fill="#ff7d47" r="3.5"></circle>
+<circle cx="369" cy="60" fill="#ff7d47" r="3.5"></circle>
+<circle cx="424" cy="63" fill="#ff7d47" r="3.5"></circle>
+<circle cx="479" cy="72" fill="#ff7d47" r="3.5"></circle>
+<circle cx="534" cy="62" fill="#ff7d47" r="3.5"></circle>
+<circle cx="589" cy="58" fill="#10b981" r="4.5"></circle>
+<circle cx="644" cy="65" fill="#ff7d47" r="3.5"></circle>
+</svg>
+</div>
+<div class="flex items-center justify-between text-outline text-[11px] font-label-sm px-2">
+<span>Semana 1 (1 - 7 Oct)</span>
+<span>Semana 2 (8 - 14 Oct)</span>
+<span>Semana 3 (15 - 21 Oct)</span>
+<span>Semana 4 (22 - 31 Oct)</span>
+</div>
+</div>
+<!-- Hierarchical P&L Statement Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-space-lg pb-space-sm flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Estado de Resultados Analítico</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Plan de Cuentas Operativo Gastronómico (USALI adaptado para Bolivia)</p>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm text-outline-variant bg-surface-container px-2 py-1 rounded">Expresado en Bolivianos (Bs.)</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+<th class="py-space-sm px-space-lg font-semibold">Categoría Contable / Rubro</th>
+<th class="py-space-sm px-space-md text-right font-semibold">Oct 2024 (BOB)</th>
+<th class="py-space-sm px-space-md text-right font-semibold">% Ventas</th>
+<th class="py-space-sm px-space-md text-right font-semibold">Sep 2024 (BOB)</th>
+<th class="py-space-sm px-space-md text-right font-semibold">Var. MoM</th>
+<th class="py-space-sm px-space-lg text-center font-semibold">Semáforo</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y-0">
+<!-- SECTION 1: INGRESOS -->
+<tr class="bg-surface-container-low/70 font-semibold text-on-surface">
+<td class="py-2.5 px-space-lg flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">arrow_drop_down</span>
+<span>1.0 INGRESOS OPERACIONALES</span>
+</td>
+<td class="py-2.5 px-space-md text-right font-bold text-on-surface">384.500,00</td>
+<td class="py-2.5 px-space-md text-right font-bold text-primary">100.0%</td>
+<td class="py-2.5 px-space-md text-right text-on-surface-variant">336.700,00</td>
+<td class="py-2.5 px-space-md text-right text-primary font-bold">+14.2%</td>
+<td class="py-2.5 px-space-lg text-center">
+<span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">1.1 Alimentos en Salón (Comedor &amp; Terraza)</td>
+<td class="py-2 px-space-md text-right">245.000,00</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">63.7%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">218.000,00</td>
+<td class="py-2 px-space-md text-right text-primary">+12.4%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">1.2 Bebidas, Mixología &amp; Cafetería Especial</td>
+<td class="py-2 px-space-md text-right">88.500,00</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">23.0%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">74.200,00</td>
+<td class="py-2 px-space-md text-right text-primary">+19.3%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">1.3 Canales Digitales, Delivery Propio &amp; Takeout</td>
+<td class="py-2 px-space-md text-right">51.000,00</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">13.3%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">44.500,00</td>
+<td class="py-2 px-space-md text-right text-primary">+14.6%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<!-- SECTION 2: COSTO DE VENTAS (CMV) -->
+<tr class="bg-surface-container-low/70 font-semibold text-on-surface">
+<td class="py-2.5 px-space-lg flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-tertiary">arrow_drop_down</span>
+<span>2.0 COSTO DE MERCADERÍA VENDIDA (COGS/CMV)</span>
+</td>
+<td class="py-2.5 px-space-md text-right font-bold text-on-surface">(119.195,00)</td>
+<td class="py-2.5 px-space-md text-right font-bold text-tertiary">31.0%</td>
+<td class="py-2.5 px-space-md text-right text-on-surface-variant">(107.070,00)</td>
+<td class="py-2.5 px-space-md text-right text-on-surface-variant">+11.3%</td>
+<td class="py-2.5 px-space-lg text-center">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container inline-block"></span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">2.1 Carnes, Cortes Angus &amp; Embutidos Quebracho</td>
+<td class="py-2 px-space-md text-right">(54.600,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">14.2%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">(49.800,00)</td>
+<td class="py-2 px-space-md text-right text-tertiary font-medium">+9.6%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-secondary-container inline-block"></span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">2.2 Lácteos, Quesos Madurados &amp; Harinas Artesanales</td>
+<td class="py-2 px-space-md text-right">(30.000,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">7.8%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">(26.500,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">+13.2%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">2.3 Destilados, Vinos Tarijeños &amp; Licores Importados</td>
+<td class="py-2 px-space-md text-right">(19.600,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">5.1%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">(17.800,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">+10.1%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-primary-container inline-block"></span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">2.4 Vegetales Hidropónicos, Frutas &amp; Abarrotes Secos</td>
+<td class="py-2 px-space-md text-right">(14.995,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">3.9%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">(12.970,00)</td>
+<td class="py-2 px-space-md text-right text-error font-medium">+15.6%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-tertiary-container inline-block"></span></td>
+</tr>
+<!-- SUB-TOTAL: MARGEN BRUTO -->
+<tr class="bg-surface-container font-bold text-on-surface">
+<td class="py-2.5 px-space-lg text-primary uppercase font-label-md">(=) MARGEN BRUTO GASTRONÓMICO</td>
+<td class="py-2.5 px-space-md text-right text-primary font-extrabold">265.305,00</td>
+<td class="py-2.5 px-space-md text-right text-primary">69.0%</td>
+<td class="py-2.5 px-space-md text-right">229.630,00</td>
+<td class="py-2.5 px-space-md text-right text-primary font-bold">+15.5%</td>
+<td class="py-2.5 px-space-lg text-center"><span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<!-- SECTION 3: MANO DE OBRA -->
+<tr class="bg-surface-container-low/70 font-semibold text-on-surface">
+<td class="py-2.5 px-space-lg flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-outline">arrow_drop_down</span>
+<span>3.0 LABOR COST (NÓMINA &amp; BENEFICIOS)</span>
+</td>
+<td class="py-2.5 px-space-md text-right font-bold text-on-surface">(92.280,00)</td>
+<td class="py-2.5 px-space-md text-right font-bold text-on-surface">24.0%</td>
+<td class="py-2.5 px-space-md text-right text-on-surface-variant">(86.400,00)</td>
+<td class="py-2.5 px-space-md text-right text-on-surface-variant">+6.8%</td>
+<td class="py-2.5 px-space-lg text-center"><span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">3.1 Brigada de Cocina (Chef, Sous-chef, Placeros)</td>
+<td class="py-2 px-space-md text-right">(49.500,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">12.9%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">(46.000,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">+7.6%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">3.2 Personal de Salón &amp; Barra (Capitán, Meseros, Barman)</td>
+<td class="py-2 px-space-md text-right">(32.780,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">8.5%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">(31.200,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">+5.1%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">3.3 Beneficios de Ley, Cajas de Salud &amp; Primas</td>
+<td class="py-2 px-space-md text-right">(10.000,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">2.6%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">(9.200,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">+8.7%</td>
+<td class="py-2.5 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<!-- SECTION 4: GASTOS OPERATIVOS (OPEX) -->
+<tr class="bg-surface-container-low/70 font-semibold text-on-surface">
+<td class="py-2.5 px-space-lg flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-outline">arrow_drop_down</span>
+<span>4.0 GASTOS OPERACIONALES FIJOS &amp; VARIABLES (OPEX)</span>
+</td>
+<td class="py-2.5 px-space-md text-right font-bold text-on-surface">(88.435,00)</td>
+<td class="py-2.5 px-space-md text-right font-bold text-on-surface">23.0%</td>
+<td class="py-2.5 px-space-md text-right text-on-surface-variant">(81.350,00)</td>
+<td class="py-2.5 px-space-md text-right text-on-surface-variant">+8.7%</td>
+<td class="py-2.5 px-space-lg text-center"><span class="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">4.1 Alquiler Inmueble Calacoto (Contrato Comercial)</td>
+<td class="py-2 px-space-md text-right">(25.000,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">6.5%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">(25.000,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">0.0%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">4.2 Servicios Básicos (Energía trifásica, Gas industrial, Agua)</td>
+<td class="py-2 px-space-md text-right">(14.610,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">3.8%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">(13.800,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">+5.9%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">4.3 Marketing Gastronómico, Meta Ads &amp; Fotografía Menú</td>
+<td class="py-2 px-space-md text-right">(8.075,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">2.1%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">(7.100,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">+13.7%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="py-2 px-space-lg pl-8 text-on-surface">4.4 Mantenimiento Hornos Racional, KDS &amp; Licencias Cloud</td>
+<td class="py-2 px-space-md text-right">(6.920,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">1.8%</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">(6.800,00)</td>
+<td class="py-2 px-space-md text-right text-on-surface-variant">+1.8%</td>
+<td class="py-2 px-space-lg text-center"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span></td>
+</tr>
+<!-- BOTTOM LINE: EBITDA -->
+<tr class="bg-surface-container-high font-bold text-on-surface text-headline-sm">
+<td class="py-3 px-space-lg text-on-surface uppercase tracking-wide">(=) EBITDA OPERATIVO RESTAURANTE</td>
+<td class="py-3 px-space-md text-right text-primary font-extrabold">Bs. 84.590,00</td>
+<td class="py-3 px-space-md text-right text-on-surface font-extrabold">22.0%</td>
+<td class="py-3 px-space-md text-right text-on-surface-variant">61.880,00</td>
+<td class="py-3 px-space-md text-right text-primary font-extrabold">+36.7%</td>
+<td class="py-3 px-space-lg text-center">
+<span class="w-3.5 h-3.5 rounded-full bg-primary inline-block shadow-sm"></span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Channel Profitability Split (Salón vs Terraza vs Delivery) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Rentabilidad Neta por Centro de Consumo</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Rendimiento por unidad espacial y logística de La Terraza</p>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface px-2.5 py-1 rounded font-semibold">Margen Contributivo</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Salón Principal -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold">Salón Principal</span>
+<span class="font-label-sm text-label-sm bg-primary/10 text-primary font-bold px-2 py-0.5 rounded">26.0% Margen</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-1">Ticket Promedio: Bs. 165</span>
+</div>
+<div class="mt-space-md">
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 78%"></div>
+</div>
+<div class="flex justify-between items-center mt-1.5 font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Ventas: Bs. 195.000</span>
+<span class="font-bold text-on-surface">51% Share</span>
+</div>
+</div>
+</div>
+<!-- Terraza Exterior -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold">Terraza Calacoto</span>
+<span class="font-label-sm text-label-sm bg-primary/10 text-primary font-bold px-2 py-0.5 rounded">24.0% Margen</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-1">Alta rotación cócteles</span>
+</div>
+<div class="mt-space-md">
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-primary-container h-2 rounded-full" style="width: 64%"></div>
+</div>
+<div class="flex justify-between items-center mt-1.5 font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Ventas: Bs. 138.500</span>
+<span class="font-bold text-on-surface">36% Share</span>
+</div>
+</div>
+</div>
+<!-- Delivery Propio -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold">Delivery RestoOS</span>
+<span class="font-label-sm text-label-sm bg-secondary-container/20 text-secondary font-bold px-2 py-0.5 rounded">15.0% Margen</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant block mt-1">Costo empaque biodegradable: 4.2%</span>
+</div>
+<div class="mt-space-md">
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-secondary-container h-2 rounded-full" style="width: 42%"></div>
+</div>
+<div class="flex justify-between items-center mt-1.5 font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Ventas: Bs. 51.000</span>
+<span class="font-bold text-on-surface">13% Share</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: BCG Menu Engineering & AI Financial Copilot (4 Cols) -->
+<div class="xl:col-span-4 flex flex-col gap-space-lg">
+<!-- Menu Engineering (Boston Consulting Group Matrix for Hospitality) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">insights</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">Ingeniería de Menú</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Matriz BCG: Rentabilidad vs Popularidad</p>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface-variant px-2 py-0.5 rounded">Oct 2024</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Platillo Estrella -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col gap-space-xs hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-xs">
+                  ★
+                </div>
+<span class="font-label-md text-label-md text-on-surface font-bold">Hamburguesa Clásica La Terraza</span>
+</div>
+<span class="font-label-sm text-label-sm bg-primary/10 text-primary font-bold px-1.5 py-0.5 rounded">ESTRELLA</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-body-sm pl-9">
+<span class="text-on-surface-variant">1.420 platos vendidos</span>
+<span class="font-bold text-primary">Margen 69.2%</span>
+</div>
+<div class="pl-9 font-label-sm text-label-sm text-on-surface-variant">Acción: Mantener receta intacta y posición #1 en carta.</div>
+</div>
+<!-- Caballo de Batalla -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col gap-space-xs hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs">
+                  🐎
+                </div>
+<span class="font-label-md text-label-md text-on-surface font-bold">Pizza 4 Quesos Artesanal</span>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed font-bold px-1.5 py-0.5 rounded">CABALLO BATALLA</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-body-sm pl-9">
+<span class="text-on-surface-variant">1.180 platos vendidos</span>
+<span class="font-bold text-secondary">Margen 58.0%</span>
+</div>
+<div class="pl-9 font-label-sm text-label-sm text-on-surface-variant">Acción: Re-negociar costo de queso Gouda (+0.8% margen).</div>
+</div>
+<!-- Puzzle / Rompecabezas -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col gap-space-xs hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-surface-container-highest text-on-surface flex items-center justify-center font-bold text-xs">
+                  🧩
+                </div>
+<span class="font-label-md text-label-md text-on-surface font-bold">Bife de Chorizo al Quebracho</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container-highest text-on-surface font-bold px-1.5 py-0.5 rounded">PUZZLE</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-body-sm pl-9">
+<span class="text-on-surface-variant">290 platos vendidos</span>
+<span class="font-bold text-primary">Margen 74.5%</span>
+</div>
+<div class="pl-9 font-label-sm text-label-sm text-on-surface-variant">Acción: Sugerencia del camarero y maridaje con vino Tarija.</div>
+</div>
+<!-- Perro / Dog -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex flex-col gap-space-xs hover:bg-surface-container transition-colors">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-error/15 text-error flex items-center justify-center font-bold text-xs">
+                  ✕
+                </div>
+<span class="font-label-md text-label-md text-on-surface font-bold">Pollo a la Crema de Champiñón</span>
+</div>
+<span class="font-label-sm text-label-sm bg-error-container text-on-error-container font-bold px-1.5 py-0.5 rounded">PERRO</span>
+</div>
+<div class="flex items-center justify-between text-body-sm text-body-sm pl-9">
+<span class="text-on-surface-variant">85 platos vendidos</span>
+<span class="font-bold text-error">Margen 44.0%</span>
+</div>
+<div class="pl-9 font-label-sm text-label-sm text-error font-medium">Recomendación: Retirar de la carta o reformular receta.</div>
+</div>
+</div>
+</div>
+<!-- AI Financial Copilot Card: Target -1.5% Food Cost -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">IA Financiera RestoOS</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">Plan Reducción -1.5% CMV</h3>
+</div>
+</div>
+<span class="font-label-sm text-label-sm bg-primary/10 text-primary px-2 py-0.5 rounded font-bold">Activo</span>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+          Simulación de impacto para Noviembre 2024 basada en mermas de cocina registradas en el KDS y volumen de compras:
+        </div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-start gap-space-xs p-space-sm bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<div class="text-body-sm">
+<span class="font-semibold text-on-surface">Control de porcionamiento en carnes:</span>
+<p class="text-on-surface-variant">Estandarizar gramos crudos del Bife (320g ± 5g) para ahorrar Bs. 2.100/mes.</p>
+</div>
+</div>
+<div class="flex items-start gap-space-xs p-space-sm bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">check_circle</span>
+<div class="text-body-sm">
+<span class="font-semibold text-on-surface">Cambio de proveedor en lácteos:</span>
+<p class="text-on-surface-variant">Consolidar compra semanal con Distribuidora Altiplano (-4% en costo unitario).</p>
+</div>
+</div>
+<div class="flex items-start gap-space-xs p-space-sm bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-secondary text-[18px] shrink-0 mt-0.5">warning</span>
+<div class="text-body-sm">
+<span class="font-semibold text-on-surface">Merma en verduras y hojas verdes:</span>
+<p class="text-on-surface-variant">Ajustar par-levels de inventario de 3 días a 2 días para evitar degradación hidropónica.</p>
+</div>
+</div>
+</div>
+<div class="mt-space-xs p-space-md bg-surface-container rounded-lg flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ahorro proyectado mensual:</span>
+<span class="font-headline-sm text-headline-sm text-primary font-extrabold">Bs. 5.760,00</span>
+</div>
+<button class="px-space-md py-1.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md font-semibold hover:bg-primary/90 transition-colors shadow-sm" type="button">
+            Aplicar Plan
+          </button>
+</div>
+</div>
+<!-- Food Styling & Kitchen Snapshot Gallery (2 Prompts Cohesion) -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm">
+<div class="bg-cover bg-center w-full h-28" data-alt="Close-up professional editorial culinary photograph of a gourmet burger on an artisan brioche bun with smoked bacon and melted cheddar cheese on slate plate in warm restaurant lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDPrbXdCfJtO6yfEM8Jea0QzEVcEKrrZdD6H0_TUatVyavKxQGMQuNt_O_5wRGS5Pr3xf2aONtszS6_sRGaYsuxgpduSatv4BengvF5oVyhJ1Rijp6FlggTG4Ul6arV70xbAVfdMy_1h9jjoctFeVZuh6voAEnfMV-GPD1BW3mCH0bPOHVwx26iKogdQQVE4hGwu6kk4xSbYA-M4wN8G3QePbzzPDJORRYM9ouHESs')"></div>
+<div class="p-space-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold truncate">Hamburguesa La Terraza</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Top Ventas (1.420 u)</span>
+</div>
+</div>
+<div class="flex flex-col rounded-xl overflow-hidden bg-surface-container-lowest shadow-sm">
+<div class="bg-cover bg-center w-full h-28" data-alt="High-end culinary plating of a grilled Argentine style bife de chorizo steak cooked over charcoal with chimichurri herbs and flaky salt in an upscale modern dining atmosphere" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCdX7VDK7P3pe7T0MJkgl4VCQpDDw6xwOyAEfS1FO4KDN8iWICZ5tYLFTmo7HeRbRqD1hf7INZ7uVo6B7Jb4XN_rEG_kA_67QYzTkjna4zEODjVkIx3Uk923ibATzUnInH4JuVgzeL0lbawuTT_dTtl_aRpMquKWgQQesBRzWLKkER2GaNqz8p57N2ffJyPuwd4qKGMtnUkNvwJ_j3tOZn5l4WZ71iOblwLddGCZoE')"></div>
+<div class="p-space-sm flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold truncate">Bife de Chorizo Angus</span>
+<span class="font-label-sm text-label-sm text-tertiary font-semibold">Mayor Margen (74.5%)</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Audit Ledger Metadata -->
+<div class="bg-surface-container-low px-space-lg py-space-md rounded-xl flex flex-col md:flex-row items-center justify-between text-body-sm text-on-surface-variant gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
+<span>Libro P&L generado desde los registros del sistema. Estimación operativa: no sustituye la contabilidad oficial</span>
+</div>
+<div class="flex items-center gap-space-md font-label-sm text-label-sm">
+<span>Tipo de Cambio Oficial: 6.96 BOB/USD</span>
+<span class="text-outline-variant">•</span>
+<span>Última reconciliación bancaria: Hoy, 15:42</span>
+</div>
+</div>
+</div></main></div></body></html>

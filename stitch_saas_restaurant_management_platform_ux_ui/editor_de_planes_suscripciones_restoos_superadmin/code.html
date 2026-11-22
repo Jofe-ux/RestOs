@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-error":"#ffffff","inverse-on-surface":"#eaf1ff","inverse-primary":"#4edea3","on-secondary-container":"#684000","secondary-container":"#fea619","on-surface":"#0b1c30","inverse-surface":"#213145","on-primary-container":"#00422b","surface-bright":"#f8f9ff","on-primary":"#ffffff","surface-container-lowest":"#ffffff","secondary-fixed-dim":"#ffb95f","on-primary-fixed":"#002113","on-secondary":"#ffffff","on-secondary-fixed":"#2a1700","error":"#ba1a1a","error-container":"#ffdad6","on-error-container":"#93000a","outline":"#6c7a71","primary":"#006c49","tertiary-fixed-dim":"#ffb599","on-primary-fixed-variant":"#005236","surface-container":"#e5eeff","tertiary-fixed":"#ffdbce","tertiary-container":"#ff7d47","primary-fixed-dim":"#4edea3","on-tertiary-fixed-variant":"#7f2b00","secondary-fixed":"#ffddb8","surface-container-low":"#eff4ff","surface-container-high":"#dce9ff","surface":"#f8f9ff","primary-container":"#10b981","primary-fixed":"#6ffbbe","surface-container-highest":"#d3e4fe","surface-dim":"#cbdbf5","on-surface-variant":"#3c4a42","surface-tint":"#006c49","on-background":"#0b1c30","tertiary":"#a73a00","secondary":"#855300","surface-variant":"#d3e4fe","on-secondary-fixed-variant":"#653e00","on-tertiary":"#ffffff","background":"#f8f9ff","on-tertiary-fixed":"#370e00","on-tertiary-container":"#682100","outline-variant":"#bbcabf"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"margin":"1.5rem","space-xs":"0.25rem","space-xl":"1.5rem","space-md":"0.75rem","gutter-dense":"0.5rem","margin-mobile":"0.75rem","space-sm":"0.5rem","space-lg":"1rem","gutter":"1rem"},"fontFamily":{"label-md":["Inter"],"headline-xl":["Inter"],"body-md":["Inter"],"currency-display":["Inter"],"headline-md":["Inter"],"headline-xl-mobile":["Inter"],"headline-sm":["Inter"],"headline-lg":["Inter"],"body-sm":["Inter"],"label-lg":["Inter"],"body-lg":["Inter"],"label-sm":["Inter"]},"fontSize":{"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"currency-display":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"600"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-inverse-surface text-inverse-on-surface z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 flex items-center px-6 gap-3 bg-inverse-surface"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container text-[20px]">admin_panel_settings</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-inverse-on-surface leading-none tracking-tight">RestoOS Global</span><span class="font-label-sm text-label-sm text-outline-variant uppercase tracking-wider">Superadmin Console</span></div></div><nav class="px-3 py-5 flex flex-col gap-6" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline-variant">SaaS Metrics</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="dashboard-global" href="#"><span class="material-symbols-outlined text-[18px]">query_stats</span><span class="font-body-md text-body-md">Dashboard Global</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="metricas-mrr-arr" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span class="font-body-md text-body-md">Métricas MRR / ARR</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline-variant">Restaurantes & Tenants</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="clientes-restaurantes" href="#"><span class="material-symbols-outlined text-[18px]">apartment</span><span class="font-body-md text-body-md">Clientes & Restaurantes</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="onboarding-aprovisionamiento" href="#"><span class="material-symbols-outlined text-[18px]">domain_add</span><span class="font-body-md text-body-md">Onboarding & Setup</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="vencimientos-cobranza" href="#"><span class="material-symbols-outlined text-[18px]">pending_actions</span><span class="font-body-md text-body-md">Vencimientos & Cobranza</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline-variant">Configuración SaaS</span><a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-bold rounded-lg" data-path="superadmin-planes" href="#"><span class="material-symbols-outlined text-[18px]">price_change</span><span class="font-body-md text-body-md">Planes & Suscripciones</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="licencias-add-ons" href="#"><span class="material-symbols-outlined text-[18px]">extension</span><span class="font-body-md text-body-md">Licencias & Add-ons</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="logs-auditoria-global" href="#"><span class="material-symbols-outlined text-[18px]">shield</span><span class="font-body-md text-body-md">Logs & Auditoría Global</span></a></div></nav></div><div class="p-4 bg-inverse-surface border-t border-outline/20 flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-inverse-on-surface">Plataforma activa</span></div><span class="font-label-sm text-label-sm text-outline-variant">Diseño v0.1</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-headline-sm text-on-surface">RestoOS SaaS Superadmin</span>
+<div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface">
+<span class="material-symbols-outlined text-primary text-[14px]">cloud_done</span>
+<span class="font-label-sm text-label-sm">Producción</span>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">search</span>
+<input class="w-64 h-9 pl-9 pr-3 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Buscar tenant o restaurante..." type="text"/>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping">
+</span>
+<span class="font-label-sm text-label-sm font-bold">Sistemas Nominales</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</header><main class="w-full pt-16 px-8 min-h-screen bg-background"><div class="flex flex-col w-full pb-16">
+<!-- Top Superadmin Management Header -->
+<div class="flex flex-col gap-4 mb-6">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Superadmin SaaS</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Monetización & Facturación</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Editor de Planes</span>
+</div>
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+<div class="flex flex-col gap-1 max-w-3xl">
+<div class="flex items-center gap-3">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Editor de Planes & Suscripciones</h1>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+            v3.4.2 Catálogo Live
+          </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Configuración de tiers comerciales, límites operativos por tenant, precios multi-moneda (USD / Bs) y reglas de facturación recurrente (mensual/anual con descuento).
+        </p>
+</div>
+<div class="flex items-center gap-2.5 flex-wrap">
+<button class="h-10 px-4 rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2 font-label-lg text-label-lg shadow-sm" id="btn-simulate">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+<span>Simular Proyección MRR</span>
+</button>
+<button class="h-10 px-4 rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2 font-label-lg text-label-lg shadow-sm" id="btn-create-tier">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>+ Crear Nuevo Plan</span>
+</button>
+<button class="h-10 px-5 rounded-lg bg-primary-container text-on-primary-container hover:brightness-105 active:scale-95 transition-all flex items-center gap-2 font-label-lg text-label-lg shadow-md font-bold" id="btn-publish-open">
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span>
+<span>Publicar Cambios al Marketplace</span>
+</button>
+</div>
+</div>
+</div>
+<!-- KPI Pulse Board -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<!-- KPI 1 -->
+<div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute -right-4 -bottom-4 w-20 h-20 rounded-full bg-primary/5 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">MRR Total Activo</span>
+<div class="w-7 h-7 rounded-lg bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]">trending_up</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface currency-tag" data-val-bob="Bs 334,855" data-val-usd="$48,250">$48,250</span>
+<span class="font-label-sm text-label-sm text-outline-variant">USD / mes</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+<span class="font-label-sm text-label-sm font-semibold">+14.2%</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">vs ciclo previo</span>
+</div>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Restaurantes Suscritos</span>
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface text-[18px]">storefront</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface">184</span>
+<span class="font-label-sm text-label-sm text-outline-variant">Tenants activos</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-1.5 mt-2 overflow-hidden flex">
+<div class="bg-primary/40 h-full w-[23%]" title="Básico: "></div>
+<div class="bg-primary-container h-full w-[58%]" title="Profesional: "></div>
+<div class="bg-on-surface h-full w-[19%]" title="Empresarial: "></div>
+</div>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">ARPU Medio</span>
+<div class="w-7 h-7 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface text-[18px]">calculate</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-xl text-headline-xl text-on-surface arpu-tag" data-val-bob="Bs 1,819.60" data-val-usd="$262.20">$262.20</span>
+<span class="font-label-sm text-label-sm text-outline-variant">USD / tenant</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Expansión sostenida por Add-ons POS</p>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Plan Más Popular</span>
+<div class="w-7 h-7 rounded-lg bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed text-[18px]">workspace_premium</span>
+</div>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Profesional</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">58% Share</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">106 restaurantes operando en línea</p>
+</div>
+</div>
+</div>
+<!-- Pricing Controls Bar (Periodicity & Multi-Currency) -->
+<div class="p-4 rounded-xl bg-surface-container-lowest shadow-sm mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Frecuencia de Facturación:</span>
+<div class="bg-surface-container-high p-1 rounded-lg flex items-center">
+<button class="px-3.5 py-1.5 rounded-md font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-xs transition-all" id="toggle-monthly">
+          Mensual
+        </button>
+<button class="px-3.5 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 transition-all" id="toggle-annual">
+<span>Anual</span>
+<span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-[10px] uppercase font-bold tracking-tight">2 Meses Gratis (-17%)</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Moneda Base:</span>
+<div class="bg-surface-container-high p-1 rounded-lg flex items-center">
+<button class="px-3 py-1 rounded-md font-label-sm text-label-sm bg-surface-container-lowest text-on-surface font-bold shadow-xs" id="cur-usd">USD ($)</button>
+<button class="px-3 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface font-semibold" id="cur-bob">BOB (Bs)</button>
+</div>
+</div>
+<div class="h-4 w-px bg-surface-container-highest"></div>
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">sync_alt</span>
+<span class="font-body-sm text-body-sm">Tipo de cambio referencial: 1 USD = 6.96 Bs</span>
+</div>
+</div>
+</div>
+<!-- Subscription Tiers Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+<!-- Tier 1: Starter / Food Truck -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+            Micro & Food Truck
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+            42 suscriptores
+          </span>
+</div>
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[24px]">local_cafe</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Básico</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cafeterías, dark kitchens y locales rápidos</p>
+</div>
+</div>
+<div class="py-4 my-2">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-xl text-headline-xl text-on-surface tier-price" data-bob-m="340" data-bob-y="3400" data-usd-m="49" data-usd-y="490">A definir</span>
+<span class="font-body-md text-body-md text-on-surface-variant tier-periodicity">/ mes</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline annual-helper hidden">Cobro recurrente anual garantizado</span>
+</div>
+<!-- Limits Checklist -->
+<div class="space-y-3 pt-2">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-outline-variant font-bold">Límites de Infraestructura</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface"><strong>1</strong> Sucursal autorizada</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Hasta <strong>8 mesas</strong> de salón</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface"><strong>2</strong> Terminales POS táctiles</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface">Menú QR digital autogestionable</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span class="font-body-md text-body-md text-on-surface"><strong>3</strong> Cuentas de operario / cajero</span>
+</div>
+<div class="flex items-center gap-2.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-outline-variant text-[18px]">mail</span>
+<span class="font-body-md text-body-md">Soporte estándar vía ticket (48h)</span>
+</div>
+</div>
+</div>
+<div class="pt-6 mt-6 bg-surface-container-low/50 -mx-6 -mb-6 p-6 rounded-b-2xl">
+<button class="w-full h-10 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-lg text-label-lg transition-colors flex items-center justify-center gap-2 shadow-xs" onclick="openEditModal('Básico', 49, 490, 1, 8, 2)">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Editar Parámetros</span>
+</button>
+</div>
+</div>
+<!-- Tier 2: Growth / Restaurante Pro (Featured / Bestseller) -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-lg flex flex-col justify-between relative transform lg:-translate-y-2">
+<div class="absolute top-0 right-6 -translate-y-1/2">
+<span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm uppercase tracking-wider font-bold shadow-md flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px]">star</span>
+          Más Rentable / Popular
+        </span>
+</div>
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="px-2.5 py-1 rounded-md bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm uppercase tracking-wider font-bold">
+            Bestseller Gastronómico
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed/40 text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+            106 suscriptores
+          </span>
+</div>
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">restaurant</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Profesional</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Restaurantes de servicio completo & bares</p>
+</div>
+</div>
+<div class="py-4 my-2">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-xl text-headline-xl text-primary font-bold tier-price" data-bob-m="890" data-bob-y="8900" data-usd-m="129" data-usd-y="1290">A definir</span>
+<span class="font-body-md text-body-md text-on-surface-variant tier-periodicity">/ mes</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-semibold annual-helper hidden">Descuento anual: configurable</span>
+</div>
+<!-- Limits Checklist -->
+<div class="space-y-3 pt-2">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-outline-variant font-bold">Capacidad Operativa Avanzada</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]">verified</span>
+<span class="font-body-md text-body-md text-on-surface">Hasta <strong>2 Sucursales</strong> activas</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]">verified</span>
+<span class="font-body-md text-body-md text-on-surface"><strong>Mesas ilimitadas</strong> con mapa visual</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]">verified</span>
+<span class="font-body-md text-body-md text-on-surface"><strong>5 Terminales POS</strong> simultáneas</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]">verified</span>
+<span class="font-body-md text-body-md text-on-surface"><strong>KDS Cocina ilimitado</strong> en tiempo real</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]">verified</span>
+<span class="font-body-md text-body-md text-on-surface">Control de Recetas y <strong>Escandallo</strong></span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px]">verified</span>
+<span class="font-body-md text-body-md text-on-surface">CRM de Clientes & Delivery básico</span>
+</div>
+<div class="flex items-center gap-2.5 text-on-surface">
+<span class="material-symbols-outlined text-primary-container text-[18px]">support_agent</span>
+<span class="font-body-md text-body-md">Soporte prioritario WhatsApp (12h)</span>
+</div>
+</div>
+</div>
+<div class="pt-6 mt-6 bg-surface-container-low/70 -mx-6 -mb-6 p-6 rounded-b-2xl">
+<button class="w-full h-11 rounded-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-lg text-label-lg transition-all flex items-center justify-center gap-2 shadow-sm font-bold" onclick="openEditModal('Growth / Restaurante Pro', 129, 1290, 2, -1, 5)">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Editar Parámetros</span>
+</button>
+</div>
+</div>
+<!-- Tier 3: Enterprise & Cadenas Gastronómicas -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between transition-all hover:shadow-md">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="px-2.5 py-1 rounded-md bg-inverse-surface text-inverse-on-surface font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+            Corporativo & Franquicias
+          </span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+            36 suscriptores
+          </span>
+</div>
+<div class="flex items-center gap-3 mb-2">
+<div class="w-10 h-10 rounded-xl bg-inverse-surface text-inverse-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">corporate_fare</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface font-bold">Empresarial</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Franquicias multi-sucursal & holdings</p>
+</div>
+</div>
+<div class="py-4 my-2">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-xl text-headline-xl text-on-surface tier-price" data-bob-m="2080" data-bob-y="20800" data-usd-m="299" data-usd-y="2990">A definir</span>
+<span class="font-body-md text-body-md text-on-surface-variant tier-periodicity">/ mes</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline annual-helper hidden">Contrato corporativo con SLA dedicado</span>
+</div>
+<!-- Limits Checklist -->
+<div class="space-y-3 pt-2">
+<div class="font-label-sm text-label-sm uppercase tracking-wider text-outline-variant font-bold">Capacidad Ilimitada de Red</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="font-body-md text-body-md text-on-surface"><strong>Sucursales Ilimitadas</strong></span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="font-body-md text-body-md text-on-surface">Multi-almacén central & transferencias</span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="font-body-md text-body-md text-on-surface">Compras, mermas y <strong>kardex automático</strong></span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="font-body-md text-body-md text-on-surface">Acceso completo a <strong>API REST (funcionalidad futura)</strong></span>
+</div>
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="font-body-md text-body-md text-on-surface">Integración fiscal (funcionalidad futura)</span>
+</div>
+<div class="flex items-center gap-2.5 text-on-surface font-medium">
+<span class="material-symbols-outlined text-primary text-[18px]">security</span>
+<span class="font-body-md text-body-md">Soporte prioritario según plan</span>
+</div>
+</div>
+</div>
+<div class="pt-6 mt-6 bg-surface-container-low/50 -mx-6 -mb-6 p-6 rounded-b-2xl">
+<button class="w-full h-10 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-lg text-label-lg transition-colors flex items-center justify-center gap-2 shadow-xs" onclick="openEditModal('Enterprise & Cadenas Gastronómicas', 299, 2990, 999, -1, 999)">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Editar Parámetros</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Add-ons & Extra Billable Modules Panel -->
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm mb-8">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 gap-2">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Módulos Extra & Add-ons Cobrables</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Precios recurrentes facturados por tenant según demanda operativa.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">4 Complementos Activos</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+<!-- Addon 1 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">point_of_sale</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant">Unidad extra</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Terminal POS adicional</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Habilita caja o tablet camarero extra en la red local.</p>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-currency-display text-currency-display text-on-surface addon-price" data-bob="105" data-usd="15">A definir</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ mes</span>
+</div>
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="quickEditAddon('Terminal POS Adicional', 15)" title="Ajustar precio">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Addon 2 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-bold">API Cloud</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Conector WhatsApp (funcionalidad futura)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Toma de pedidos automática, reservas y alertas de mesa.</p>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-currency-display text-currency-display text-on-surface addon-price" data-bob="200" data-usd="29">A definir</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ mes</span>
+</div>
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="quickEditAddon('Conector WhatsApp (funcionalidad futura)', 29)" title="Ajustar precio">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Addon 3 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface">
+<span class="material-symbols-outlined text-[20px]">soup_kitchen</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant">Pantalla</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">KDS Cocina Adicional</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Estación de despacho o partidas frías/calientes separadas.</p>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-currency-display text-currency-display text-on-surface addon-price" data-bob="140" data-usd="20">A definir</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ mes</span>
+</div>
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="quickEditAddon('KDS Cocina Adicional', 20)" title="Ajustar precio">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+<!-- Addon 4 -->
+<div class="p-4 rounded-xl bg-surface-container-low flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-2">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[20px]">two_wheeler</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-bold">Omnicanal</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Sincronizador Delivery</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Integración con plataformas de delivery (funcionalidad futura).</p>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<div class="flex items-baseline gap-1">
+<span class="font-currency-display text-currency-display text-on-surface addon-price" data-bob="270" data-usd="39">A definir</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">/ mes</span>
+</div>
+<button class="p-1.5 rounded-md hover:bg-surface-container text-on-surface-variant hover:text-on-surface transition-colors" onclick="quickEditAddon('Sincronizador Bidireccional Delivery', 39)" title="Ajustar precio">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Guardrails & Grandfathering Policy Notice -->
+<div class="p-5 rounded-xl bg-surface-container-high/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Protección de Contratos Legados (Grandfathering Activo)</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          Las modificaciones de precio o cupos impactan únicamente a nuevas suscripciones. Los 184 tenants existentes conservarán su tarifa y límites pactados hasta la renovación anual estipulada.
+        </p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+<button class="h-9 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors shadow-xs">
+        Ver Tabla de Cohortes
+      </button>
+</div>
+</div>
+<!-- Modal: Editar Plan / Parámetros -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-xs hidden items-center justify-center p-4" id="edit-modal">
+<div class="w-full max-w-xl bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+<div class="px-6 py-4 bg-surface-container flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">tune</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="modal-title">Configurar Parámetros del Tier</h3>
+</div>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" onclick="closeEditModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-6 space-y-4">
+<!-- Precios -->
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block mb-1">Precio Mensual (USD)</label>
+<div class="relative">
+<span class="absolute left-3 top-2.5 font-label-md text-label-md text-outline">$</span>
+<input class="w-full h-10 pl-7 pr-3 rounded-lg bg-surface-container-low font-headline-sm text-headline-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="modal-price-m" type="number" value="129"/>
+</div>
+</div>
+<div>
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider block mb-1">Precio Anual Prepago (USD)</label>
+<div class="relative">
+<span class="absolute left-3 top-2.5 font-label-md text-label-md text-outline">$</span>
+<input class="w-full h-10 pl-7 pr-3 rounded-lg bg-surface-container-low font-headline-sm text-headline-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="modal-price-y" type="number" value="1290"/>
+</div>
+</div>
+</div>
+<!-- Límites Operativos -->
+<div class="space-y-3 pt-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline-variant font-bold block">Límites Asignados al Tenant</span>
+<div class="grid grid-cols-3 gap-3">
+<div>
+<label class="font-body-sm text-body-sm text-on-surface block mb-1">Sucursales Máx</label>
+<input class="w-full h-9 px-3 rounded-lg bg-surface-container-low font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="modal-limit-branches" type="text" value="2"/>
+</div>
+<div>
+<label class="font-body-sm text-body-sm text-on-surface block mb-1">Mesas por local</label>
+<input class="w-full h-9 px-3 rounded-lg bg-surface-container-low font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="modal-limit-tables" type="text" value="Ilimitadas"/>
+</div>
+<div>
+<label class="font-body-sm text-body-sm text-on-surface block mb-1">POS Incluidos</label>
+<input class="w-full h-9 px-3 rounded-lg bg-surface-container-low font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="modal-limit-pos" type="text" value="5"/>
+</div>
+</div>
+</div>
+<!-- Opciones de Versionado -->
+<div class="p-3.5 rounded-xl bg-surface-container-low space-y-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Estrategia de Versionamiento</span>
+<div class="flex items-start gap-2.5">
+<input checked="" class="mt-1 accent-primary w-4 h-4 rounded" id="check-grandfather" type="checkbox"/>
+<label class="font-body-sm text-body-sm text-on-surface cursor-pointer" for="check-grandfather">
+<strong>Mantener precio heredado (Grandfathering):</strong> No aplicar incremento a los clientes que ya cuenten con este plan activo en el billing recurrente.
+            </label>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 bg-surface-container flex items-center justify-between">
+<button class="px-4 py-2 rounded-lg text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" onclick="closeEditModal()">
+          Cancelar
+        </button>
+<button class="px-5 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-md text-label-md font-bold transition-all shadow-sm" onclick="saveModalChanges()">
+          Guardar Versión de Plan
+        </button>
+</div>
+</div>
+</div>
+<!-- Modal: Publicar al Marketplace -->
+<div class="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-xs hidden items-center justify-center p-4" id="publish-modal">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden">
+<div class="p-6 text-center">
+<div class="w-12 h-12 rounded-full bg-primary-fixed mx-auto mb-4 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[28px]">publish</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">¿Publicar cambios al catálogo SaaS?</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+          Esta acción actualizará la tabla de precios pública de RestoOS, el formulario de autogestión de planes dentro de la app para restaurantes y generará el snapshot de auditoría v3.4.3.
+        </p>
+<div class="p-3 bg-surface-container-low rounded-lg text-left mb-4">
+<div class="flex items-center gap-2 text-on-surface font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+            Tenants en onboarding verán los nuevos importes de inmediato.
+          </div>
+</div>
+</div>
+<div class="px-6 py-4 bg-surface-container flex items-center justify-end gap-3">
+<button class="px-4 py-2 rounded-lg text-on-surface hover:bg-surface-container-high font-label-md text-label-md transition-colors" onclick="closePublishModal()">
+          Revisar Más Tarde
+        </button>
+<button class="px-5 py-2 rounded-lg bg-primary-container text-on-primary-container hover:brightness-105 font-label-md text-label-md font-bold transition-all shadow-sm" onclick="confirmPublish()">
+          Confirmar y Desplegar
+        </button>
+</div>
+</div>
+</div>
+<!-- Notification Toast -->
+<div class="fixed bottom-6 right-8 bg-inverse-surface text-inverse-on-surface px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4 z-50" id="toast">
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">check_circle</span>
+<span class="font-body-sm text-body-sm" id="toast-text">Operación ejecutada con éxito</span>
+</div>
+</div>
+<script>
+  let currentBilling = 'monthly';
+  let currentCurrency = 'USD';
+
+  const monthlyBtn = document.getElementById('toggle-monthly');
+  const annualBtn = document.getElementById('toggle-annual');
+  const usdBtn = document.getElementById('cur-usd');
+  const bobBtn = document.getElementById('cur-bob');
+
+  const tierPrices = document.querySelectorAll('.tier-price');
+  const tierPeriodicity = document.querySelectorAll('.tier-periodicity');
+  const annualHelpers = document.querySelectorAll('.annual-helper');
+  const addonPrices = document.querySelectorAll('.addon-price');
+  const currencyTags = document.querySelectorAll('.currency-tag');
+  const arpuTags = document.querySelectorAll('.arpu-tag');
+
+  // Switch Periodicidad
+  monthlyBtn.addEventListener('click', () => {
+    currentBilling = 'monthly';
+    monthlyBtn.className = "px-3.5 py-1.5 rounded-md font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-xs transition-all";
+    annualBtn.className = "px-3.5 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 transition-all";
+    annualHelpers.forEach(el => el.classList.add('hidden'));
+    updatePrices();
+  });
+
+  annualBtn.addEventListener('click', () => {
+    currentBilling = 'annual';
+    annualBtn.className = "px-3.5 py-1.5 rounded-md font-label-md text-label-md bg-surface-container-lowest text-on-surface shadow-xs flex items-center gap-1.5 transition-all";
+    monthlyBtn.className = "px-3.5 py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all";
+    annualHelpers.forEach(el => el.classList.remove('hidden'));
+    updatePrices();
+  });
+
+  // Switch Moneda
+  usdBtn.addEventListener('click', () => {
+    currentCurrency = 'USD';
+    usdBtn.className = "px-3 py-1 rounded-md font-label-sm text-label-sm bg-surface-container-lowest text-on-surface font-bold shadow-xs";
+    bobBtn.className = "px-3 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface font-semibold";
+    updatePrices();
+  });
+
+  bobBtn.addEventListener('click', () => {
+    currentCurrency = 'BOB';
+    bobBtn.className = "px-3 py-1 rounded-md font-label-sm text-label-sm bg-surface-container-lowest text-on-surface font-bold shadow-xs";
+    usdBtn.className = "px-3 py-1 rounded-md font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface font-semibold";
+    updatePrices();
+  });
+
+  function updatePrices() {
+    tierPrices.forEach(el => {
+      let val = "";
+      if (currentCurrency === 'USD') {
+        val = currentBilling === 'monthly' ? `$${el.dataset.usdM}` : `$${el.dataset.usdY}`;
+      } else {
+        val = currentBilling === 'monthly' ? `Bs ${el.dataset.bobM}` : `Bs ${el.dataset.bobY}`;
+      }
+      el.textContent = val;
+    });
+
+    tierPeriodicity.forEach(el => {
+      el.textContent = currentBilling === 'monthly' ? '/ mes' : '/ año';
+    });
+
+    addonPrices.forEach(el => {
+      if (currentCurrency === 'USD') {
+        el.textContent = `+$${el.dataset.usd} USD`;
+      } else {
+        el.textContent = `+Bs ${el.dataset.bob} BOB`;
+      }
+    });
+
+    currencyTags.forEach(el => {
+      el.textContent = currentCurrency === 'USD' ? el.dataset.valUsd : el.dataset.valBob;
+    });
+
+    arpuTags.forEach(el => {
+      el.textContent = currentCurrency === 'USD' ? el.dataset.valUsd : el.dataset.valBob;
+    });
+  }
+
+  // Modals Logic
+  const editModal = document.getElementById('edit-modal');
+  const publishModal = document.getElementById('publish-modal');
+  const toast = document.getElementById('toast');
+  const toastText = document.getElementById('toast-text');
+
+  function openEditModal(title, priceM, priceY, branches, tables, pos) {
+    document.getElementById('modal-title').textContent = `Editar Parámetros: ${title}`;
+    document.getElementById('modal-price-m').value = priceM;
+    document.getElementById('modal-price-y').value = priceY;
+    document.getElementById('modal-limit-branches').value = branches === 999 ? 'Ilimitadas' : branches;
+    document.getElementById('modal-limit-tables').value = tables === -1 ? 'Ilimitadas' : tables;
+    document.getElementById('modal-limit-pos').value = pos === 999 ? 'Ilimitados' : pos;
+    editModal.classList.remove('hidden');
+    editModal.classList.add('flex');
+  }
+
+  function closeEditModal() {
+    editModal.classList.add('hidden');
+    editModal.classList.remove('flex');
+  }
+
+  function saveModalChanges() {
+    closeEditModal();
+    showToast('Plan modificado y versionado en borrador correctamente');
+  }
+
+  function quickEditAddon(name, currentVal) {
+    const newVal = prompt(`Modificar importe recurrente para [${name}] en USD/mes:`, currentVal);
+    if (newVal !== null && newVal.trim() !== '') {
+      showToast(`Add-on ${name} actualizado a $${newVal} USD`);
+    }
+  }
+
+  document.getElementById('btn-publish-open').addEventListener('click', () => {
+    publishModal.classList.remove('hidden');
+    publishModal.classList.add('flex');
+  });
+
+  function closePublishModal() {
+    publishModal.classList.add('hidden');
+    publishModal.classList.remove('flex');
+  }
+
+  function confirmPublish() {
+    closePublishModal();
+    showToast('¡Catálogo de planes publicado en producción con éxito!');
+  }
+
+  document.getElementById('btn-simulate').addEventListener('click', () => {
+    showToast('Generando simulación Monte Carlo de MRR para el Q3...');
+  });
+
+  document.getElementById('btn-create-tier').addEventListener('click', () => {
+    openEditModal('Nuevo Tier Personalizado', 79, 790, 1, 15, 3);
+  });
+
+  function showToast(message) {
+    toastText.textContent = message;
+    toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    setTimeout(() => {
+      toast.classList.remove('opacity-100', 'translate-y-0');
+      toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+    }, 3500);
+  }
+</script></main></div></body></html>

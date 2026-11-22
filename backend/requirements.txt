@@ -1,0 +1,12 @@
+# Dependencias de ejecución (rangos; las versiones exactas instaladas quedan en requirements.lock)
+Django>=5.2,<5.3
+djangorestframework>=3.16,<3.17
+drf-spectacular>=0.28
+django-cors-headers>=4.6
+psycopg[binary]>=3.2
+redis>=5.2
+channels>=4.2,<5
+channels-redis>=4.2
+celery>=5.4,<6
+uuid-utils>=0.10
+uvicorn[standard]>=0.34

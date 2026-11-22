@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;font-family:'Inter',sans-serif;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-surface": "#213145", "on-tertiary": "#ffffff", "on-error-container": "#93000a", "on-secondary-container": "#684000", "surface-container-low": "#eff4ff", "inverse-primary": "#4edea3", "secondary-container": "#fea619", "tertiary-fixed-dim": "#ffb599", "background": "#f8f9ff", "surface-dim": "#cbdbf5", "secondary-fixed-dim": "#ffb95f", "on-secondary-fixed": "#2a1700", "surface-container-lowest": "#ffffff", "tertiary-fixed": "#ffdbce", "on-tertiary-fixed": "#370e00", "on-secondary": "#ffffff", "surface-container": "#e5eeff", "on-secondary-fixed-variant": "#653e00", "secondary": "#855300", "primary-fixed-dim": "#4edea3", "error-container": "#ffdad6", "outline": "#6c7a71", "primary": "#006c49", "on-tertiary-container": "#682100", "on-background": "#0b1c30", "inverse-on-surface": "#eaf1ff", "tertiary": "#a73a00", "primary-fixed": "#6ffbbe", "primary-container": "#10b981", "surface-bright": "#f8f9ff", "surface": "#f8f9ff", "on-primary-fixed-variant": "#005236", "on-tertiary-fixed-variant": "#7f2b00", "on-error": "#ffffff", "on-primary-container": "#00422b", "surface-tint": "#006c49", "secondary-fixed": "#ffddb8", "on-primary-fixed": "#002113", "surface-container-high": "#dce9ff", "on-surface-variant": "#3c4a42", "surface-container-highest": "#d3e4fe", "on-primary": "#ffffff", "surface-variant": "#d3e4fe", "on-surface": "#0b1c30", "tertiary-container": "#ff7d47", "outline-variant": "#bbcabf", "error": "#ba1a1a" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin": "1.5rem", "space-xs": "0.25rem", "space-xl": "1.5rem", "gutter-dense": "0.5rem", "margin-mobile": "0.75rem", "space-md": "0.75rem", "space-lg": "1rem", "gutter": "1rem", "space-sm": "0.5rem" }, "fontFamily": { "body-lg": ["Inter"], "headline-sm": ["Inter"], "headline-lg": ["Inter"], "headline-xl-mobile": ["Inter"], "label-md": ["Inter"], "currency-display": ["Inter"], "body-sm": ["Inter"], "body-md": ["Inter"], "headline-xl": ["Inter"], "label-sm": ["Inter"], "label-lg": ["Inter"], "headline-md": ["Inter"] }, "fontSize": { "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-sm": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "headline-xl-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "currency-display": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-xl": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } }</script></head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0"><button aria-label="Volver" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:scale-95 transition-all" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm text-outline uppercase">Mesa 04</span><h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Detalle Platillo</h1></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Buscar" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all"><span class="material-symbols-outlined text-[20px]">search</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full pb-32">
+<!-- Hero Gastronómico con Overlay y Badges -->
+<div class="relative w-full h-72 sm:h-80 overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="Mouthwatering gourmet artisan beef burger with melted cheddar cheese cascading over a charred grilled patty, golden caramelized onions, fresh crisp green lettuce, shiny glazed brioche bun, surrounded by rustic roasted rosemary potatoes on a dark slate board. Warm cinematic restaurant lighting, shallow depth of field, vibrant colors, photorealistic culinary photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9EJ2PqPNZDdojLu6G-qIyWXCIAOiGmgGQ8m2RLJLFi8Agzbmklz3zOALppFXL5EC_6dYlw8F0Hfo0om1-sKXS3Y48GXb7iu5l3AJrTlKwUhT1qLrSXQui03cOiwAfSkmtA98NHzSyiOQb-xTXFb_ke2-Gzn4jArSPL9NgTzH8wwZRvk2c3lRuRJoPYiygm-vSxi9yNeVyYbL93k6Pb9KPacCPh2gipbhySvh_xsc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/20 to-transparent"></div>
+<!-- Badge Categoría Flotante -->
+<div class="absolute top-4 left-4 flex items-center gap-1.5 bg-surface/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md">
+<span class="material-symbols-outlined text-[16px] text-tertiary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<span class="font-label-sm text-label-sm text-on-surface uppercase tracking-wider">Platos Fuertes • Favorito del Chef</span>
+</div>
+<!-- Chip Tiempo de Preparación en Hero -->
+<div class="absolute bottom-4 right-4 flex items-center gap-1.5 bg-inverse-surface/80 backdrop-blur-md text-inverse-on-surface px-3 py-1 rounded-full text-label-sm font-label-sm shadow">
+<span class="material-symbols-outlined text-[15px] text-primary-fixed">schedule</span>
+<span>12 - 15 min</span>
+</div>
+</div>
+<div class="px-space-md pt-4 flex flex-col gap-6">
+<!-- Título, Precio y Badges Clave -->
+<div class="flex flex-col gap-2">
+<div class="flex items-start justify-between gap-2">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Hamburguesa Clásica La Terraza</h2>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-currency-display text-currency-display text-primary">Bs. 45,00</span>
+<span class="font-label-sm text-label-sm text-outline">Precio base</span>
+</div>
+</div>
+<!-- Badges de Calidad -->
+<div class="flex flex-wrap items-center gap-2 pt-1">
+<span class="inline-flex items-center gap-1 bg-surface-container-low text-primary px-2.5 py-1 rounded-full font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+          100% Res Premium
+        </span>
+<span class="inline-flex items-center gap-1 bg-surface-container-low text-secondary px-2.5 py-1 rounded-full font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]">bakery_dining</span>
+          Pan Artesanal
+        </span>
+<span class="inline-flex items-center gap-1 bg-surface-container-low text-on-surface-variant px-2.5 py-1 rounded-full font-label-md text-label-md">
+<span class="material-symbols-outlined text-[14px]">outdoor_grill</span>
+          Carbón Quebracho
+        </span>
+</div>
+<!-- Descripción Sensorial -->
+<p class="font-body-md text-body-md text-on-surface-variant pt-2 leading-relaxed">
+        Carne de res seleccionada (180g) a la parrilla de carbón, queso cheddar fundido, cebolla caramelizada suave, lechuga crocante y mayonesa de ajo negro en pan brioche artesanal tostado. Acompañada de papas rústicas con romero y sal marina.
+      </p>
+</div>
+<!-- Sección 1: Término de la Carne (Obligatorio) -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[20px]">room_service</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Término de la carne</h3>
+</div>
+<span class="bg-primary/10 text-primary font-label-sm text-label-sm px-2 py-0.5 rounded-full uppercase">Requerido</span>
+</div>
+<div class="flex flex-col gap-2" id="meat-doneness-group">
+<!-- Radio 1: Término Medio (Default) -->
+<label class="doneness-card flex items-center justify-between p-3.5 rounded-xl bg-surface-container cursor-pointer transition-all active:scale-[0.99] shadow-sm">
+<div class="flex items-center gap-3">
+<input checked="" class="hidden" name="doneness" type="radio" value="Medio"/>
+<div class="radio-indicator w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Término Medio</span>
+<span class="font-body-sm text-body-sm text-outline">Jugoso y rosado al centro (Recomendado del chef)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px]">thumb_up</span>
+</label>
+<!-- Radio 2: Tres Cuartos -->
+<label class="doneness-card flex items-center justify-between p-3.5 rounded-xl bg-surface-container-lowest cursor-pointer transition-all active:scale-[0.99] shadow-sm">
+<div class="flex items-center gap-3">
+<input class="hidden" name="doneness" type="radio" value="Tres Cuartos"/>
+<div class="radio-indicator w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-transparent">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Tres Cuartos</span>
+<span class="font-body-sm text-body-sm text-outline">Punto perfecto, apenas un toque rosado</span>
+</div>
+</div>
+</label>
+<!-- Radio 3: Bien Cocido -->
+<label class="doneness-card flex items-center justify-between p-3.5 rounded-xl bg-surface-container-lowest cursor-pointer transition-all active:scale-[0.99] shadow-sm">
+<div class="flex items-center gap-3">
+<input class="hidden" name="doneness" type="radio" value="Bien Cocido"/>
+<div class="radio-indicator w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center text-transparent">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Bien Cocido</span>
+<span class="font-body-sm text-body-sm text-outline">Cocción completa, textura firme</span>
+</div>
+</div>
+</label>
+</div>
+</div>
+<!-- Sección 2: Extras y Toppings (Adicionales) -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">add_circle</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Personalización y Extras</h3>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Opcional</span>
+</div>
+<div class="flex flex-col gap-2">
+<!-- Extra 1 (Pre-chequeado) -->
+<label class="extra-item flex items-center justify-between p-3.5 rounded-xl bg-surface-container cursor-pointer transition-all active:scale-[0.99] shadow-sm">
+<div class="flex items-center gap-3">
+<input checked="" class="hidden extra-check" data-price="6" type="checkbox"/>
+<div class="check-box w-5 h-5 rounded-md bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[16px]">done</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Extra Queso Cheddar fundido</span>
+<span class="font-body-sm text-body-sm text-outline">Doble capa cremosa dorada</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-primary">+Bs. 6,00</span>
+</label>
+<!-- Extra 2 -->
+<label class="extra-item flex items-center justify-between p-3.5 rounded-xl bg-surface-container-lowest cursor-pointer transition-all active:scale-[0.99] shadow-sm">
+<div class="flex items-center gap-3">
+<input class="hidden extra-check" data-price="8" type="checkbox"/>
+<div class="check-box w-5 h-5 rounded-md bg-surface-container-high flex items-center justify-center text-transparent">
+<span class="material-symbols-outlined text-[16px]">done</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Tiras de Tocino Ahumado crocante</span>
+<span class="font-body-sm text-body-sm text-outline">Curado en madera de manzano</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">+Bs. 8,00</span>
+</label>
+<!-- Extra 3 -->
+<label class="extra-item flex items-center justify-between p-3.5 rounded-xl bg-surface-container-lowest cursor-pointer transition-all active:scale-[0.99] shadow-sm">
+<div class="flex items-center gap-3">
+<input class="hidden extra-check" data-price="5" type="checkbox"/>
+<div class="check-box w-5 h-5 rounded-md bg-surface-container-high flex items-center justify-center text-transparent">
+<span class="material-symbols-outlined text-[16px]">done</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Huevo frito campero de yema tierna</span>
+<span class="font-body-sm text-body-sm text-outline">Huevo de granja cocido al punto</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">+Bs. 5,00</span>
+</label>
+<!-- Extra 4 -->
+<label class="extra-item flex items-center justify-between p-3.5 rounded-xl bg-surface-container-lowest cursor-pointer transition-all active:scale-[0.99] shadow-sm">
+<div class="flex items-center gap-3">
+<input class="hidden extra-check" data-price="18" type="checkbox"/>
+<div class="check-box w-5 h-5 rounded-md bg-surface-container-high flex items-center justify-center text-transparent">
+<span class="material-symbols-outlined text-[16px]">done</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">Doble Carne (180g extra)</span>
+<span class="font-body-sm text-body-sm text-outline">Total 360g de res seleccionada</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">+Bs. 18,00</span>
+</label>
+</div>
+</div>
+<!-- Sección 3: Exclusiones e Instrucciones Simples (Sin costo) -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-outline text-[20px]">tune</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Exclusiones y Preferencias</h3>
+</div>
+<span class="font-label-sm text-label-sm text-primary">Sin recargo</span>
+</div>
+<div class="grid grid-cols-1 gap-2">
+<label class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface">Sin Cebolla caramelizada</span>
+<input class="accent-primary w-5 h-5 rounded" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface">Salsa Tártara / Mayonesa de ajo aparte</span>
+<input class="accent-primary w-5 h-5 rounded" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between p-3 rounded-xl bg-surface-container-lowest cursor-pointer">
+<span class="font-body-md text-body-md text-on-surface">Sin Pepinillos encurtidos</span>
+<input class="accent-primary w-5 h-5 rounded" type="checkbox"/>
+</label>
+</div>
+</div>
+<!-- Sección 4: Nota a la Cocina -->
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-1.5 font-label-lg text-label-lg text-on-surface" for="kitchen-notes">
+<span class="material-symbols-outlined text-[18px] text-tertiary">restaurant</span>
+        Notas especiales para cocina
+      </label>
+<div class="relative bg-surface-container-lowest rounded-xl p-3 shadow-sm">
+<textarea class="w-full bg-transparent text-on-surface placeholder:text-outline/70 font-body-sm text-body-sm resize-none focus:outline-none" id="kitchen-notes" maxlength="140" placeholder="¿Alguna alergia o preferencia especial? (Ej: poco condimento, papas sin sal extra)..." rows="2"></textarea>
+<div class="flex justify-end pt-1">
+<span class="font-label-sm text-label-sm text-outline">Máx 140 car.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Barra Inferior Fija para Mobile (Sticky CTA & Cantidad) -->
+<div class="fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-xl p-3 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+<div class="max-w-md mx-auto flex items-center gap-3">
+<!-- Selector de Cantidad Compacto y Fuerte -->
+<div class="flex items-center bg-surface-container rounded-xl p-1 shrink-0">
+<button aria-label="Disminuir cantidad" class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container-lowest text-on-surface active:scale-90 transition-transform shadow-xs" id="btn-qty-minus">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="w-9 text-center font-headline-sm text-headline-sm text-on-surface" id="qty-display">1</span>
+<button aria-label="Aumentar cantidad" class="w-10 h-10 flex items-center justify-center rounded-lg bg-surface-container-lowest text-on-surface active:scale-90 transition-transform shadow-xs" id="btn-qty-plus">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<!-- Botón de Envío Dinámico -->
+<button class="flex-1 h-12 bg-primary-container text-on-primary rounded-xl flex items-center justify-between px-4 active:scale-[0.98] transition-all shadow-md" id="btn-add-order">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+<span class="font-label-lg text-label-lg font-semibold">Agregar</span>
+</div>
+<span class="font-currency-display text-currency-display tracking-tight" id="total-price-display">Bs. 51,00</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const basePrice = 45.00;
+    let quantity = 1;
+
+    const qtyDisplay = document.getElementById('qty-display');
+    const totalPriceDisplay = document.getElementById('total-price-display');
+    const btnMinus = document.getElementById('btn-qty-minus');
+    const btnPlus = document.getElementById('btn-qty-plus');
+    const extraCheckboxes = document.querySelectorAll('.extra-check');
+    const donenessCards = document.querySelectorAll('.doneness-card');
+    const btnAddOrder = document.getElementById('btn-add-order');
+
+    function calculateTotal() {
+      let extrasTotal = 0;
+      extraCheckboxes.forEach(cb => {
+        if (cb.checked) {
+          extrasTotal += parseFloat(cb.getAttribute('data-price') || 0);
+        }
+      });
+      const finalPerItem = basePrice + extrasTotal;
+      const grandTotal = finalPerItem * quantity;
+      totalPriceDisplay.textContent = 'Bs. ' + grandTotal.toFixed(2).replace('.', ',');
+    }
+
+    // Doneness selector interaction
+    donenessCards.forEach(card => {
+      card.addEventListener('click', function() {
+        donenessCards.forEach(c => {
+          c.classList.remove('bg-surface-container');
+          c.classList.add('bg-surface-container-lowest');
+          const indicator = c.querySelector('.radio-indicator');
+          indicator.classList.remove('bg-primary', 'text-on-primary');
+          indicator.classList.add('bg-surface-container-high', 'text-transparent');
+          const radio = c.querySelector('input[type="radio"]');
+          if (radio) radio.checked = false;
+        });
+
+        this.classList.remove('bg-surface-container-lowest');
+        this.classList.add('bg-surface-container');
+        const activeIndicator = this.querySelector('.radio-indicator');
+        activeIndicator.classList.remove('bg-surface-container-high', 'text-transparent');
+        activeIndicator.classList.add('bg-primary', 'text-on-primary');
+        const activeRadio = this.querySelector('input[type="radio"]');
+        if (activeRadio) activeRadio.checked = true;
+      });
+    });
+
+    // Extras checkbox custom visual toggle
+    extraCheckboxes.forEach(cb => {
+      cb.addEventListener('change', function() {
+        const parent = this.closest('.extra-item');
+        const box = parent.querySelector('.check-box');
+        if (this.checked) {
+          parent.classList.remove('bg-surface-container-lowest');
+          parent.classList.add('bg-surface-container');
+          box.classList.remove('bg-surface-container-high', 'text-transparent');
+          box.classList.add('bg-primary', 'text-on-primary');
+        } else {
+          parent.classList.remove('bg-surface-container');
+          parent.classList.add('bg-surface-container-lowest');
+          box.classList.remove('bg-primary', 'text-on-primary');
+          box.classList.add('bg-surface-container-high', 'text-transparent');
+        }
+        calculateTotal();
+      });
+    });
+
+    // Quantity selectors
+    btnMinus.addEventListener('click', () => {
+      if (quantity > 1) {
+        quantity--;
+        qtyDisplay.textContent = quantity;
+        calculateTotal();
+      }
+    });
+
+    btnPlus.addEventListener('click', () => {
+      if (quantity < 20) {
+        quantity++;
+        qtyDisplay.textContent = quantity;
+        calculateTotal();
+      }
+    });
+
+    // Delight moment on submit
+    btnAddOrder.addEventListener('click', () => {
+      const originalHtml = btnAddOrder.innerHTML;
+      btnAddOrder.classList.add('bg-primary');
+      btnAddOrder.innerHTML = `
+        <div class="w-full flex items-center justify-center gap-2 text-on-primary">
+          <span class="material-symbols-outlined text-[20px] animate-bounce">check_circle</span>
+          <span class="font-label-lg text-label-lg font-bold">¡Agregado a la Mesa 04!</span>
+        </div>
+      `;
+      setTimeout(() => {
+        btnAddOrder.innerHTML = originalHtml;
+        btnAddOrder.classList.remove('bg-primary');
+        calculateTotal();
+      }, 1600);
+    });
+
+    calculateTotal();
+  })();
+</script></main></body></html>

@@ -1,0 +1,19 @@
+@import '@fontsource-variable/inter';
+@import 'material-symbols/outlined.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-body-md text-on-surface antialiased;
+    font-variant-numeric: tabular-nums;
+    overscroll-behavior: none;
+  }
+}

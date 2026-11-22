@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-highest":"#d3e4fe","on-tertiary":"#ffffff","surface":"#f8f9ff","secondary-fixed":"#ffddb8","surface-bright":"#f8f9ff","tertiary-fixed-dim":"#ffb599","inverse-surface":"#213145","surface-container":"#e5eeff","tertiary":"#a73a00","on-surface":"#0b1c30","surface-container-low":"#eff4ff","on-tertiary-fixed-variant":"#7f2b00","surface-container-lowest":"#ffffff","on-background":"#0b1c30","surface-container-high":"#dce9ff","on-surface-variant":"#3c4a42","error":"#ba1a1a","on-secondary-fixed":"#2a1700","outline":"#6c7a71","tertiary-fixed":"#ffdbce","on-secondary-container":"#684000","outline-variant":"#bbcabf","background":"#f8f9ff","on-error":"#ffffff","inverse-primary":"#4edea3","primary-container":"#10b981","on-primary-container":"#00422b","primary-fixed-dim":"#4edea3","secondary-fixed-dim":"#ffb95f","inverse-on-surface":"#eaf1ff","on-tertiary-container":"#682100","secondary-container":"#fea619","secondary":"#855300","on-error-container":"#93000a","on-primary":"#ffffff","on-primary-fixed":"#002113","primary":"#006c49","on-tertiary-fixed":"#370e00","on-primary-fixed-variant":"#005236","primary-fixed":"#6ffbbe","surface-tint":"#006c49","on-secondary":"#ffffff","tertiary-container":"#ff7d47","on-secondary-fixed-variant":"#653e00","surface-dim":"#cbdbf5","surface-variant":"#d3e4fe","error-container":"#ffdad6"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-mobile":"0.75rem","space-xl":"1.5rem","space-md":"0.75rem","margin":"1.5rem","gutter-dense":"0.5rem","gutter":"1rem","space-xs":"0.25rem","space-sm":"0.5rem","space-lg":"1rem"},fontFamily:{"headline-xl":["Inter"],"label-lg":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"label-md":["Inter"],"body-lg":["Inter"],"headline-md":["Inter"],"headline-xl-mobile":["Inter"],"label-sm":["Inter"],"body-md":["Inter"],"headline-sm":["Inter"],"currency-display":["Inter"]},fontSize:{"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"600"}],"currency-display":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 flex items-center px-6 gap-3 shrink-0"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[22px]">restaurant</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-none tracking-tight">RestoOS</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Panel del restaurante</span></div></div><nav class="px-3 py-4 flex flex-col gap-6" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Operaciones & Sala</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="dashboard-admin" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-md text-body-md">Dashboard Admin</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="punto-de-venta-pos" href="#"><span class="material-symbols-outlined text-[18px]">point_of_sale</span><span class="font-body-md text-body-md">Punto de Venta POS</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="mesas-y-salon" href="#"><span class="material-symbols-outlined text-[18px]">table_restaurant</span><span class="font-body-md text-body-md">Mesas y Salón</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="editor-visual-de-salon" href="#"><span class="material-symbols-outlined text-[18px]">floor</span><span class="font-body-md text-body-md">Editor Visual de Salón</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="reservas-lista-de-espera" href="#"><span class="material-symbols-outlined text-[18px]">event_seat</span><span class="font-body-md text-body-md">Reservas & Espera</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="delivery-para-llevar" href="#"><span class="material-symbols-outlined text-[18px]">two_wheeler</span><span class="font-body-md text-body-md">Delivery & Para Llevar</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="cocina-kds" href="#"><span class="material-symbols-outlined text-[18px]">skillet</span><span class="font-body-md text-body-md">Cocina KDS</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Gestión Culinaria</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="administracion-de-menu" href="#"><span class="material-symbols-outlined text-[18px]">menu_book</span><span class="font-body-md text-body-md">Administración de Menú</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="inventario" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span class="font-body-md text-body-md">Inventario</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="recetas-y-escandallos" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-body-md text-body-md">Recetas y Escandallos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="compras-y-proveedores" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span class="font-body-md text-body-md">Compras y Proveedores</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Clientes & Fidelización</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="clientes-crm-lealtad" href="#"><span class="material-symbols-outlined text-[18px]">loyalty</span><span class="font-body-md text-body-md">Clientes CRM & Lealtad</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="notificaciones-alertas" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="font-body-md text-body-md">Notificaciones & Alertas</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Finanzas & Config</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="reportes-financieros" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-body-md text-body-md">Reportes Financieros</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="gastos" href="#"><span class="material-symbols-outlined text-[18px]">receipt</span><span class="font-body-md text-body-md">Gastos Operativos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="apertura-de-caja" href="#"><span class="material-symbols-outlined text-[18px]">lock_open</span><span class="font-body-md text-body-md">Apertura de Caja</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-bold rounded-lg" data-path="cierre-de-caja" href="#"><span class="material-symbols-outlined text-[18px]">lock_clock</span><span class="font-body-md text-body-md">Cierre de Caja</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="autorizaciones" href="#"><span class="material-symbols-outlined text-[18px]">verified_user</span><span class="font-body-md text-body-md">Autorizaciones</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="impresoras" href="#"><span class="material-symbols-outlined text-[18px]">print</span><span class="font-body-md text-body-md">Impresoras</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="usuarios-y-roles" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span class="font-body-md text-body-md">Usuarios y Roles</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="auditoria" href="#"><span class="material-symbols-outlined text-[18px]">history</span><span class="font-body-md text-body-md">Auditoría</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="configuracion" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-md">Configuración General</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="mi-suscripcion" href="#"><span class="material-symbols-outlined text-[18px]">workspace_premium</span><span class="font-body-md text-body-md">Mi Suscripción</span></a></div></nav></div><div class="p-4 bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">SaaS Sincronizado</span></div><span class="font-label-sm text-label-sm text-outline">Diseño v0.1</span></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-primary text-[18px]">store</span>
+<span class="font-label-md text-label-md text-on-surface">Calacoto / Central</span>
+<span class="material-symbols-outlined text-outline text-[16px]">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed">
+<span class="material-symbols-outlined text-[14px]">lock_open</span>
+<span class="font-label-sm text-label-sm">Caja Abierta (Turno AM)</span>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full">
+</span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="font-label-md text-label-md text-on-surface leading-tight">Alejandro Ramos</span>
+<span class="font-body-sm text-body-sm text-outline leading-tight">Administrador General</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-4rem)] px-space-xl py-space-xl"><div class="flex flex-col w-full gap-space-lg pb-12">
+<!-- Top Breadcrumb & Operational Shift Status Banner -->
+<div class="flex flex-col gap-space-sm bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex flex-wrap items-center justify-between gap-y-space-sm">
+<nav aria-label="Ruta de navegación" class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="hover:text-primary transition-colors cursor-pointer">Reportes &amp; Métricas</span>
+<span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span>
+<span class="text-on-surface font-semibold">Cierre Operativo de Caja (Reporte Z &amp; X)</span>
+</nav>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-ping"></span>
+          Pendiente de Cierre Z
+        </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+<span class="material-symbols-outlined text-[14px]">cloud_done</span> Comprobante interno
+        </span>
+</div>
+</div>
+<div class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-md pt-space-xs">
+<div class="flex flex-wrap items-center gap-space-md text-on-surface">
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-lg">
+<span class="material-symbols-outlined text-primary text-[20px]">point_of_sale</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Punto de Venta / Terminal</span>
+<span class="font-label-md text-label-md font-bold">Caja Principal #01 • Calacoto</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-lg">
+<span class="material-symbols-outlined text-secondary text-[20px]">access_time</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Horario Turno Tarde</span>
+<span class="font-label-md text-label-md font-semibold">12:00 - 23:30 (11h 30m)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-lg">
+<span class="material-symbols-outlined text-outline text-[20px]">badge</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Responsable Operativo</span>
+<span class="font-label-md text-label-md font-semibold">Mariana Torrico (Cajera)</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-md py-space-xs rounded-lg">
+<span class="material-symbols-outlined text-primary text-[20px]">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Supervisor Turno</span>
+<span class="font-label-md text-label-md font-semibold">Alejandro Ramos</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-sm w-full xl:w-auto justify-end">
+<button class="flex items-center justify-center gap-space-xs px-space-md py-space-sm bg-surface-container-lowest text-on-surface rounded-lg font-label-md text-label-md shadow-sm hover:bg-surface-container-high transition-colors" id="btnReporteX" type="button">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+          Imprimir Reporte X Preliminar
+        </button>
+<button class="flex items-center justify-center gap-space-xs px-space-lg py-space-sm bg-primary-container text-on-primary-container rounded-lg font-label-md text-label-md font-bold shadow-md hover:brightness-95 transition-all" id="btnReporteZ" type="button">
+<span class="material-symbols-outlined text-[20px]">lock_reset</span>
+          Realizar Cierre de Turno Z
+        </button>
+</div>
+</div>
+</div>
+<!-- Bento KPI Row: High Density Financials -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-md">
+<!-- Card 1: Gross Sales -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Ventas Brutas</span>
+<span class="material-symbols-outlined text-primary text-[20px]">trending_up</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-1">
+<span class="font-currency-display text-currency-display text-on-surface">Bs. 18.420,50</span>
+</div>
+<div class="flex items-center gap-1 text-primary-container mt-1 font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span>+12.4% vs prom. turno</span>
+</div>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 88%;"></div>
+</div>
+</div>
+<!-- Card 2: Discounts & Compliments -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Desc. &amp; Cortesías</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">percent</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-1">
+<span class="font-currency-display text-currency-display text-on-surface">Bs. 640,00</span>
+</div>
+<span class="text-on-surface-variant font-label-sm text-label-sm mt-1 block">3.4% sobre total bruto (14 ítems)</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 34%;"></div>
+</div>
+</div>
+<!-- Card 3: Invoiced Net -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Ventas Netas Fact.</span>
+<span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-1">
+<span class="font-currency-display text-currency-display text-on-surface font-bold">Bs. 17.780,50</span>
+</div>
+<span class="text-primary font-label-sm text-label-sm mt-1 block font-semibold">Comprobante interno digital</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Card 4: Tips collected -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Propinas (Staff)</span>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">volunteer_activism</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-1">
+<span class="font-currency-display text-currency-display text-on-surface">Bs. 1.240,00</span>
+</div>
+<span class="text-on-surface-variant font-label-sm text-label-sm mt-1 block">70% Salón • 30% Cocina</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<!-- Card 5: Grand Total to Account -->
+<div class="bg-primary text-on-primary p-space-md rounded-xl shadow-md flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wider">Total Fondos Caja</span>
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">account_balance_wallet</span>
+</div>
+<div class="mt-space-sm">
+<div class="flex items-baseline gap-1">
+<span class="font-headline-lg text-headline-lg font-bold text-on-primary">Bs. 19.020,50</span>
+</div>
+<span class="text-primary-fixed font-label-sm text-label-sm mt-1 block">Ventas + Propinas turnadas</span>
+</div>
+<div class="text-[11px] text-primary-fixed font-medium mt-space-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> Arqueo verificado
+      </div>
+</div>
+</div>
+<!-- Main Multi-Column Audit Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left / Center: Payment Reconciliation & Cash Denominations (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Multi-Channel Reconciliation Table -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Conciliación de Canales de Cobro (Arqueo Ciego)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cruce de transacciones registradas en RestoOS vs. Lotes bancarios y recuento de turno.</p>
+</div>
+<span class="inline-flex items-center gap-1 px-space-sm py-1 bg-surface-container text-on-surface font-label-sm text-label-sm rounded-lg">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span> Conciliación Automatizada
+          </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-sm px-space-md rounded-l-lg">Método de pago</th>
+<th class="py-space-sm px-space-sm text-right">Esperado Sistema</th>
+<th class="py-space-sm px-space-sm text-right">Declarado / Lote</th>
+<th class="py-space-sm px-space-sm text-right">Diferencia</th>
+<th class="py-space-sm px-space-md text-right rounded-r-lg">Estado Auditoría</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low font-body-sm text-body-sm text-on-surface">
+<!-- Row: Cash -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md flex items-center gap-space-sm font-label-md text-label-md">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</div>
+<div>
+<span class="font-bold text-on-surface">Efectivo en Gaveta</span>
+<span class="block text-on-surface-variant font-body-sm text-[11px]">Recuento físico + Propinas Cash</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm text-right font-semibold">Bs. 5.340,00</td>
+<td class="py-space-sm px-space-sm text-right font-semibold text-on-surface">Bs. 5.340,00</td>
+<td class="py-space-sm px-space-sm text-right font-bold text-primary">Bs. 0,00</td>
+<td class="py-space-sm px-space-md text-right">
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-highest text-on-primary-fixed-variant font-label-sm text-[11px]">
+<span class="material-symbols-outlined text-[12px] text-primary">check_circle</span> Cuadrado Exacto
+                  </span>
+</td>
+</tr>
+<!-- Row: POS Cards -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md flex items-center gap-space-sm font-label-md text-label-md">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">credit_card</span>
+</div>
+<div>
+<span class="font-bold text-on-surface">POS Físico (Tarjetas)</span>
+<span class="block text-on-surface-variant font-body-sm text-[11px]">Red Enlace (Lote #448) &amp; Linkser (#211)</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm text-right font-semibold">Bs. 7.820,50</td>
+<td class="py-space-sm px-space-sm text-right font-semibold text-on-surface">Bs. 7.820,50</td>
+<td class="py-space-sm px-space-sm text-right font-bold text-primary">Bs. 0,00</td>
+<td class="py-space-sm px-space-md text-right">
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-highest text-on-primary-fixed-variant font-label-sm text-[11px]">
+<span class="material-symbols-outlined text-[12px] text-primary">receipt</span> Lotes Confirmados
+                  </span>
+</td>
+</tr>
+<!-- Row: QR Simple / Mobile Pay -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md flex items-center gap-space-sm font-label-md text-label-md">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[18px]">qr_code_2</span>
+</div>
+<div>
+<span class="font-bold text-on-surface">QR Simple / Transferencia</span>
+<span class="block text-on-surface-variant font-body-sm text-[11px]">API BCP Interbancario &amp; BNB Móvil (28 ops)</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm text-right font-semibold">Bs. 4.120,00</td>
+<td class="py-space-sm px-space-sm text-right font-semibold text-on-surface">Bs. 4.120,00</td>
+<td class="py-space-sm px-space-sm text-right font-bold text-primary">Bs. 0,00</td>
+<td class="py-space-sm px-space-md text-right">
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-highest text-on-primary-fixed-variant font-label-sm text-[11px]">
+<span class="material-symbols-outlined text-[12px] text-primary">sync_saved_locally</span> Conciliado API
+                  </span>
+</td>
+</tr>
+<!-- Row: Delivery Apps -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-sm px-space-md flex items-center gap-space-sm font-label-md text-label-md">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">delivery_dining</span>
+</div>
+<div>
+<span class="font-bold text-on-surface">Delivery Apps (Online)</span>
+<span class="block text-on-surface-variant font-body-sm text-[11px]">Delivery propio / Web</span>
+</div>
+</td>
+<td class="py-space-sm px-space-sm text-right font-semibold">Bs. 1.100,00</td>
+<td class="py-space-sm px-space-sm text-right font-semibold text-on-surface">Bs. 1.100,00</td>
+<td class="py-space-sm px-space-sm text-right font-bold text-primary">Bs. 0,00</td>
+<td class="py-space-sm px-space-md text-right">
+<span class="inline-flex items-center gap-1 px-space-xs py-0.5 rounded bg-surface-container-highest text-on-primary-fixed-variant font-label-sm text-[11px]">
+<span class="material-symbols-outlined text-[12px] text-primary">check_circle</span> Registrado automático
+                  </span>
+</td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="bg-surface-container font-label-md text-label-md">
+<td class="py-space-sm px-space-md rounded-l-lg font-bold text-on-surface">Total Conciliado Turno Tarde</td>
+<td class="py-space-sm px-space-sm text-right font-bold text-on-surface">Bs. 18.380,50</td>
+<td class="py-space-sm px-space-sm text-right font-bold text-on-surface">Bs. 18.380,50</td>
+<td class="py-space-sm px-space-sm text-right font-extrabold text-primary">Bs. 0,00</td>
+<td class="py-space-sm px-space-md text-right rounded-r-lg font-bold text-primary flex items-center justify-end gap-1">
+<span class="material-symbols-outlined text-[16px]">done_all</span> Caja 100% Cuadrada
+                </td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<!-- Cash Breakdown & Count Simulator -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Desglose Físico de Efectivo (Denominaciones BOB)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Conteo billete por billete registrado por cajera para arqueo de seguridad.</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm bg-surface-container-high px-space-sm py-1 rounded-lg text-on-surface-variant font-semibold">
+              Fondo de Cambio Inicial: <strong class="text-on-surface">Bs. 500,00</strong>
+</span>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-space-sm">
+<!-- 200 BOB -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col items-center text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">200 BOB</span>
+<div class="my-space-xs font-headline-md text-headline-md font-bold text-on-surface">15</div>
+<span class="font-body-sm text-body-sm text-primary font-bold">Bs. 3.000,00</span>
+</div>
+<!-- 100 BOB -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col items-center text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">100 BOB</span>
+<div class="my-space-xs font-headline-md text-headline-md font-bold text-on-surface">16</div>
+<span class="font-body-sm text-body-sm text-primary font-bold">Bs. 1.600,00</span>
+</div>
+<!-- 50 BOB -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col items-center text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">50 BOB</span>
+<div class="my-space-xs font-headline-md text-headline-md font-bold text-on-surface">10</div>
+<span class="font-body-sm text-body-sm text-primary font-bold">Bs. 500,00</span>
+</div>
+<!-- 20 BOB -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col items-center text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">20 BOB</span>
+<div class="my-space-xs font-headline-md text-headline-md font-bold text-on-surface">8</div>
+<span class="font-body-sm text-body-sm text-primary font-bold">Bs. 160,00</span>
+</div>
+<!-- 10 BOB -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col items-center text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">10 BOB</span>
+<div class="my-space-xs font-headline-md text-headline-md font-bold text-on-surface">6</div>
+<span class="font-body-sm text-body-sm text-primary font-bold">Bs. 60,00</span>
+</div>
+<!-- Monedas -->
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col items-center text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Monedas</span>
+<div class="my-space-xs font-headline-md text-headline-md font-bold text-on-surface">Múlt.</div>
+<span class="font-body-sm text-body-sm text-primary font-bold">Bs. 20,00</span>
+</div>
+</div>
+<div class="p-space-sm bg-surface-container-high/40 rounded-lg flex flex-col sm:flex-row items-center justify-between text-on-surface font-body-sm text-body-sm gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">info</span>
+<span>Total Recuento Billetes: <strong>Bs. 5.340,00</strong> + Bs. 500,00 Fondo Fijo = <strong>Bs. 5.840,00 en caja física</strong>.</span>
+</div>
+<span class="font-label-sm text-label-sm font-bold text-primary uppercase">Arqueo Validado</span>
+</div>
+</div>
+<!-- Minor Cash Outflows (Caja Chica de Emergencia) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">outbox</span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Egresos de Turno / Vales de Caja Chica</h3>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">2 Vales Autorizados</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md mt-space-xs">
+<div class="bg-surface-container-low p-space-md rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[16px]">ac_unit</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold">Compra de hielo urgente (Barra)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Vale #104 • Autorizado: A. Ramos</span>
+</div>
+</div>
+<span class="font-currency-display text-currency-display text-error font-bold">- Bs. 45,00</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[16px]">local_taxi</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold">Taxi entrega catering corporativo</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Vale #105 • Autorizado: A. Ramos</span>
+</div>
+</div>
+<span class="font-currency-display text-currency-display text-error font-bold">- Bs. 25,00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: SIAT Compliance & Signature Protocol (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- SIAT Compliance Panel -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Auditoría del Cierre</h3>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed px-space-xs py-0.5 rounded font-bold">En Línea</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          El MVP emite comprobantes internos; la integración fiscal es una funcionalidad futura.
+        </p>
+<!-- SIAT Stats Grid -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Comprobantes Emitidos</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">142</span>
+<span class="font-label-sm text-[11px] text-primary flex items-center gap-0.5 mt-0.5">
+<span class="material-symbols-outlined text-[12px]">done</span> Con comprobante interno
+            </span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Comprobantes Anulados</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">0</span>
+<span class="font-label-sm text-[11px] text-primary flex items-center gap-0.5 mt-0.5">
+<span class="material-symbols-outlined text-[12px]">verified</span> 0% tasa error
+            </span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Contingencia Offline</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">2</span>
+<span class="font-label-sm text-[11px] text-primary flex items-center gap-0.5 mt-0.5">
+<span class="material-symbols-outlined text-[12px]">sync</span> Registrados 100%
+            </span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Duración del turno</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">16h 24m</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant mt-0.5">Token renovado</span>
+</div>
+</div>
+<!-- Fiscal Debits & Taxes Summary -->
+<div class="bg-surface-container p-space-md rounded-lg flex flex-col gap-space-xs font-body-sm text-body-sm">
+<div class="flex justify-between items-center text-on-surface">
+<span>IVA ventas (13%, estimado):</span>
+<strong class="font-bold">Bs. 2.311,46</strong>
+</div>
+<div class="flex justify-between items-center text-on-surface">
+<span>Impuesto Transacciones (IT 3%):</span>
+<strong class="font-bold">Bs. 533,42</strong>
+</div>
+<div class="h-px bg-outline-variant/30 my-0.5"></div>
+<div class="flex justify-between items-center text-on-surface-variant text-[12px]">
+<span>Código de turno:</span>
+<code class="font-mono text-[11px] text-on-surface">TURNO-104</code>
+</div>
+</div>
+</div>
+<!-- Digital Signatures & Responsibility Protocol -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Firmas de Responsabilidad</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">El cierre queda registrado en la bitácora de auditoría; las correcciones se hacen con movimientos nuevos, nunca editando el cierre.</p>
+<!-- Cajera Verification Block -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">Mariana Torrico</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Firmado PIN
+            </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cajero Operador • C.I. 8392102 LP</span>
+<span class="font-label-sm text-[11px] text-outline font-mono">Timestamp: 23:28:14 - 14/10/2024</span>
+</div>
+<!-- Supervisor Verification Block -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md font-bold text-on-surface">Alejandro Ramos</span>
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm text-primary font-semibold">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Huella Biométrica
+            </span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Capitán de Salón / Supervisor</span>
+<span class="font-label-sm text-[11px] text-outline font-mono">Timestamp: 23:31:02 - 14/10/2024</span>
+</div>
+<!-- Confirm and Commit Button -->
+<button class="w-full py-space-md px-space-md bg-primary text-on-primary rounded-xl font-label-lg text-label-lg font-bold shadow-lg hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-space-xs mt-space-xs" id="btnEmitirZFinal" type="button">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+          Emitir Cierre Z Definitivo
+        </button>
+<span class="font-label-sm text-[11px] text-center text-outline">
+          Al confirmar, la gaveta se bloqueará y el resumen del cierre quedará registrado en la bitácora de auditoría.
+        </span>
+</div>
+</div>
+</div>
+<!-- Interactive Modal: Preview Reporte X / Z (Hidden by default, triggered by JS) -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-inverse-surface/50 backdrop-blur-sm hidden" id="modalReporte">
+<div class="bg-surface-container-lowest rounded-2xl shadow-xl w-full max-w-lg p-space-xl flex flex-col gap-space-md max-h-[90vh] overflow-y-auto">
+<div class="flex items-center justify-between border-b pb-space-sm border-surface-container-high">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[24px]">receipt</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm font-bold text-on-surface">Comprobante Interno de Cierre</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Restaurante La Terraza - Sucursal Calacoto</span>
+</div>
+</div>
+<button class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high" id="btnCerrarModal">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="font-mono text-[12px] bg-surface-container-low p-space-md rounded-lg space-y-2 text-on-surface">
+<div class="text-center font-bold text-[14px]">REPORTE Z - CIERRE DIARIO #00892</div>
+<div class="text-center text-on-surface-variant">NIT: 1029384029 </div>
+<div class="text-center text-on-surface-variant">FECHA: 14/10/2024 23:30:00</div>
+<div class="border-t border-dashed border-outline-variant/60 my-2"></div>
+<div class="flex justify-between"><span>VENTAS TOTALES BRUTAS:</span><span>Bs. 18.420,50</span></div>
+<div class="flex justify-between"><span>DESCUENTOS / CORTESÍAS:</span><span>-Bs. 640,00</span></div>
+<div class="flex justify-between font-bold"><span>VENTAS NETAS:</span><span>Bs. 17.780,50</span></div>
+<div class="flex justify-between"><span>PROPINAS COBRADAS:</span><span>Bs. 1.240,00</span></div>
+<div class="border-t border-dashed border-outline-variant/60 my-2"></div>
+<div class="flex justify-between font-bold"><span>DÉBITO FISCAL IVA (13%):</span><span>Bs. 2.311,46</span></div>
+<div class="flex justify-between font-bold"><span>IMPUESTO TRANS. IT (3%):</span><span>Bs. 533,42</span></div>
+<div class="border-t border-dashed border-outline-variant/60 my-2"></div>
+<div class="flex justify-between font-bold text-[13px]"><span>TOTAL ENTREGADO EN CAJA:</span><span>Bs. 19.020,50</span></div>
+<div class="text-center text-[10px] text-on-surface-variant mt-2">REGISTRO ELECTRÓNICO TRANSMITIDO CON ÉXITO</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-space-sm bg-surface-container text-on-surface rounded-lg font-label-md text-label-md flex items-center gap-1 hover:bg-surface-container-high transition-colors" id="btnImprimirTicket">
+<span class="material-symbols-outlined text-[16px]">print</span> Imprimir Térmico 80mm
+        </button>
+<button class="px-space-lg py-space-sm bg-primary-container text-on-primary-container font-bold rounded-lg font-label-md text-label-md hover:brightness-95 transition-all" id="btnAceptarModal">
+          Listo
+        </button>
+</div>
+</div>
+</div>
+<script>
+    (function initCierreCaja() {
+      const btnReporteX = document.getElementById('btnReporteX');
+      const btnReporteZ = document.getElementById('btnReporteZ');
+      const btnEmitirZFinal = document.getElementById('btnEmitirZFinal');
+      const modal = document.getElementById('modalReporte');
+      const btnCerrarModal = document.getElementById('btnCerrarModal');
+      const btnAceptarModal = document.getElementById('btnAceptarModal');
+      const btnImprimirTicket = document.getElementById('btnImprimirTicket');
+
+      function openModal() {
+        if (modal) modal.classList.remove('hidden');
+      }
+
+      function closeModal() {
+        if (modal) modal.classList.add('hidden');
+      }
+
+      if (btnReporteX) btnReporteX.addEventListener('click', openModal);
+      if (btnReporteZ) btnReporteZ.addEventListener('click', openModal);
+      if (btnEmitirZFinal) {
+        btnEmitirZFinal.addEventListener('click', () => {
+          openModal();
+        });
+      }
+
+      if (btnCerrarModal) btnCerrarModal.addEventListener('click', closeModal);
+      if (btnAceptarModal) btnAceptarModal.addEventListener('click', closeModal);
+      if (btnImprimirTicket) {
+        btnImprimirTicket.addEventListener('click', () => {
+          const originalText = btnImprimirTicket.innerHTML;
+          btnImprimirTicket.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">progress_activity</span> Imprimiendo...';
+          setTimeout(() => {
+            btnImprimirTicket.innerHTML = '<span class="material-symbols-outlined text-[16px]">check</span> Ticket Enviado';
+            setTimeout(() => {
+              btnImprimirTicket.innerHTML = originalText;
+              closeModal();
+            }, 1000);
+          }, 1200);
+        });
+      }
+    })();
+  </script>
+</div></main></div></body></html>

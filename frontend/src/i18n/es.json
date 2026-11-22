@@ -1,0 +1,59 @@
+{
+  "nav": {
+    "groups": {
+      "operations": "Operaciones y sala",
+      "culinary": "Gestión culinaria",
+      "customers": "Clientes y fidelización",
+      "finance": "Finanzas y configuración",
+      "saasMetrics": "Métricas SaaS",
+      "tenants": "Restaurantes y tenants",
+      "saasConfig": "Configuración SaaS"
+    },
+    "items": {
+      "dashboard": "Dashboard Admin",
+      "pos": "Punto de Venta POS",
+      "tables": "Mesas y Salón",
+      "layoutEditor": "Editor Visual de Salón",
+      "reservations": "Reservas y Espera",
+      "delivery": "Delivery y Para Llevar",
+      "kds": "Cocina KDS",
+      "menu": "Administración de Menú",
+      "inventory": "Inventario",
+      "recipes": "Recetas y Escandallos",
+      "purchasing": "Compras y Proveedores",
+      "crm": "Clientes CRM y Lealtad",
+      "notifications": "Notificaciones y Alertas",
+      "financialReports": "Reportes Financieros",
+      "expenses": "Gastos Operativos",
+      "cashOpening": "Apertura de Caja",
+      "cashClosing": "Cierre de Caja",
+      "approvals": "Autorizaciones",
+      "printers": "Impresoras",
+      "users": "Usuarios y Roles",
+      "audit": "Auditoría",
+      "settings": "Configuración General",
+      "subscription": "Mi Suscripción",
+      "globalDashboard": "Dashboard Global",
+      "mrr": "Métricas MRR / ARR",
+      "clients": "Clientes y Restaurantes",
+      "onboarding": "Onboarding y Setup",
+      "collections": "Vencimientos y Cobranza",
+      "plans": "Planes y Suscripciones",
+      "addons": "Licencias y Add-ons",
+      "globalAudit": "Logs y Auditoría Global"
+    }
+  },
+  "shell": {
+    "restaurantSubtitle": "Panel del restaurante",
+    "superadminSubtitle": "Consola de superadministración",
+    "synced": "Sincronizado",
+    "backend": "Servidor",
+    "backendReady": "Conectado",
+    "backendDown": "Sin conexión",
+    "backendChecking": "Comprobando…",
+    "phase0": "Fase 0: base multi-tenant. Las pantallas funcionales llegan en las fases siguientes.",
+    "pickShell": "Elige un panel",
+    "restaurant": "Panel del restaurante",
+    "superadmin": "Superadministración"
+  }
+}

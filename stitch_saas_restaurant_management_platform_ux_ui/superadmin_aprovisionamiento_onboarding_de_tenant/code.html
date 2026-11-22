@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "inverse-surface": "#213145", "surface-container": "#e5eeff", "on-primary": "#ffffff", "on-primary-fixed": "#002113", "surface-container-low": "#eff4ff", "secondary-fixed-dim": "#ffb95f", "surface-bright": "#f8f9ff", "primary": "#006c49", "inverse-primary": "#4edea3", "secondary-fixed": "#ffddb8", "surface": "#f8f9ff", "secondary": "#855300", "on-primary-fixed-variant": "#005236", "on-surface-variant": "#3c4a42", "surface-dim": "#cbdbf5", "secondary-container": "#fea619", "on-tertiary-fixed-variant": "#7f2b00", "primary-container": "#10b981", "on-tertiary-fixed": "#370e00", "on-secondary": "#ffffff", "outline": "#6c7a71", "outline-variant": "#bbcabf", "on-tertiary-container": "#682100", "background": "#f8f9ff", "on-tertiary": "#ffffff", "tertiary": "#a73a00", "surface-container-highest": "#d3e4fe", "on-error": "#ffffff", "tertiary-fixed": "#ffdbce", "surface-variant": "#d3e4fe", "surface-tint": "#006c49", "on-secondary-fixed-variant": "#653e00", "surface-container-high": "#dce9ff", "on-secondary-fixed": "#2a1700", "error-container": "#ffdad6", "error": "#ba1a1a", "primary-fixed-dim": "#4edea3", "tertiary-container": "#ff7d47", "on-secondary-container": "#684000", "on-primary-container": "#00422b", "on-surface": "#0b1c30", "inverse-on-surface": "#eaf1ff", "surface-container-lowest": "#ffffff", "tertiary-fixed-dim": "#ffb599", "on-error-container": "#93000a", "primary-fixed": "#6ffbbe", "on-background": "#0b1c30" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-dense": "0.5rem", "space-md": "0.75rem", "margin-mobile": "0.75rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-xl": "1.5rem", "margin": "1.5rem", "gutter": "1rem", "space-lg": "1rem" }, "fontFamily": { "label-sm": [ "Inter" ], "headline-md": [ "Inter" ], "body-sm": [ "Inter" ], "headline-xl": [ "Inter" ], "label-md": [ "Inter" ], "currency-display": [ "Inter" ], "body-md": [ "Inter" ], "headline-sm": [ "Inter" ], "headline-lg": [ "Inter" ], "headline-xl-mobile": [ "Inter" ], "label-lg": [ "Inter" ], "body-lg": [ "Inter" ] }, "fontSize": { "label-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" } ], "headline-md": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "400" } ], "headline-xl": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "currency-display": [ "18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700" } ], "body-md": [ "14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" } ], "headline-sm": [ "16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" } ], "headline-lg": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "headline-xl-mobile": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "700" } ], "label-lg": [ "14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" } ], "body-lg": [ "16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-inverse-surface text-inverse-on-surface z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 flex items-center px-6 gap-3 bg-inverse-surface"><div class="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary-container text-[20px]">admin_panel_settings</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-inverse-on-surface leading-none tracking-tight">RestoOS Global</span><span class="font-label-sm text-label-sm text-outline-variant uppercase tracking-wider">Superadmin Console</span></div></div><nav class="px-3 py-5 flex flex-col gap-6" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline-variant">SaaS Metrics</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="dashboard-global" href="#"><span class="material-symbols-outlined text-[18px]">query_stats</span><span class="font-body-md text-body-md">Dashboard Global</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="metricas-mrr-arr" href="#"><span class="material-symbols-outlined text-[18px]">payments</span><span class="font-body-md text-body-md">Métricas MRR / ARR</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline-variant">Restaurantes & Tenants</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="clientes-restaurantes" href="#"><span class="material-symbols-outlined text-[18px]">apartment</span><span class="font-body-md text-body-md">Clientes & Restaurantes</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-bold rounded-lg" data-path="onboarding-aprovisionamiento" href="#"><span class="material-symbols-outlined text-[18px]">domain_add</span><span class="font-body-md text-body-md">Onboarding & Setup</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="vencimientos-cobranza" href="#"><span class="material-symbols-outlined text-[18px]">pending_actions</span><span class="font-body-md text-body-md">Vencimientos & Cobranza</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline-variant">Configuración SaaS</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="superadmin-planes" href="#"><span class="material-symbols-outlined text-[18px]">price_change</span><span class="font-body-md text-body-md">Planes & Suscripciones</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="licencias-add-ons" href="#"><span class="material-symbols-outlined text-[18px]">extension</span><span class="font-body-md text-body-md">Licencias & Add-ons</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-inverse-on-surface hover:bg-surface-container-high/10" data-path="logs-auditoria-global" href="#"><span class="material-symbols-outlined text-[18px]">shield</span><span class="font-body-md text-body-md">Logs & Auditoría Global</span></a></div></nav></div><div class="p-4 bg-inverse-surface border-t border-outline/20 flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-inverse-on-surface">Plataforma activa</span></div><span class="font-label-sm text-label-sm text-outline-variant">Diseño v0.1</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-headline-sm text-on-surface">RestoOS SaaS Superadmin</span>
+<div class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface">
+<span class="material-symbols-outlined text-primary text-[14px]">cloud_done</span>
+<span class="font-label-sm text-label-sm">Producción</span>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">search</span>
+<input class="w-64 h-9 pl-9 pr-3 rounded-lg bg-surface-container-low font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Buscar tenant o restaurante..." type="text"/>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-primary-fixed text-on-primary-fixed">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping">
+</span>
+<span class="font-label-sm text-label-sm font-bold">Sistemas Nominales</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</header><main class="relative pt-16 bg-surface min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Context Header & Micro-Telemetry -->
+<div class="flex flex-col md:flex-row md:items-end justify-between pb-space-lg gap-space-md">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm">
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm tracking-widest uppercase">Alta de tenant</span>
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">dns</span> Región de alojamiento: por definir
+        </span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Nuevo Tenant &amp; Restaurante</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+        Asistente de alta de tenant: registro en la base compartida con aislamiento RLS por tenant_id, almacenamiento de archivos e invitación al administrador.
+      </p>
+</div>
+<!-- Quick Status Tracker Pills -->
+<div class="flex items-center gap-space-xs bg-surface-container-lowest p-1.5 rounded-xl shadow-sm">
+<div class="flex items-center gap-1.5 px-space-sm py-1 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-primary">verified</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Base compartida (RLS)</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-sm py-1 bg-surface-container-low rounded-lg">
+<span class="material-symbols-outlined text-[16px] text-primary">lock</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Dominio: por definir</span>
+</div>
+</div>
+</div>
+<!-- Wizard Layout: Main Canvas & Real-time Provisioning Sidebar -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-xl items-start">
+<!-- Left Orchestration Flow (Wizard Steps) -->
+<div class="xl:col-span-8 flex flex-col gap-space-lg">
+<!-- Stepper Navigation -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="grid grid-cols-5 gap-space-xs" id="stepperNav">
+<!-- Step 1 Button -->
+<button class="step-btn flex flex-col gap-1 p-2 rounded-lg text-left transition-all bg-primary-container/15 text-primary" data-step-target="1" onclick="goToStep(1)" type="button">
+<div class="flex items-center justify-between">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm flex items-center justify-center font-bold">1</span>
+<span class="material-symbols-outlined text-[16px] opacity-80">store</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold truncate">Negocio &amp; Slug</span>
+</button>
+<!-- Step 2 Button -->
+<button class="step-btn flex flex-col gap-1 p-2 rounded-lg text-left transition-all text-on-surface-variant hover:bg-surface-container-low" data-step-target="2" onclick="goToStep(2)" type="button">
+<div class="flex items-center justify-between">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold">2</span>
+<span class="material-symbols-outlined text-[16px] opacity-80">loyalty</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold truncate">Plan &amp; Límites</span>
+</button>
+<!-- Step 3 Button -->
+<button class="step-btn flex flex-col gap-1 p-2 rounded-lg text-left transition-all text-on-surface-variant hover:bg-surface-container-low" data-step-target="3" onclick="goToStep(3)" type="button">
+<div class="flex items-center justify-between">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold">3</span>
+<span class="material-symbols-outlined text-[16px] opacity-80">extension</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold truncate">Módulos Cloud</span>
+</button>
+<!-- Step 4 Button -->
+<button class="step-btn flex flex-col gap-1 p-2 rounded-lg text-left transition-all text-on-surface-variant hover:bg-surface-container-low" data-step-target="4" onclick="goToStep(4)" type="button">
+<div class="flex items-center justify-between">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold">4</span>
+<span class="material-symbols-outlined text-[16px] opacity-80">admin_panel_settings</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold truncate">Admin Root</span>
+</button>
+<!-- Step 5 Button -->
+<button class="step-btn flex flex-col gap-1 p-2 rounded-lg text-left transition-all text-on-surface-variant hover:bg-surface-container-low" data-step-target="5" onclick="goToStep(5)" type="button">
+<div class="flex items-center justify-between">
+<span class="w-5 h-5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold">5</span>
+<span class="material-symbols-outlined text-[16px] opacity-80">rocket_launch</span>
+</div>
+<span class="font-label-sm text-label-sm font-semibold truncate">Aprovisionar</span>
+</button>
+</div>
+</div>
+<!-- Multi-step Container Cards -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-xl relative overflow-hidden">
+<!-- STEP 1: Datos del Negocio & Tenant Slug -->
+<div class="wizard-step flex flex-col gap-space-lg" id="wizardStep1">
+<div class="flex items-center justify-between pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-bold">Paso 1 de 5</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Identidad Comercial &amp; Subdominio</h2>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">corporate_fare</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Brand Name -->
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface">Nombre Comercial del Restaurante</label>
+<input class="w-full bg-surface-container-low px-space-md py-2.5 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container transition-all" id="inputBrandName" oninput="handleBrandNameInput(this.value)" placeholder="Ej. El Fogón Criollo, Sabor &amp; Leña" type="text" value="Gourmet Express Bistró"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Nombre con el que interactúan comensales en comandas y recibos digitales.</span>
+</div>
+<!-- Custom Subdomain / Slug -->
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface">Subdominio SaaS Dedicado (Multi-tenant Routing)</label>
+<div class="flex items-center bg-surface-container-low rounded-lg px-space-md py-1.5 focus-within:bg-surface-container-lowest focus-within:ring-2 focus-within:ring-primary-container transition-all">
+<span class="material-symbols-outlined text-[18px] text-outline mr-2">link</span>
+<input class="w-full bg-transparent font-label-lg text-label-lg text-primary font-bold focus:outline-none lowercase" id="inputTenantSlug" oninput="handleSlugInput(this.value)" type="text" value="gourmet-express"/>
+<span class="font-label-md text-label-md text-outline-variant font-medium whitespace-nowrap">.restoos.app</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-primary">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span class="font-label-sm text-label-sm font-semibold">Subdominio disponible</span>
+</div>
+</div>
+<!-- Tax ID & Legal Name -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Razón Social</label>
+<input class="w-full bg-surface-container-low px-space-md py-2 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container" id="inputLegalName" oninput="updatePreview()" placeholder="Razón social registrada" type="text" value="Gourmet Express SRL"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">NIT / Identificación Tributaria</label>
+<input class="w-full bg-surface-container-low px-space-md py-2 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container" id="inputNit" oninput="updatePreview()" placeholder="NIT o RUC" type="text" value="1029384019"/>
+</div>
+<!-- Country & City -->
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">País de Operación</label>
+<select class="w-full bg-surface-container-low px-space-md py-2 rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container" id="selectCountry" onchange="handleCountryChange(this.value)">
+<option selected="" value="BO">Bolivia (Plurinacional)</option>
+<option value="PE">Perú</option>
+<option value="CL">Chile</option>
+<option value="CO">Colombia</option>
+<option value="US">Estados Unidos / Global</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Ciudad Sede Matriz</label>
+<input class="w-full bg-surface-container-low px-space-md py-2 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container" id="inputCity" oninput="updatePreview()" placeholder="Ej. Santa Cruz de la Sierra, Cochabamba" type="text" value="La Paz, Calacoto"/>
+</div>
+<!-- Currency Selection -->
+<div class="flex flex-col gap-1 md:col-span-2">
+<label class="font-label-md text-label-md text-on-surface">Moneda Base de Transacción POS</label>
+<div class="grid grid-cols-2 gap-space-md">
+<label class="flex items-center gap-space-sm p-3 rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container">
+<input checked="" class="accent-primary w-4 h-4" name="baseCurrency" onchange="updateCurrency(this.value)" type="radio" value="BOB"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Bolivianos (BOB - Bs.)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Moneda operativa por defecto</span>
+</div>
+</label>
+<label class="flex items-center gap-space-sm p-3 rounded-lg bg-surface-container-low cursor-pointer transition-all hover:bg-surface-container">
+<input class="accent-primary w-4 h-4" name="baseCurrency" onchange="updateCurrency(this.value)" type="radio" value="USD"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Dólares Americanos (USD - $)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Para franquicias y cobro bimonetario</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Wizard Action Bar -->
+<div class="flex items-center justify-end pt-space-md">
+<button class="px-space-xl py-2.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-2 shadow-sm hover:brightness-110 active:scale-95 transition-all" onclick="goToStep(2)" type="button">
+<span>Continuar: Selección de Plan</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- STEP 2: Selección de Plan & Límites -->
+<div class="wizard-step hidden flex flex-col gap-space-lg" id="wizardStep2">
+<div class="flex items-center justify-between pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-bold">Paso 2 de 5</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Selección de Plan &amp; Capacidad de Carga</h2>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">grade</span>
+</div>
+</div>
+<!-- Tier Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Plan: Starter -->
+<div class="plan-card cursor-pointer p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between" id="cardPlanStarter" onclick="selectPlan('starter', 80, 560)">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-outline">Boutique</span>
+<span class="material-symbols-outlined text-[20px] text-outline">local_cafe</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Básico</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ideal para cafeterías, dark kitchens o pastelerías de 1 sucursal.</p>
+</div>
+<div class="py-2">
+<span class="font-currency-display text-currency-display text-on-surface font-extrabold">$80 <span class="font-body-sm text-body-sm text-outline font-normal">/mes</span></span>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+<span>1 Sucursal Activa</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+<span>Hasta 2 Terminales POS</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+<span>1 Pantalla KDS Cocina</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">close</span>
+<span class="text-outline">Sin API Delivery Integrada</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md">
+<span class="w-full py-1.5 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface text-center block font-semibold plan-badge">Seleccionar</span>
+</div>
+</div>
+<!-- Plan: Profesional (Default Recommended) -->
+<div class="plan-card active-plan cursor-pointer p-space-md rounded-xl bg-surface-container shadow-md transition-all flex flex-col justify-between relative" id="cardPlanPro" onclick="selectPlan('pro', 190, 1320)">
+<div class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold tracking-wider uppercase">
+                Más Elegido
+              </div>
+<div class="flex flex-col gap-space-sm pt-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-primary">Restaurante Completo</span>
+<span class="material-symbols-outlined text-[20px] text-primary">restaurant</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Profesional</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Flujo integral de sala, comanderas móviles y control de costeo.</p>
+</div>
+<div class="py-2">
+<span class="font-currency-display text-currency-display text-primary font-extrabold">$190 <span class="font-body-sm text-body-sm text-outline font-normal">/mes</span></span>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+<span class="font-semibold text-on-surface">Hasta 3 Sucursales</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+<span>6 Terminales POS Simultáneos</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+<span>3 KDS (Calientes, Fríos, Barra)</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+<span>Meseros &amp; Comanderas Ilimitadas</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md">
+<span class="w-full py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm text-center block font-semibold plan-badge">Plan Activo</span>
+</div>
+</div>
+<!-- Plan: Enterprise Multi-Sucursal -->
+<div class="plan-card cursor-pointer p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between" id="cardPlanEnterprise" onclick="selectPlan('enterprise', 380, 2650)">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold uppercase tracking-wider text-secondary">Cadena &amp; Franquicia</span>
+<span class="material-symbols-outlined text-[20px] text-secondary">domain</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Empresarial</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Centro de distribución y recetas globales.</p>
+</div>
+<div class="py-2">
+<span class="font-currency-display text-currency-display text-on-surface font-extrabold">$380 <span class="font-body-sm text-body-sm text-outline font-normal">/mes</span></span>
+</div>
+<div class="flex flex-col gap-1.5 pt-2">
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+<span class="font-semibold text-on-surface">Sucursales Ilimitadas (Escalable)</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+<span>Terminales POS Sin Restricción</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+<span>KDS y Bump-bars dedicados</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check</span>
+<span>Soporte prioritario según plan</span>
+</div>
+</div>
+</div>
+<div class="pt-space-md">
+<span class="w-full py-1.5 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface text-center block font-semibold plan-badge">Seleccionar</span>
+</div>
+</div>
+</div>
+<!-- Quota Fine-Tuner Sliders -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold">Reserva de límites iniciales</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Parámetros auto-asignados al crear tenant</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-sm">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sucursales Base</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="limitBranches">3 sedes</span>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">POS Concurrentes</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="limitPos">6 cajas</span>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Lanes KDS Cocina</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="limitKds">3 pantallas</span>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Usuarios de Sala</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="limitStaff">Ilimitados</span>
+</div>
+</div>
+</div>
+<!-- Wizard Actions -->
+<div class="flex items-center justify-between pt-space-md">
+<button class="px-space-lg py-2 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all" onclick="goToStep(1)" type="button">
+              Atrás
+            </button>
+<button class="px-space-xl py-2.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-2 shadow-sm hover:brightness-110 active:scale-95 transition-all" onclick="goToStep(3)" type="button">
+<span>Continuar: Módulos &amp; Add-ons</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- STEP 3: Aprovisionamiento de Módulos (Feature Flags) -->
+<div class="wizard-step hidden flex flex-col gap-space-lg" id="wizardStep3">
+<div class="flex items-center justify-between pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-bold">Paso 3 de 5</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Módulos Cloud &amp; Feature Flags</h2>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">toggle_on</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant -mt-2">
+            Habilite los servicios satelitales que se desplegarán para este tenant. Los cambios modifican dinámicamente las variables de entorno en el ingress proxy.
+          </p>
+<!-- Modules Grid with Toggles -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Module 1: POS -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="p-2 rounded-lg bg-primary-container/20 text-primary mt-0.5">
+<span class="material-symbols-outlined text-[22px]">point_of_sale</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Punto de Venta POS &amp; Salón</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Mapa de mesas, apertura de caja, división de cuentas y comandas touch.</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold mt-1">Módulo Core • Incluido</span>
+</div>
+</div>
+<input checked="" class="accent-primary w-5 h-5 cursor-not-allowed mt-1" disabled="" type="checkbox"/>
+</div>
+<!-- Module 2: KDS -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="p-2 rounded-lg bg-primary-container/20 text-primary mt-0.5">
+<span class="material-symbols-outlined text-[22px]">cooking</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Kitchen Display System (KDS)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Tiempos de cocción en vivo, alarmas por demora y ruteo a partidas de cocina.</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold mt-1">Alta de Microservicio Cocina</span>
+</div>
+</div>
+<input checked="" class="accent-primary w-5 h-5 cursor-pointer mt-1" id="modKds" onchange="toggleModule('KDS', this.checked, 25, 175)" type="checkbox"/>
+</div>
+<!-- Module 3: Inventory & Recipes -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="p-2 rounded-lg bg-primary-container/20 text-primary mt-0.5">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Recetas &amp; Descargo de Stock</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Costeo sub-receta gramo a gramo, alertas de reposición y mermas en almacén.</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold mt-1">Add-on Precio configurable</span>
+</div>
+</div>
+<input checked="" class="accent-primary w-5 h-5 cursor-pointer mt-1" id="modStock" onchange="toggleModule('Stock', this.checked, 30, 210)" type="checkbox"/>
+</div>
+<!-- Module 4: Self QR Menu -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="p-2 rounded-lg bg-primary-container/20 text-primary mt-0.5">
+<span class="material-symbols-outlined text-[22px]">qr_code_scanner</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Menú QR &amp; Auto-pedido</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Catálogo web responsivo en mesa sin descarga de apps con envío directo a cocina.</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold mt-1">Add-on Precio configurable</span>
+</div>
+</div>
+<input checked="" class="accent-primary w-5 h-5 cursor-pointer mt-1" id="modQr" onchange="toggleModule('QR', this.checked, 20, 140)" type="checkbox"/>
+</div>
+<!-- Module 5: Delivery Integrations -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="p-2 rounded-lg bg-tertiary-container/20 text-tertiary mt-0.5">
+<span class="material-symbols-outlined text-[22px]">moped</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Integración Delivery Hub</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Integraciones de delivery de terceros: funcionalidad futura.</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold mt-1">Add-on Precio configurable</span>
+</div>
+</div>
+<input class="accent-primary w-5 h-5 cursor-pointer mt-1" id="modDelivery" onchange="toggleModule('Delivery', this.checked, 40, 280)" type="checkbox"/>
+</div>
+<!-- Module 6: SIN Electronic Billing -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="p-2 rounded-lg bg-secondary-container/20 text-secondary mt-0.5">
+<span class="material-symbols-outlined text-[22px]">receipt_long</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Integración fiscal (futuro)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">No disponible en el MVP. Se evaluará por país y proveedor.</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold mt-1">Próximamente</span>
+</div>
+</div>
+<input checked="" class="accent-primary w-5 h-5 cursor-pointer mt-1" id="modSin" onchange="toggleModule('SIN', this.checked, 25, 175)" type="checkbox"/>
+</div>
+</div>
+<!-- Wizard Actions -->
+<div class="flex items-center justify-between pt-space-md">
+<button class="px-space-lg py-2 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all" onclick="goToStep(2)" type="button">
+              Atrás
+            </button>
+<button class="px-space-xl py-2.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-2 shadow-sm hover:brightness-110 active:scale-95 transition-all" onclick="goToStep(4)" type="button">
+<span>Continuar: Administrador Root</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- STEP 4: Usuario Propietario / Administrador Inicial -->
+<div class="wizard-step hidden flex flex-col gap-space-lg" id="wizardStep4">
+<div class="flex items-center justify-between pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-bold">Paso 4 de 5</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Propietario &amp; Sucursal Primaria</h2>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">manage_accounts</span>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-primary mt-0.5">info</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">Despacho de Credenciales Automatizado</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">El sistema creará el rol <code class="bg-surface-container px-1 py-0.5 rounded text-primary font-mono">TENANT_OWNER</code> y despachará un enlace mágico de configuración de contraseña temporal por correo electrónico y SMS.</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Nombre Completo del Propietario / Gerente</label>
+<input class="w-full bg-surface-container-low px-space-md py-2.5 rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container" id="inputAdminName" oninput="updatePreview()" placeholder="Ej. Roberto Morales Mendoza" type="text" value="Mauricio Vargas Claure"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Correo Electrónico (Acceso Master)</label>
+<input class="w-full bg-surface-container-low px-space-md py-2.5 rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container" id="inputAdminEmail" oninput="updatePreview()" placeholder="gerencia@mirestaurante.com" type="email" value="mauricio.vargas@gourmetexpress.bo"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Teléfono / WhatsApp de Alertas Críticas</label>
+<input class="w-full bg-surface-container-low px-space-md py-2.5 rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container" id="inputAdminPhone" oninput="updatePreview()" placeholder="+591 70000000" type="tel" value="+591 77291823"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md text-on-surface">Nombre de Sucursal Matriz Inicial</label>
+<input class="w-full bg-surface-container-low px-space-md py-2.5 rounded-lg font-body-md text-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-container" id="inputBranchName" oninput="updatePreview()" placeholder="Ej. Casa Central - Sopocachi" type="text" value="Sucursal Principal - Calacoto"/>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low/60 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[20px] text-outline">mark_email_read</span>
+<span class="font-body-sm text-body-sm text-on-surface">Enviar copia de credenciales a soporte técnico RestoOS para asistencia onboarding guiada.</span>
+</div>
+<input checked="" class="accent-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</div>
+<!-- Wizard Actions -->
+<div class="flex items-center justify-between pt-space-md">
+<button class="px-space-lg py-2 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all" onclick="goToStep(3)" type="button">
+              Atrás
+            </button>
+<button class="px-space-xl py-2.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-2 shadow-sm hover:brightness-110 active:scale-95 transition-all" onclick="goToStep(5)" type="button">
+<span>Continuar: Revisión &amp; Aprovisionamiento</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- STEP 5: Resumen de Configuración & Facturación Inicial -->
+<div class="wizard-step hidden flex flex-col gap-space-lg" id="wizardStep5">
+<div class="flex items-center justify-between pb-space-xs">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider font-bold">Paso 5 de 5</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Validación &amp; Disparo de Aprovisionamiento</h2>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+</div>
+<!-- Billing Term / Trial Select -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[26px]">hourglass_top</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-bold">Periodo de Prueba Oficial (Trial)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">14 días de prueba completa sin restricción de facturación. Cobro manual al finalizar la prueba.</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-space-md py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold transition-all" id="btnTrial14" onclick="setTrialMode(true)" type="button">Trial 14 Días</button>
+<button class="px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container transition-all" id="btnChargeNow" onclick="setTrialMode(false)" type="button">Cobro Inmediato</button>
+</div>
+</div>
+<!-- Summary Breakdown Matrix -->
+<div class="rounded-xl bg-surface-container-low p-space-md flex flex-col gap-space-sm">
+<span class="font-label-md text-label-md text-on-surface font-bold">Desglose de Facturación SaaS Recurrente</span>
+<div class="flex flex-col gap-2 pt-1">
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface">
+<span id="sumPlanName">Plan Profesional (3 sucursales, 6 POS)</span>
+<span class="font-mono font-semibold" id="sumPlanPrice">A definir</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Add-on: KDS Pantalla de Cocina</span>
+<span class="font-mono font-semibold" id="sumKdsPrice">A definir</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Add-on: Recetas &amp; Descargo de Stock</span>
+<span class="font-mono font-semibold" id="sumStockPrice">A definir</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Add-on: Integración fiscal (futuro)</span>
+<span class="font-mono font-semibold" id="sumSinPrice">A definir</span>
+</div>
+<div class="flex items-center justify-between font-body-sm text-body-sm text-on-surface-variant">
+<span>Add-on: Menú QR Interactivo</span>
+<span class="font-mono font-semibold" id="sumQrPrice">A definir</span>
+</div>
+</div>
+<!-- Total Bar -->
+<div class="mt-2 pt-space-sm bg-surface-container-lowest p-space-md rounded-lg flex items-center justify-between">
+<div>
+<span class="font-label-md text-label-md text-on-surface font-bold block">Aporte Estimado MRR / Factura Mensual</span>
+<span class="font-body-sm text-body-sm text-primary font-medium" id="trialNotice">Primer cobro programado para: 14 días posteriores al despliegue</span>
+</div>
+<div class="text-right">
+<span class="font-currency-display text-currency-display text-primary font-extrabold block" id="totalDisplayUsd">Total configurable</span>
+<span class="font-label-sm text-label-sm text-outline font-semibold" id="totalDisplayBob">Según plan y add-ons</span>
+</div>
+</div>
+</div>
+<!-- Provisioning Action Trigger -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<button class="w-full py-4 rounded-xl bg-primary text-on-primary font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-space-sm shadow-md hover:brightness-110 active:scale-[0.99] transition-all" id="btnDeployTenant" onclick="executeProvisioning()" type="button">
+<span class="material-symbols-outlined text-[24px]">rocket_launch</span>
+<span id="deployBtnText">Aprovisionar Entorno y Enviar Acceso</span>
+</button>
+<div class="flex items-center justify-center gap-space-xs text-outline font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Registra el tenant en la base compartida y activa sus políticas RLS.</span>
+</div>
+</div>
+<div class="flex items-center justify-start pt-space-xs">
+<button class="px-space-lg py-2 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container transition-all" onclick="goToStep(4)" type="button">
+              Atrás
+            </button>
+</div>
+</div>
+</div>
+<!-- Real-time Terminal Log Console (Shows during or after provisioning) -->
+<div class="hidden bg-inverse-surface rounded-xl p-space-md text-inverse-on-surface font-mono text-body-sm flex flex-col gap-2 shadow-lg" id="provisioningConsole">
+<div class="flex items-center justify-between pb-1 text-outline-variant font-label-sm text-label-sm">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+<span>RESTOOS CLOUD RUNTIME PROVISIONER</span>
+</div>
+<span id="consoleTimer">0.0s</span>
+</div>
+<div class="flex flex-col gap-1 text-[13px] leading-relaxed" id="consoleLogs">
+<span class="text-primary-fixed-dim">[INFO] Verificando disponibilidad de slug 'gourmet-express'... OK (0.2s)</span>
+<span class="text-inverse-on-surface">[INFO] Reservando Tenant ID: tnt_gx_819273910... ASIGNADO</span>
+<span class="text-inverse-on-surface">[INFO] Registrando tenant en la base compartida con políticas RLS...</span>
+</div>
+</div>
+</div>
+<!-- Right Live Preview Card & Infra Specs (Sticky) -->
+<div class="xl:col-span-4 flex flex-col gap-space-lg xl:sticky xl:top-20">
+<!-- Tenant Architecture Preview Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-bold">Ficha de Instancia SaaS</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-container/20 text-primary font-label-sm text-label-sm font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span> Staging Ready
+          </span>
+</div>
+<!-- Simulated Restaurant Card Header with Photo Placeholder -->
+<div class="relative rounded-lg overflow-hidden bg-surface-container-low h-32 flex items-end p-space-md">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="Modern upscale bistro interior with warm ambient illumination, polished wooden tables, emerald accents, and an open kitchen counter in the background, sharp cinematic architectural photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBU_9WM5tccSMBFx0PeZwWXT8y_LNfCzYyaW1rjIvs0Pt26-x_Xx5pEfAlNJTKJXuh6TIwwK3SWldzgPaeV2RZORP51m6bx9NChqGiabCBCH713LEbXfivXWtHyKB4C0xIHmOby0U0JpRqDeag04lPGYY9ONEfktltyeDOr7yW5Mv5Lo7zkeirEb5tvkthjkbeCVJhLhgSoHNeG949I3BQi6vK014lO1BPn8HOS6wo')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/40 to-transparent"></div>
+<div class="relative z-10 flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest text-primary flex items-center justify-center font-bold shadow-md">
+<span class="material-symbols-outlined text-[22px]">restaurant_menu</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg font-bold text-on-primary leading-tight" id="previewBrandName">Gourmet Express Bistró</span>
+<span class="font-body-sm text-body-sm text-inverse-on-surface/80" id="previewCity">La Paz, Calacoto • Bolivia</span>
+</div>
+</div>
+</div>
+<!-- Technical URL & DNS Status -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Workspace Enlace Público</span>
+<span class="text-primary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">lock</span> SSL v1.3
+            </span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px- space-sm py-1.5 rounded font-mono text-[13px] text-primary font-bold">
+<span id="previewUrl">https://gourmet-express.restoos.app</span>
+<span class="material-symbols-outlined text-[16px] text-outline cursor-pointer hover:text-on-surface">content_copy</span>
+</div>
+</div>
+<!-- Spec Specs Metrics -->
+<div class="grid grid-cols-2 gap-space-xs font-body-sm text-body-sm">
+<div class="p-2 bg-surface-container-low rounded-lg flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">Database Cluster</span>
+<span class="font-semibold text-on-surface mt-0.5">PostgreSQL compartido (RLS)</span>
+</div>
+<div class="p-2 bg-surface-container-low rounded-lg flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">Aislamiento por RLS</span>
+<span class="font-mono font-semibold text-on-surface mt-0.5" id="previewSchema">tenant_id</span>
+</div>
+<div class="p-2 bg-surface-container-low rounded-lg flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">Moneda Contable</span>
+<span class="font-semibold text-on-surface mt-0.5" id="previewCurrencyTag">BOB (Bs.)</span>
+</div>
+<div class="p-2 bg-surface-container-low rounded-lg flex flex-col">
+<span class="text-outline font-label-sm text-label-sm">Plan Asignado</span>
+<span class="font-semibold text-primary mt-0.5" id="previewPlanBadge">Profesional</span>
+</div>
+</div>
+<!-- Master Contact Snapshot -->
+<div class="flex flex-col gap-1 pt-1">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider font-semibold">Administrador Inicial</span>
+<div class="flex items-center gap-space-sm p-2 rounded-lg bg-surface-container-low">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<span class="font-label-md text-label-md text-on-surface font-bold truncate" id="previewAdminName">Mauricio Vargas Claure</span>
+<span class="font-body-sm text-body-sm text-outline truncate" id="previewAdminEmail">mauricio.vargas@gourmetexpress.bo</span>
+</div>
+</div>
+</div>
+<!-- Projected Financial Contribution -->
+<div class="bg-primary/5 rounded-xl p-space-md flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-bold uppercase tracking-wider">Aporte SaaS Estimado</span>
+<span class="px-1.5 py-0.5 rounded bg-primary-container/30 text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">+1 Tenant</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-primary font-bold" id="cardTotalUsd">Configurable</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium" id="cardTotalBob">Según plan</span>
+</div>
+<div class="w-full bg-primary-container/20 h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full w-[82%]"></div>
+</div>
+<span class="font-body-sm text-body-sm text-outline-variant text-[11px]">Margen proyectado: por calcular según costos de infraestructura.</span>
+</div>
+</div>
+<!-- Quick Guidance & Safety Checklist -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">security</span>
+<span class="font-label-md text-label-md text-on-surface font-bold">Garantías de Aislamiento Multi-Tenant</span>
+</div>
+<ul class="flex flex-col gap-2 text-body-sm font-body-sm text-on-surface-variant">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5">verified_user</span>
+<span>Row-Level Security (RLS) habilitado en tablas críticas transaccionales.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5">verified_user</span>
+<span>Sesiones aisladas por tenant con revocación inmediata de acceso.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary mt-0.5">verified_user</span>
+<span>Certificado TLS emitido por Cloudflare en el borde (&lt;60s tras creación).</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // State Manager for Wizard
+  const state = {
+    currentStep: 1,
+    brandName: "Gourmet Express Bistró",
+    slug: "gourmet-express",
+    legalName: "Gourmet Express SRL",
+    nit: "1029384019",
+    country: "BO",
+    city: "La Paz, Calacoto",
+    currency: "BOB",
+    plan: "pro",
+    planPriceUsd: 190,
+    planPriceBob: 1320,
+    modules: {
+      KDS: { active: true, usd: 25, bob: 175 },
+      Stock: { active: true, usd: 30, bob: 210 },
+      QR: { active: true, usd: 20, bob: 140 },
+      Delivery: { active: false, usd: 40, bob: 280 },
+      SIN: { active: true, usd: 25, bob: 175 }
+    },
+    adminName: "Mauricio Vargas Claure",
+    adminEmail: "mauricio.vargas@gourmetexpress.bo",
+    adminPhone: "+591 77291823",
+    branchName: "Sucursal Principal - Calacoto",
+    isTrial: true
+  };
+
+  function goToStep(stepNumber) {
+    if (stepNumber < 1 || stepNumber > 5) return;
+    state.currentStep = stepNumber;
+
+    // Toggle step visibility
+    for (let i = 1; i <= 5; i++) {
+      const stepEl = document.getElementById('wizardStep' + i);
+      if (stepEl) {
+        if (i === stepNumber) {
+          stepEl.classList.remove('hidden');
+        } else {
+          stepEl.classList.add('hidden');
+        }
+      }
+    }
+
+    // Update Stepper Buttons UI
+    document.querySelectorAll('.step-btn').forEach(btn => {
+      const target = parseInt(btn.getAttribute('data-step-target'), 10);
+      const badge = btn.querySelector('span:first-child');
+      
+      if (target === stepNumber) {
+        btn.className = "step-btn flex flex-col gap-1 p-2 rounded-lg text-left transition-all bg-primary-container/15 text-primary font-semibold";
+        if (badge) badge.className = "w-5 h-5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm flex items-center justify-center font-bold";
+      } else if (target < stepNumber) {
+        btn.className = "step-btn flex flex-col gap-1 p-2 rounded-lg text-left transition-all text-primary hover:bg-surface-container-low";
+        if (badge) badge.className = "w-5 h-5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm flex items-center justify-center font-bold";
+      } else {
+        btn.className = "step-btn flex flex-col gap-1 p-2 rounded-lg text-left transition-all text-on-surface-variant hover:bg-surface-container-low";
+        if (badge) badge.className = "w-5 h-5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center justify-center font-bold";
+      }
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    updatePreview();
+  }
+
+  function handleBrandNameInput(val) {
+    state.brandName = val || "Nuevo Restaurante";
+    const generatedSlug = val.toLowerCase()
+      .replace(/[^a-z0-9]/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+    
+    const slugInput = document.getElementById('inputTenantSlug');
+    if (slugInput && !slugInput.dataset.manual) {
+      slugInput.value = generatedSlug || "tenant";
+      state.slug = slugInput.value;
+    }
+    updatePreview();
+  }
+
+  function handleSlugInput(val) {
+    const slugInput = document.getElementById('inputTenantSlug');
+    if (slugInput) slugInput.dataset.manual = "true";
+    state.slug = val.toLowerCase().replace(/[^a-z0-9-]/g, '');
+    updatePreview();
+  }
+
+  function handleCountryChange(val) {
+    state.country = val;
+    updatePreview();
+  }
+
+  function updateCurrency(val) {
+    state.currency = val;
+    updatePreview();
+  }
+
+  function selectPlan(planKey, priceUsd, priceBob) {
+    state.plan = planKey;
+    state.planPriceUsd = priceUsd;
+    state.planPriceBob = priceBob;
+
+    const cards = [
+      { id: 'cardPlanStarter', key: 'starter', branches: '1 sede', pos: '2 cajas', kds: '1 pantalla', staff: 'Hasta 6' },
+      { id: 'cardPlanPro', key: 'pro', branches: '3 sedes', pos: '6 cajas', kds: '3 pantallas', staff: 'Ilimitados' },
+      { id: 'cardPlanEnterprise', key: 'enterprise', branches: 'Ilimitadas', pos: 'Sin límite', kds: 'Dedicados', staff: 'Ilimitados' }
+    ];
+
+    cards.forEach(c => {
+      const el = document.getElementById(c.id);
+      const badge = el.querySelector('.plan-badge');
+      if (c.key === planKey) {
+        el.className = "plan-card active-plan cursor-pointer p-space-md rounded-xl bg-surface-container shadow-md transition-all flex flex-col justify-between relative";
+        if (badge) {
+          badge.className = "w-full py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm text-center block font-semibold plan-badge";
+          badge.textContent = "Plan Activo";
+        }
+        document.getElementById('limitBranches').textContent = c.branches;
+        document.getElementById('limitPos').textContent = c.pos;
+        document.getElementById('limitKds').textContent = c.kds;
+        document.getElementById('limitStaff').textContent = c.staff;
+      } else {
+        el.className = "plan-card cursor-pointer p-space-md rounded-xl bg-surface-container-low hover:bg-surface-container transition-all flex flex-col justify-between";
+        if (badge) {
+          badge.className = "w-full py-1.5 rounded-lg bg-surface-container font-label-sm text-label-sm text-on-surface text-center block font-semibold plan-badge";
+          badge.textContent = "Seleccionar";
+        }
+      }
+    });
+
+    updatePreview();
+  }
+
+  function toggleModule(modKey, isChecked, usd, bob) {
+    if (state.modules[modKey]) {
+      state.modules[modKey].active = isChecked;
+    }
+    updatePreview();
+  }
+
+  function setTrialMode(isTrial) {
+    state.isTrial = isTrial;
+    const btnTrial = document.getElementById('btnTrial14');
+    const btnCharge = document.getElementById('btnChargeNow');
+    const notice = document.getElementById('trialNotice');
+    const deployText = document.getElementById('deployBtnText');
+
+    if (isTrial) {
+      btnTrial.className = "px-space-md py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold transition-all";
+      btnCharge.className = "px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container transition-all";
+      notice.textContent = "Primer cobro programado para: 14 días posteriores al despliegue";
+      notice.className = "font-body-sm text-body-sm text-primary font-medium";
+      deployText.textContent = "Aprovisionar en Modo Trial (14 Días)";
+    } else {
+      btnTrial.className = "px-space-md py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md font-semibold hover:bg-surface-container transition-all";
+      btnCharge.className = "px-space-md py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-semibold transition-all";
+      notice.textContent = "Se generará factura electrónica inmediata por pasarela de pago";
+      notice.className = "font-body-sm text-body-sm text-secondary font-medium";
+      deployText.textContent = "Aprovisionar Entorno y Cobrar Ahora";
+    }
+  }
+
+  function calculateTotals() {
+    let totalUsd = state.planPriceUsd;
+    let totalBob = state.planPriceBob;
+
+    Object.keys(state.modules).forEach(k => {
+      if (state.modules[k].active) {
+        totalUsd += state.modules[k].usd;
+        totalBob += state.modules[k].bob;
+      }
+    });
+
+    return { totalUsd, totalBob };
+  }
+
+  function updatePreview() {
+    // Pull inputs
+    const brand = document.getElementById('inputBrandName')?.value || state.brandName;
+    const city = document.getElementById('inputCity')?.value || state.city;
+    const slug = document.getElementById('inputTenantSlug')?.value || state.slug;
+    const admin = document.getElementById('inputAdminName')?.value || state.adminName;
+    const email = document.getElementById('inputAdminEmail')?.value || state.adminEmail;
+
+    // Update Live Sidebar Card
+    const previewBrand = document.getElementById('previewBrandName');
+    if (previewBrand) previewBrand.textContent = brand;
+
+    const previewCityEl = document.getElementById('previewCity');
+    if (previewCityEl) previewCityEl.textContent = `${city} • ${state.country === 'BO' ? 'Bolivia' : state.country}`;
+
+    const previewUrl = document.getElementById('previewUrl');
+    if (previewUrl) previewUrl.textContent = `https://${slug}.restoos.app`;
+
+    const previewSchema = document.getElementById('previewSchema');
+    if (previewSchema) previewSchema.textContent = 'tenant_id (UUID generado)';
+
+    const previewCurr = document.getElementById('previewCurrencyTag');
+    if (previewCurr) previewCurr.textContent = state.currency === 'BOB' ? 'BOB (Bs.)' : 'USD ($)';
+
+    const previewPlan = document.getElementById('previewPlanBadge');
+    if (previewPlan) {
+      previewPlan.textContent = state.plan === 'starter' ? 'Básico' : (state.plan === 'pro' ? 'Profesional' : 'Enterprise');
+    }
+
+    const previewAdmin = document.getElementById('previewAdminName');
+    if (previewAdmin) previewAdmin.textContent = admin;
+
+    const previewMail = document.getElementById('previewAdminEmail');
+    if (previewMail) previewMail.textContent = email;
+
+    // Calculate Totals
+    const { totalUsd, totalBob } = calculateTotals();
+
+    const cardTotalUsd = document.getElementById('cardTotalUsd');
+    if (cardTotalUsd) cardTotalUsd.textContent = `$${totalUsd} / mes`;
+
+    const cardTotalBob = document.getElementById('cardTotalBob');
+    if (cardTotalBob) cardTotalBob.textContent = `Bs ${totalBob.toLocaleString()} / mes`;
+
+    const totalDisplayUsd = document.getElementById('totalDisplayUsd');
+    if (totalDisplayUsd) totalDisplayUsd.textContent = `$${totalUsd} USD / mes`;
+
+    const totalDisplayBob = document.getElementById('totalDisplayBob');
+    if (totalDisplayBob) totalDisplayBob.textContent = `Aprox. Bs ${totalBob.toLocaleString()} BOB`;
+
+    // Step 5 breakdown sync
+    const sumPlanName = document.getElementById('sumPlanName');
+    if (sumPlanName) {
+      sumPlanName.textContent = `Plan ${state.plan === 'starter' ? 'Básico' : (state.plan === 'pro' ? 'Profesional' : 'Empresarial')}`;
+    }
+    const sumPlanPrice = document.getElementById('sumPlanPrice');
+    if (sumPlanPrice) sumPlanPrice.textContent = `$${state.planPriceUsd}.00 USD / mes`;
+  }
+
+  function executeProvisioning() {
+    const btn = document.getElementById('btnDeployTenant');
+    const consoleBox = document.getElementById('provisioningConsole');
+    const logs = document.getElementById('consoleLogs');
+    const timer = document.getElementById('consoleTimer');
+
+    btn.disabled = true;
+    btn.classList.add('opacity-75', 'cursor-wait');
+    btn.innerHTML = `<span class="material-symbols-outlined text-[24px] animate-spin">refresh</span><span>Aprovisionando Contenedores Cloud...</span>`;
+
+    consoleBox.classList.remove('hidden');
+    logs.innerHTML = '';
+
+    const events = [
+      { text: `[1/6] Creando namespace Kubernetes para slug '${state.slug}'...`, time: 600 },
+      { text: `[2/6] Ejecutando migraciones Flyway en PostgreSQL Shard A3 (Esquema: schema_${state.slug})...`, time: 1400 },
+      { text: `[3/6] Aprovisionando bucket S3 con cifrado AES-256 para comandas e imágenes...`, time: 2200 },
+      { text: `[4/6] Solicitando certificado TLS Cloudflare para ${state.slug}.restoos.app... EMITIDO`, time: 2900 },
+      { text: `[5/6] Creando usuario maestro '${state.adminEmail}' con permisos TENANT_OWNER...`, time: 3500 },
+      { text: `[6/6] Despachando correo de bienvenida con credenciales temporales vía AWS SES...`, time: 4200 }
+    ];
+
+    let start = Date.now();
+    const interval = setInterval(() => {
+      timer.textContent = ((Date.now() - start) / 1000).toFixed(1) + 's';
+    }, 100);
+
+    events.forEach(e => {
+      setTimeout(() => {
+        const item = document.createElement('span');
+        item.className = "text-primary-fixed-dim";
+        item.textContent = e.text;
+        logs.appendChild(item);
+        consoleBox.scrollTop = consoleBox.scrollHeight;
+      }, e.time);
+    });
+
+    setTimeout(() => {
+      clearInterval(interval);
+      timer.textContent = '4.4s (COMPLETADO)';
+      btn.className = "w-full py-4 rounded-xl bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-bold flex items-center justify-center gap-space-sm shadow-md";
+      btn.innerHTML = `<span class="material-symbols-outlined text-[24px]">task_alt</span><span>¡Tenant Aprovisionado Exitosamente!</span>`;
+
+      // Success notification item in logs
+      const successItem = document.createElement('div');
+      successItem.className = "mt-2 p-2 rounded bg-primary/20 text-primary-fixed flex items-center justify-between";
+      successItem.innerHTML = `<span>Acceso listo en: <b>https://${state.slug}.restoos.app</b></span> <a href="#" class="underline font-bold">Ir a Consola del Tenant &rarr;</a>`;
+      logs.appendChild(successItem);
+    }, 4500);
+  }
+
+  // Initialize on load
+  document.addEventListener('DOMContentLoaded', () => {
+    updatePreview();
+  });
+</script></main></div></body></html>

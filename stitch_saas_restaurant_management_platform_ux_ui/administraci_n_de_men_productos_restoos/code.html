@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {"darkMode":"class","theme":{"extend":{"colors":{"primary-container":"#10b981","error":"#ba1a1a","primary-fixed-dim":"#4edea3","outline-variant":"#bbcabf","secondary-fixed-dim":"#ffb95f","surface":"#f8f9ff","secondary-container":"#fea619","on-tertiary-container":"#682100","primary":"#006c49","on-surface-variant":"#3c4a42","on-error-container":"#93000a","on-secondary-fixed-variant":"#653e00","on-tertiary":"#ffffff","primary-fixed":"#6ffbbe","on-tertiary-fixed":"#370e00","surface-container-highest":"#d3e4fe","tertiary-fixed":"#ffdbce","inverse-primary":"#4edea3","surface-container-low":"#eff4ff","surface-container":"#e5eeff","inverse-on-surface":"#eaf1ff","on-error":"#ffffff","background":"#f8f9ff","surface-container-high":"#dce9ff","tertiary":"#a73a00","surface-variant":"#d3e4fe","tertiary-container":"#ff7d47","surface-dim":"#cbdbf5","on-secondary":"#ffffff","on-surface":"#0b1c30","on-primary-fixed":"#002113","secondary-fixed":"#ffddb8","on-secondary-container":"#684000","outline":"#6c7a71","on-secondary-fixed":"#2a1700","inverse-surface":"#213145","on-primary-fixed-variant":"#005236","surface-tint":"#006c49","error-container":"#ffdad6","on-primary-container":"#00422b","tertiary-fixed-dim":"#ffb599","on-primary":"#ffffff","on-tertiary-fixed-variant":"#7f2b00","on-background":"#0b1c30","surface-bright":"#f8f9ff","surface-container-lowest":"#ffffff","secondary":"#855300"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"gutter-dense":"0.5rem","space-md":"0.75rem","margin-mobile":"0.75rem","space-xl":"1.5rem","space-sm":"0.5rem","space-xs":"0.25rem","space-lg":"1rem","gutter":"1rem","margin":"1.5rem"},"fontFamily":{"label-md":["Inter"],"headline-xl-mobile":["Inter"],"body-sm":["Inter"],"headline-xl":["Inter"],"headline-sm":["Inter"],"label-lg":["Inter"],"body-lg":["Inter"],"label-sm":["Inter"],"headline-md":["Inter"],"body-md":["Inter"],"currency-display":["Inter"],"headline-lg":["Inter"]},"fontSize":{"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"600"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"currency-display":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 flex items-center px-6 gap-3 shrink-0"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[22px]">restaurant</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-none tracking-tight">RestoOS</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Panel del restaurante</span></div></div><nav class="px-3 py-4 flex flex-col gap-6" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Operaciones & Sala</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="dashboard-admin" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-md text-body-md">Dashboard Admin</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="punto-de-venta-pos" href="#"><span class="material-symbols-outlined text-[18px]">point_of_sale</span><span class="font-body-md text-body-md">Punto de Venta POS</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="mesas-y-salon" href="#"><span class="material-symbols-outlined text-[18px]">table_restaurant</span><span class="font-body-md text-body-md">Mesas y Salón</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="editor-visual-de-salon" href="#"><span class="material-symbols-outlined text-[18px]">floor</span><span class="font-body-md text-body-md">Editor Visual de Salón</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="reservas-lista-de-espera" href="#"><span class="material-symbols-outlined text-[18px]">event_seat</span><span class="font-body-md text-body-md">Reservas & Espera</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="delivery-para-llevar" href="#"><span class="material-symbols-outlined text-[18px]">two_wheeler</span><span class="font-body-md text-body-md">Delivery & Para Llevar</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="cocina-kds" href="#"><span class="material-symbols-outlined text-[18px]">skillet</span><span class="font-body-md text-body-md">Cocina KDS</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Gestión Culinaria</span><a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-bold rounded-lg" data-path="administracion-de-menu" href="#"><span class="material-symbols-outlined text-[18px]">menu_book</span><span class="font-body-md text-body-md">Administración de Menú</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="inventario" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span class="font-body-md text-body-md">Inventario</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="recetas-y-escandallos" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-body-md text-body-md">Recetas y Escandallos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="compras-y-proveedores" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span class="font-body-md text-body-md">Compras y Proveedores</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Clientes & Fidelización</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="clientes-crm-lealtad" href="#"><span class="material-symbols-outlined text-[18px]">loyalty</span><span class="font-body-md text-body-md">Clientes CRM & Lealtad</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="notificaciones-alertas" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="font-body-md text-body-md">Notificaciones & Alertas</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Finanzas & Config</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="reportes-financieros" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-body-md text-body-md">Reportes Financieros</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="gastos" href="#"><span class="material-symbols-outlined text-[18px]">receipt</span><span class="font-body-md text-body-md">Gastos Operativos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="apertura-de-caja" href="#"><span class="material-symbols-outlined text-[18px]">lock_open</span><span class="font-body-md text-body-md">Apertura de Caja</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="cierre-de-caja" href="#"><span class="material-symbols-outlined text-[18px]">lock_clock</span><span class="font-body-md text-body-md">Cierre de Caja</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="autorizaciones" href="#"><span class="material-symbols-outlined text-[18px]">verified_user</span><span class="font-body-md text-body-md">Autorizaciones</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="impresoras" href="#"><span class="material-symbols-outlined text-[18px]">print</span><span class="font-body-md text-body-md">Impresoras</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="usuarios-y-roles" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span class="font-body-md text-body-md">Usuarios y Roles</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="auditoria" href="#"><span class="material-symbols-outlined text-[18px]">history</span><span class="font-body-md text-body-md">Auditoría</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="configuracion" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-md">Configuración General</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="mi-suscripcion" href="#"><span class="material-symbols-outlined text-[18px]">workspace_premium</span><span class="font-body-md text-body-md">Mi Suscripción</span></a></div></nav></div><div class="p-4 bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">SaaS Sincronizado</span></div><span class="font-label-sm text-label-sm text-outline">Diseño v0.1</span></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-primary text-[18px]">store</span>
+<span class="font-label-md text-label-md text-on-surface">Calacoto / Central</span>
+<span class="material-symbols-outlined text-outline text-[16px]">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed">
+<span class="material-symbols-outlined text-[14px]">lock_open</span>
+<span class="font-label-sm text-label-sm">Caja Abierta (Turno AM)</span>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full">
+</span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="font-label-md text-label-md text-on-surface leading-tight">Alejandro Ramos</span>
+<span class="font-body-sm text-body-sm text-outline leading-tight">Administrador General</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header><main class="w-full pt-16 bg-background flex-1 px-space-xl py-space-xl"><div class="flex flex-col w-full gap-space-lg">
+<!-- Encabezado & Migas de Pan -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-outline font-label-md text-label-md">
+<span>Gestión Culinaria & Carta</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Menú & Productos</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">Administración de Menú & Productos</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">Gestiona categorías, platillos, variantes de cocción, modificadores y precios diferenciados por canal en tiempo real.</p>
+</div>
+<!-- Botones de Acción Global -->
+<div class="flex items-center flex-wrap gap-space-sm self-start md:self-auto">
+<button class="h-10 px-space-md bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-lg text-label-lg rounded-lg shadow-sm flex items-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-[18px] text-outline">category</span>
+<span>+ Nueva Categoría</span>
+</button>
+<button class="h-10 px-space-md bg-surface-container-lowest hover:bg-surface-container-low text-on-surface font-label-lg text-label-lg rounded-lg shadow-sm flex items-center gap-space-xs transition-colors">
+<span class="material-symbols-outlined text-[18px] text-outline">swap_vert</span>
+<span>Importar / Exportar</span>
+</button>
+<button class="h-10 px-space-lg bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-label-lg text-label-lg rounded-lg shadow-sm flex items-center gap-space-xs transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>+ Nuevo Platillo / Producto</span>
+</button>
+</div>
+</div>
+<!-- Métricas KPI Rápidas -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Productos Activos</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">restaurant</span>
+</div>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">148 items</span>
+<span class="font-label-sm text-label-sm text-primary flex items-center font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +6 este mes
+        </span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full mt-space-md overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Categorías Activas</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">folder_special</span>
+</div>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">12 categorías</span>
+<span class="font-label-sm text-label-sm text-outline">100% publicadas</span>
+</div>
+<div class="flex items-center gap-space-xs mt-space-md text-outline font-label-sm text-label-sm">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>Menú Almuerzo & Cena sincronizado</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Recetas Vinculadas</span>
+<div class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">receipt_long</span>
+</div>
+</div>
+<div class="mt-space-md flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">92%</span>
+<span class="font-body-sm text-body-sm text-outline">(136/148 platillos)</span>
+</div>
+<div class="w-full bg-surface-container-low h-1.5 rounded-full mt-space-md overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 92%;"></div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Canales Conectados</span>
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+</div>
+<div class="mt-space-xs flex flex-wrap gap-1">
+<span class="px-space-xs py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface">Salón</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface">QR Mesa</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container font-label-sm text-label-sm text-on-surface">Delivery Propio</span>
+<span class="px-space-xs py-0.5 rounded bg-secondary-container/20 font-label-sm text-label-sm text-secondary font-bold">Canal externo A (futuro)</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline mt-space-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-primary">cloud_done</span> Precios sincronizados
+      </span>
+</div>
+</div>
+<!-- Barra de Filtros, Categorías Rápidas & Búsqueda -->
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Buscador -->
+<div class="relative flex-1 max-w-lg">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full bg-surface-container-low rounded-lg pl-9 pr-12 py-2 font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Buscar producto, código SKU o ingrediente... (Presiona '/' para buscar)" type="text"/>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-surface-container font-label-sm text-[10px] text-outline">⌘K</span>
+</div>
+<!-- Selectores de Filtro -->
+<div class="flex items-center flex-wrap gap-space-sm">
+<div class="flex items-center gap-1 bg-surface-container-low px-space-sm py-1.5 rounded-lg text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">toggle_on</span>
+<span class="text-outline">Estado:</span>
+<select class="bg-transparent font-bold focus:outline-none cursor-pointer">
+<option>Todos los Estados</option>
+<option selected="">Activos (148)</option>
+<option>Agotados / Pausa (4)</option>
+<option>En Borrador (2)</option>
+</select>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-space-sm py-1.5 rounded-lg text-on-surface font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">hub</span>
+<span class="text-outline">Canal:</span>
+<select class="bg-transparent font-bold focus:outline-none cursor-pointer">
+<option>Todos los Canales</option>
+<option>Solo Salón</option>
+<option>Solo Delivery</option>
+</select>
+</div>
+<button class="p-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface flex items-center justify-center transition-colors" title="Limpiar Filtros">
+<span class="material-symbols-outlined text-[18px]">filter_alt_off</span>
+</button>
+</div>
+</div>
+<!-- Chips Horizontales de Categoría -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 scrollbar-none">
+<button class="px-space-md py-1 rounded-full font-label-md text-label-md whitespace-nowrap bg-on-surface text-surface font-bold">Todas (148)</button>
+<button class="px-space-md py-1 rounded-full font-label-md text-label-md whitespace-nowrap bg-surface-container-low hover:bg-surface-container text-on-surface-variant transition-colors">Entradas & Tapas (18)</button>
+<button class="px-space-md py-1 rounded-full font-label-md text-label-md whitespace-nowrap bg-primary-container text-on-primary-container font-bold shadow-sm">Carnes & Cortes (24)</button>
+<button class="px-space-md py-1 rounded-full font-label-md text-label-md whitespace-nowrap bg-surface-container-low hover:bg-surface-container text-on-surface-variant transition-colors">Pastas Frescas (16)</button>
+<button class="px-space-md py-1 rounded-full font-label-md text-label-md whitespace-nowrap bg-surface-container-low hover:bg-surface-container text-on-surface-variant transition-colors">Pescados & Mariscos (12)</button>
+<button class="px-space-md py-1 rounded-full font-label-md text-label-md whitespace-nowrap bg-surface-container-low hover:bg-surface-container text-on-surface-variant transition-colors">Postres de Autor (14)</button>
+<button class="px-space-md py-1 rounded-full font-label-md text-label-md whitespace-nowrap bg-surface-container-low hover:bg-surface-container text-on-surface-variant transition-colors">Coctelería de Autor (28)</button>
+<button class="px-space-md py-1 rounded-full font-label-md text-label-md whitespace-nowrap bg-surface-container-low hover:bg-surface-container text-on-surface-variant transition-colors">Cava de Vinos (36)</button>
+</div>
+</div>
+<!-- Layout en Dos Columnas: Catálogo Principal & Panel de Modificadores / Precios -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Columna Izquierda: Listado de Productos (7 columnas de 12) -->
+<div class="xl:col-span-7 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-space-md bg-surface-container-low/50 flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-sm text-headline-sm text-on-surface">Platillos en Categoría: Carnes & Cortes</span>
+<span class="px-space-xs py-0.5 rounded bg-primary-container/20 text-on-primary-container font-label-sm text-label-sm font-bold">24 Items</span>
+</div>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">sort</span> Ordenar: <span class="font-bold text-on-surface">Relevancia</span>
+</div>
+</div>
+<!-- Tabla de Productos -->
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-space-md">Producto</th>
+<th class="py-2.5 px-space-sm">Precios</th>
+<th class="py-2.5 px-space-sm">Food Cost</th>
+<th class="py-2.5 px-space-sm">Disponibilidad</th>
+<th class="py-2.5 px-space-sm text-center">Estado</th>
+<th class="py-2.5 px-space-md text-right">Acción</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y-0">
+<!-- Fila 1: Bife de Chorizo Angus (Seleccionado activamente) -->
+<tr class="bg-primary/5 hover:bg-primary/10 transition-colors cursor-pointer group">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden flex-shrink-0 shadow-sm relative">
+<img class="w-full h-full object-cover" data-alt="Exquisite grilled Angus strip loin steak 400 grams cooked medium rare on a cast iron presentation board with fresh rosemary sprig and coarse sea salt in warm culinary lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQzPDwiFZaXp7g6dNGdBYcpOYpQdOiZEow1o1F05F4TmC3ixom-LKV5pGRhgn9EOFWiW8cPBus1D_CWFLN0egCMUdJ8Zos1C1dTR20wBEEGHrL6DGfL4F_3HulAFEjxQgXw8B0MICzAzyBXlJZ5iFPZeo_KoVrOjBcPbF9-qfeCxRry46vEYVNj7qP3WQieHzwf3XuK3qhyMkg8B_h6bL-CBenjqG9hdl7ahS-gCM"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 rounded-tl bg-primary-container" title="Seleccionado"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-bold text-on-surface group-hover:text-primary transition-colors truncate">Bife de Chorizo Angus 400g</span>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>SKU: CRT-089</span>
+<span>•</span>
+<span class="text-on-surface-variant">Cocina Caliente</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col">
+<span class="font-currency-display text-currency-display font-bold text-on-surface">Bs 145.00</span>
+<span class="font-label-sm text-label-sm text-outline">Delivery: Bs 160.00</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col items-start">
+<span class="font-body-sm text-body-sm font-bold text-on-surface">Bs 48.20</span>
+<span class="px-space-xs py-0.5 rounded bg-primary-container/20 text-on-primary-container font-label-sm text-[10px] font-bold">33% FC</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">18 porciones</span>
+<span class="font-label-sm text-[10px] text-outline">Stock porción crítico</span>
+</div>
+</td>
+<td class="py-3 px-space-sm text-center">
+<!-- Toggle Switch Activo -->
+<div class="inline-flex items-center cursor-pointer">
+<div class="w-9 h-5 bg-primary-container rounded-full relative p-0.5 transition-colors">
+<div class="w-4 h-4 bg-surface-container-lowest rounded-full shadow-sm ml-auto"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg bg-surface-container text-primary hover:bg-primary hover:text-on-primary transition-colors" title="Editar Modificadores">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface transition-colors" title="Más opciones">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Fila 2: Risotto de Hongos Silvestres -->
+<tr class="hover:bg-surface-container-low/70 transition-colors cursor-pointer group">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Creamy wild forest mushroom risotto served in an artisanal ceramic bowl topped with shaved parmesan cheese and microgreens under moody restaurant spotlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3pvV82rXiyUnPVuEPLr3z3LWAVwaY4501qDpJcZ6YP86-i_G4gyETkv5YEmtpv2wdJ45xumLE5KJ4Y8boz-BTF9fuu9Q4A8eSvk922jZXZE2sqhTAw7A410xE--rsku-ijnA7R2zfnOKnQJC-KRr2FzcAIzFtMU7JeGvQu6xHmNniR0LsF8WxTtZUGCf9In4V7Mtf2re9iNriYOa-11eeHynJCTtR3GsCagiSKuA"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-bold text-on-surface group-hover:text-primary transition-colors truncate">Risotto de Hongos Silvestres</span>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>SKU: PST-034</span>
+<span>•</span>
+<span class="text-on-surface-variant">Pastas & Risottos</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col">
+<span class="font-currency-display text-currency-display font-bold text-on-surface">Bs 95.00</span>
+<span class="font-label-sm text-label-sm text-outline">Delivery: Bs 105.00</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col items-start">
+<span class="font-body-sm text-body-sm font-bold text-on-surface">Bs 24.70</span>
+<span class="px-space-xs py-0.5 rounded bg-primary-container/20 text-on-primary-container font-label-sm text-[10px] font-bold">26% FC</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Disponible</span>
+<span class="font-label-sm text-[10px] text-outline">42 porciones</span>
+</div>
+</td>
+<td class="py-3 px-space-sm text-center">
+<div class="inline-flex items-center cursor-pointer">
+<div class="w-9 h-5 bg-primary-container rounded-full relative p-0.5 transition-colors">
+<div class="w-4 h-4 bg-surface-container-lowest rounded-full shadow-sm ml-auto"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-outline hover:bg-surface-container hover:text-on-surface transition-colors" title="Editar Modificadores">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Fila 3: Salmón a la Parrilla en Reducción de Maracuyá -->
+<tr class="hover:bg-surface-container-low/70 transition-colors cursor-pointer group">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Grilled Norwegian salmon fillet drizzled with a rich golden passionfruit reduction sauce garnished with charred asparagus spears on a slate plate" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe4-lIVnxaCcKtbO_uwGJA11ZYjWfvgIrh9hCXndfs_am0MY0bHv-hIddYf5R_mdr_oDorAgTaQagNH46Y0bs1mijG33WFA5lo6bDgz45pViRy9OHvtf5CxlvBWMxuFRB1qxOwT1OxeV-HXvNHa83eVLtVDPGOOSfQoEFI7bWpqC_AhnliEoT_P7lVNsuEo-iq86JBpGVhTPAViFFLyYW-vTKA_zUV7Kdl3-NNWlk"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-bold text-on-surface group-hover:text-primary transition-colors truncate">Salmón a la Parrilla Maracuyá</span>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>SKU: PSC-112</span>
+<span>•</span>
+<span class="text-on-surface-variant">Parrilla Mar</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col">
+<span class="font-currency-display text-currency-display font-bold text-on-surface">Bs 130.00</span>
+<span class="font-label-sm text-label-sm text-outline">Delivery: Bs 145.00</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col items-start">
+<span class="font-body-sm text-body-sm font-bold text-on-surface">Bs 52.00</span>
+<span class="px-space-xs py-0.5 rounded bg-secondary-container/20 text-on-secondary-container font-label-sm text-[10px] font-bold">40% FC</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary font-bold">Agotado Temporal</span>
+<span class="font-label-sm text-[10px] text-tertiary">Sin salmón fresco</span>
+</div>
+</td>
+<td class="py-3 px-space-sm text-center">
+<!-- Toggle Switch Inactivo / Pausado -->
+<div class="inline-flex items-center cursor-pointer">
+<div class="w-9 h-5 bg-outline-variant rounded-full relative p-0.5 transition-colors">
+<div class="w-4 h-4 bg-surface-container-lowest rounded-full shadow-sm"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-outline hover:bg-surface-container hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Fila 4: Gin Tonic Botánico Premium -->
+<tr class="hover:bg-surface-container-low/70 transition-colors cursor-pointer group">
+<td class="py-3 px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-lg bg-surface-container overflow-hidden flex-shrink-0 shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Crystal balloon glass with premium botanical gin and tonic large clear ice cubes dehydrated grapefruit wheel juniper berries and rosemary in elegant bar lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-c27FHUmXiOlKoVt5P_KL3RWuzlkvSdgOqjllSPC2PiNeB_RrJXCd9jgfp8AituaL6Xt4-HsxxGtiD-TTAd2XbwhwHdT_PcicednC6L28QyRwQREoFRVDDsX1IEi2Oe1-YyxmKq3crZ7z4pW3UNjW0N6pkgGoAxjjBVDTRI8j6xdxPbsjCaKGesznG-J9CsG6mnFLeKU7OERRO-pNrB_LKBdt1v1cn11kUn6WenM"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg font-bold text-on-surface group-hover:text-primary transition-colors truncate">Gin Tonic Botánico Premium</span>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>SKU: BAR-019</span>
+<span>•</span>
+<span class="text-on-surface-variant">Bar & Coctelería</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col">
+<span class="font-currency-display text-currency-display font-bold text-on-surface">Bs 55.00</span>
+<span class="font-label-sm text-label-sm text-outline">Salón Exclusivo</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col items-start">
+<span class="font-body-sm text-body-sm font-bold text-on-surface">Bs 11.50</span>
+<span class="px-space-xs py-0.5 rounded bg-primary-container/20 text-on-primary-container font-label-sm text-[10px] font-bold">21% FC</span>
+</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface font-bold">Disponible</span>
+<span class="font-label-sm text-[10px] text-outline">Botellas: 14</span>
+</div>
+</td>
+<td class="py-3 px-space-sm text-center">
+<div class="inline-flex items-center cursor-pointer">
+<div class="w-9 h-5 bg-primary-container rounded-full relative p-0.5 transition-colors">
+<div class="w-4 h-4 bg-surface-container-lowest rounded-full shadow-sm ml-auto"></div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-outline hover:bg-surface-container hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+<button class="p-1.5 rounded-lg text-outline hover:text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Paginador y conteo de filas -->
+<div class="p-space-sm px-space-md bg-surface-container-low/40 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+<span>Mostrando 1 a 4 de 24 platillos</span>
+<div class="flex items-center gap-space-xs">
+<button class="p-1 rounded bg-surface-container-lowest hover:bg-surface-container text-outline transition-colors disabled:opacity-40" disabled="">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<span class="px-2 py-0.5 font-bold text-on-surface">1</span>
+<button class="p-1 rounded bg-surface-container-lowest hover:bg-surface-container text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Notificación rápida de ingeniería de menú -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 text-on-primary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">insights</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md font-bold text-on-surface">Sugerencia de Rentabilidad (Stars & Plowhorses)</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">El 'Bife de Chorizo Angus' tiene una contribución bruta alta pero el Food Cost subió 2.4% por alza del proveedor Frigorífico del Sur.</p>
+</div>
+<button class="ml-auto px-space-md py-1.5 bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm rounded-lg whitespace-nowrap shadow-sm">
+          Ajustar Receta
+        </button>
+</div>
+</div>
+<!-- Columna Derecha: Panel de Configuración Detallada (Modificadores & Precios Canales) (5 columnas de 12) -->
+<div class="xl:col-span-5 flex flex-col gap-space-md">
+<!-- Drawer de Detalle del Producto Seleccionado -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg flex flex-col gap-space-lg">
+<!-- Cabecera del Panel de Edición -->
+<div class="flex items-start justify-between pb-space-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-lg bg-surface-container overflow-hidden shadow-sm flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Top down overhead appetizing macro shot of juicy grilled Angus steak with garlic butter melting over seasoned meat crust" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9-OiH1uaxulPnkBszb0BCqzCQNtTuKsIjhuXxtfVlpl9xhcrzTUXcSN2ukb5XfCxK0_UT35JJcQQaUObLT4eZsA39cscX6zZg2Sq3FB2EdN0FhZY2jzsMvn1aag8_Ni2IrO34wH2xh9n56TmFfF4OSD9bnr6FuaA3gVNPx-r-8zjrmj4yFwr4WvgCovOoJsA3gfC6BhtsN-yXxOJAExc0tGM3AqQM3_iBDn1qO5I"/>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-primary-container/20 text-on-primary-container font-label-sm text-[10px] font-bold uppercase">Edición Activa</span>
+<span class="font-label-sm text-label-sm text-outline">SKU: CRT-089</span>
+</div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Bife de Chorizo Angus 400g</h2>
+<span class="font-body-sm text-body-sm text-outline">Carnes & Cortes • Impresora: Cocina 1 (Parrilla)</span>
+</div>
+</div>
+<button class="p-1 rounded-lg text-outline hover:text-on-surface" title="Cerrar panel">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Pestañas de Gestión del Platillo -->
+<div class="flex items-center gap-space-sm bg-surface-container-low p-1 rounded-lg">
+<button class="flex-1 py-1.5 rounded-md bg-surface-container-lowest text-on-surface font-label-md text-label-md font-bold shadow-sm text-center">Modificadores & Opciones</button>
+<button class="flex-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-label-md text-label-md text-center transition-colors">Precios por Canal</button>
+<button class="flex-1 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-label-md text-label-md text-center transition-colors">Escandallo</button>
+</div>
+<!-- Sección: Grupos de Modificadores -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">Grupos de Modificadores</span>
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-on-surface font-label-sm text-[11px] font-bold">3 grupos</span>
+</div>
+<button class="text-primary hover:text-primary/80 font-label-sm text-label-sm font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[16px]">add</span> Añadir Grupo
+            </button>
+</div>
+<!-- Grupo 1: Término de Cocción (Obligatorio) -->
+<div class="bg-surface-container-low/60 rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[18px]">drag_indicator</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Término de Cocción</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-secondary-container/20 text-on-secondary-container font-label-sm text-[10px] font-bold uppercase">Obligatorio</span>
+<span class="font-label-sm text-label-sm text-outline">Mín: 1 / Máx: 1</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-space-xs pt-space-xs">
+<div class="bg-surface-container-lowest p-2 rounded-lg flex flex-col items-center justify-center text-center shadow-sm">
+<span class="font-label-md text-label-md font-bold text-on-surface">Jugoso (Bleu)</span>
+<span class="font-label-sm text-[11px] text-outline">Sin cargo</span>
+</div>
+<div class="bg-primary/10 p-2 rounded-lg flex flex-col items-center justify-center text-center shadow-sm">
+<span class="font-label-md text-label-md font-bold text-primary">A punto (Medium)</span>
+<span class="font-label-sm text-[11px] text-primary">Estándar</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg flex flex-col items-center justify-center text-center shadow-sm">
+<span class="font-label-md text-label-md font-bold text-on-surface">Bien Cocido</span>
+<span class="font-label-sm text-[11px] text-outline">+5 min horno</span>
+</div>
+</div>
+</div>
+<!-- Grupo 2: Guarnición Incluida (Obligatorio con suplemento) -->
+<div class="bg-surface-container-low/60 rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[18px]">drag_indicator</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Guarnición Incluida</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-secondary-container/20 text-on-secondary-container font-label-sm text-[10px] font-bold uppercase">Obligatorio</span>
+<span class="font-label-sm text-label-sm text-outline">Seleccionar: 1</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<div class="bg-surface-container-lowest p-2 rounded-lg flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface font-bold">Papas rústicas al romero</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Incluido</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">radio_button_unchecked</span>
+<span class="font-body-sm text-body-sm text-on-surface">Ensalada fresca de rúcula y parmesano</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Incluido</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[16px] text-outline">radio_button_unchecked</span>
+<span class="font-body-sm text-body-sm text-on-surface">Puré de papas trufado</span>
+</div>
+<span class="font-label-md text-label-md font-bold text-primary">+ Bs 15.00</span>
+</div>
+</div>
+</div>
+<!-- Grupo 3: Salsas Extra (Opcional) -->
+<div class="bg-surface-container-low/60 rounded-xl p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-outline text-[18px]">drag_indicator</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">Salsas & Extras</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded bg-surface-container text-outline font-label-sm text-[10px] font-bold uppercase">Opcional</span>
+<span class="font-label-sm text-label-sm text-outline">Máx: 3</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 pt-space-xs">
+<div class="bg-surface-container-lowest p-2 rounded-lg flex items-center justify-between shadow-sm">
+<span class="font-body-sm text-body-sm text-on-surface">Chimichurri ahumado de la casa</span>
+<span class="font-label-md text-label-md font-bold text-primary">+ Bs 10.00</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg flex items-center justify-between shadow-sm">
+<span class="font-body-sm text-body-sm text-on-surface">Reducción de Malbec & hongos</span>
+<span class="font-label-md text-label-md font-bold text-primary">+ Bs 12.00</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg flex items-center justify-between shadow-sm">
+<span class="font-body-sm text-body-sm text-on-surface">Crema de pimienta verde al coñac</span>
+<span class="font-label-md text-label-md font-bold text-primary">+ Bs 10.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Sección: Matriz de Precios Dinámicos por Canal de Venta -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface">Precios Dinámicos por Canal</span>
+<span class="material-symbols-outlined text-[16px] text-outline" title="Ajuste de margen y empaquetado automático">info</span>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold">Auto-sincronizado</span>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-sm overflow-hidden">
+<table class="w-full text-left">
+<thead>
+<tr class="text-outline font-label-sm text-[11px] uppercase">
+<th class="py-1.5 px-space-sm">Canal</th>
+<th class="py-1.5 px-space-sm">Regla de Ajuste</th>
+<th class="py-1.5 px-space-sm text-right">Precio Final</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y-0">
+<tr class="bg-surface-container-lowest">
+<td class="py-2 px-space-sm font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">storefront</span>
+<span>Salón & Mesas (Base)</span>
+</td>
+<td class="py-2 px-space-sm text-outline font-label-sm text-label-sm">Precio Carta Base</td>
+<td class="py-2 px-space-sm text-right font-currency-display text-currency-display font-bold text-on-surface">Bs 145.00</td>
+</tr>
+<tr class="bg-surface-container-lowest">
+<td class="py-2 px-space-sm font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">takeout_dining</span>
+<span>Para Llevar / Takeaway</span>
+</td>
+<td class="py-2 px-space-sm text-primary font-label-sm text-label-sm">-5% Descuento Directo</td>
+<td class="py-2 px-space-sm text-right font-currency-display text-currency-display font-bold text-primary">Bs 137.75</td>
+</tr>
+<tr class="bg-surface-container-lowest">
+<td class="py-2 px-space-sm font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">moped</span>
+<span>Delivery Propio RestoOS</span>
+</td>
+<td class="py-2 px-space-sm text-outline font-label-sm text-label-sm">+ Bs 15.00 Empaque térmico</td>
+<td class="py-2 px-space-sm text-right font-currency-display text-currency-display font-bold text-on-surface">Bs 160.00</td>
+</tr>
+<tr class="bg-surface-container-lowest">
+<td class="py-2 px-space-sm font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-error">delivery_dining</span>
+<span>Canal externo (futuro)</span>
+</td>
+<td class="py-2 px-space-sm text-outline font-label-sm text-label-sm">+18% Offset de Comisión</td>
+<td class="py-2 px-space-sm text-right font-currency-display text-currency-display font-bold text-on-surface">Bs 171.10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Botones de Acción del Panel -->
+<div class="flex items-center justify-between pt-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low hover:bg-error-container hover:text-on-error-container text-outline font-label-md text-label-md flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[18px]">archive</span>
+<span>Archivar Platillo</span>
+</button>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md">
+              Descartar
+            </button>
+<button class="px-space-lg py-2 rounded-lg bg-primary-container hover:bg-primary-container/90 text-on-primary-container font-label-md text-label-md font-bold shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Guardar Cambios</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>

@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-highest":"#d3e4fe","on-tertiary":"#ffffff","surface":"#f8f9ff","secondary-fixed":"#ffddb8","surface-bright":"#f8f9ff","tertiary-fixed-dim":"#ffb599","inverse-surface":"#213145","surface-container":"#e5eeff","tertiary":"#a73a00","on-surface":"#0b1c30","surface-container-low":"#eff4ff","on-tertiary-fixed-variant":"#7f2b00","surface-container-lowest":"#ffffff","on-background":"#0b1c30","surface-container-high":"#dce9ff","on-surface-variant":"#3c4a42","error":"#ba1a1a","on-secondary-fixed":"#2a1700","outline":"#6c7a71","tertiary-fixed":"#ffdbce","on-secondary-container":"#684000","outline-variant":"#bbcabf","background":"#f8f9ff","on-error":"#ffffff","inverse-primary":"#4edea3","primary-container":"#10b981","on-primary-container":"#00422b","primary-fixed-dim":"#4edea3","secondary-fixed-dim":"#ffb95f","inverse-on-surface":"#eaf1ff","on-tertiary-container":"#682100","secondary-container":"#fea619","secondary":"#855300","on-error-container":"#93000a","on-primary":"#ffffff","on-primary-fixed":"#002113","primary":"#006c49","on-tertiary-fixed":"#370e00","on-primary-fixed-variant":"#005236","primary-fixed":"#6ffbbe","surface-tint":"#006c49","on-secondary":"#ffffff","tertiary-container":"#ff7d47","on-secondary-fixed-variant":"#653e00","surface-dim":"#cbdbf5","surface-variant":"#d3e4fe","error-container":"#ffdad6"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin-mobile":"0.75rem","space-xl":"1.5rem","space-md":"0.75rem","margin":"1.5rem","gutter-dense":"0.5rem","gutter":"1rem","space-xs":"0.25rem","space-sm":"0.5rem","space-lg":"1rem"},fontFamily:{"headline-xl":["Inter"],"label-lg":["Inter"],"body-sm":["Inter"],"headline-lg":["Inter"],"label-md":["Inter"],"body-lg":["Inter"],"headline-md":["Inter"],"headline-xl-mobile":["Inter"],"label-sm":["Inter"],"body-md":["Inter"],"headline-sm":["Inter"],"currency-display":["Inter"]},fontSize:{"headline-xl":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"400"}],"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-xl-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","letterSpacing":"0em","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"600"}],"currency-display":["18px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"700"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between overflow-y-auto"><div class="flex flex-col"><div class="h-16 flex items-center px-6 gap-3 shrink-0"><div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[22px]">restaurant</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-none tracking-tight">RestoOS</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Panel del restaurante</span></div></div><nav class="px-3 py-4 flex flex-col gap-6" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Operaciones & Sala</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="dashboard-admin" href="#"><span class="material-symbols-outlined text-[18px]">dashboard</span><span class="font-body-md text-body-md">Dashboard Admin</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="punto-de-venta-pos" href="#"><span class="material-symbols-outlined text-[18px]">point_of_sale</span><span class="font-body-md text-body-md">Punto de Venta POS</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="mesas-y-salon" href="#"><span class="material-symbols-outlined text-[18px]">table_restaurant</span><span class="font-body-md text-body-md">Mesas y Salón</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="editor-visual-de-salon" href="#"><span class="material-symbols-outlined text-[18px]">floor</span><span class="font-body-md text-body-md">Editor Visual de Salón</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="reservas-lista-de-espera" href="#"><span class="material-symbols-outlined text-[18px]">event_seat</span><span class="font-body-md text-body-md">Reservas & Espera</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="delivery-para-llevar" href="#"><span class="material-symbols-outlined text-[18px]">two_wheeler</span><span class="font-body-md text-body-md">Delivery & Para Llevar</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="cocina-kds" href="#"><span class="material-symbols-outlined text-[18px]">skillet</span><span class="font-body-md text-body-md">Cocina KDS</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Gestión Culinaria</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="administracion-de-menu" href="#"><span class="material-symbols-outlined text-[18px]">menu_book</span><span class="font-body-md text-body-md">Administración de Menú</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="inventario" href="#"><span class="material-symbols-outlined text-[18px]">inventory_2</span><span class="font-body-md text-body-md">Inventario</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="recetas-y-escandallos" href="#"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span class="font-body-md text-body-md">Recetas y Escandallos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="compras-y-proveedores" href="#"><span class="material-symbols-outlined text-[18px]">local_shipping</span><span class="font-body-md text-body-md">Compras y Proveedores</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Clientes & Fidelización</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="clientes-crm-lealtad" href="#"><span class="material-symbols-outlined text-[18px]">loyalty</span><span class="font-body-md text-body-md">Clientes CRM & Lealtad</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="notificaciones-alertas" href="#"><span class="material-symbols-outlined text-[18px]">campaign</span><span class="font-body-md text-body-md">Notificaciones & Alertas</span></a></div><div class="flex flex-col gap-1"><span class="px-3 font-label-sm text-label-sm uppercase tracking-wider text-outline">Finanzas & Config</span><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="reportes-financieros" href="#"><span class="material-symbols-outlined text-[18px]">monitoring</span><span class="font-body-md text-body-md">Reportes Financieros</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="gastos" href="#"><span class="material-symbols-outlined text-[18px]">receipt</span><span class="font-body-md text-body-md">Gastos Operativos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="apertura-de-caja" href="#"><span class="material-symbols-outlined text-[18px]">lock_open</span><span class="font-body-md text-body-md">Apertura de Caja</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="cierre-de-caja" href="#"><span class="material-symbols-outlined text-[18px]">lock_clock</span><span class="font-body-md text-body-md">Cierre de Caja</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="autorizaciones" href="#"><span class="material-symbols-outlined text-[18px]">verified_user</span><span class="font-body-md text-body-md">Autorizaciones</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="impresoras" href="#"><span class="material-symbols-outlined text-[18px]">print</span><span class="font-body-md text-body-md">Impresoras</span></a><a aria-current="page" class="flex items-center gap-3 px-3 py-2 bg-primary-container text-on-primary-container font-bold rounded-lg" data-path="usuarios-y-roles" href="#"><span class="material-symbols-outlined text-[18px]">group</span><span class="font-body-md text-body-md">Usuarios y Roles</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="auditoria" href="#"><span class="material-symbols-outlined text-[18px]">history</span><span class="font-body-md text-body-md">Auditoría</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="configuracion" href="#"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-md">Configuración General</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface" data-path="mi-suscripcion" href="#"><span class="material-symbols-outlined text-[18px]">workspace_premium</span><span class="font-body-md text-body-md">Mi Suscripción</span></a></div></nav></div><div class="p-4 bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant">SaaS Sincronizado</span></div><span class="font-label-sm text-label-sm text-outline">Diseño v0.1</span></div></aside><div class="pl-72 flex flex-col min-h-screen"><header class="fixed top-0 left-72 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container">
+<span class="material-symbols-outlined text-primary text-[18px]">store</span>
+<span class="font-label-md text-label-md text-on-surface">Calacoto / Central</span>
+<span class="material-symbols-outlined text-outline text-[16px]">expand_more</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed">
+<span class="material-symbols-outlined text-[14px]">lock_open</span>
+<span class="font-label-sm text-label-sm">Caja Abierta (Turno AM)</span>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<button class="w-9 h-9 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface flex items-center justify-center transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full">
+</span>
+</button>
+<div class="flex items-center gap-3 pl-2">
+<div class="flex flex-col text-right">
+<span class="font-label-md text-label-md text-on-surface leading-tight">Alejandro Ramos</span>
+<span class="font-body-sm text-body-sm text-outline leading-tight">Administrador General</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-4rem)] px-space-xl py-space-xl"><div class="flex flex-col w-full gap-space-xl">
+<!-- Encabezado -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs min-w-0">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
+<span>Configuración</span>
+<span class="text-outline">•</span>
+<span class="text-primary">Usuarios &amp; Roles (RBAC)</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-on-surface tracking-tight">
+        Gestión de Usuarios &amp; Control de Acceso (RBAC)
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">
+        Administración de personal, credenciales POS/PIN y matriz de permisos granulares por rol.
+      </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-surface-container-lowest text-on-surface font-label-lg text-label-lg shadow-sm hover:bg-surface-container-low transition-colors" id="btn-export-audit" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">download</span>
+<span>Exportar Auditoría</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary-container font-label-lg text-label-lg shadow-sm hover:bg-primary hover:text-on-primary transition-colors" id="btn-invite-user" type="button">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>+ Invitar Usuario</span>
+</button>
+</div>
+</div>
+<!-- Fila superior de 4 KPIs compactos -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-lg">
+<!-- KPI 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md hover:shadow-md transition-shadow">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Usuarios Activos</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">28</span>
+<span class="font-body-sm text-body-sm text-primary font-semibold">en 4 sucursales</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-primary-fixed/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md hover:shadow-md transition-shadow">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Roles Configurados</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">5 roles</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Admin, Cajero, Mesero, Chef KDS, Almacén</span>
+</div>
+<div class="w-11 h-11 rounded-xl bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface text-[22px]">shield_person</span>
+</div>
+</div>
+<!-- KPI 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md hover:shadow-md transition-shadow">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Sesiones POS / KDS Hoy</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface">14 terminales</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary font-semibold">autenticadas con PIN</span>
+</div>
+<div class="w-11 h-11 rounded-xl bg-secondary-fixed/60 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[22px]">point_of_sale</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center justify-between gap-space-md hover:shadow-md transition-shadow">
+<div class="flex flex-col gap-1 min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Alertas de Seguridad</span>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-primary">0</span>
+<span class="font-body-sm text-body-sm text-on-primary-container bg-primary-fixed/50 px-space-xs py-0.5 rounded font-semibold">2FA activo en Admins</span>
+</div>
+</div>
+<div class="w-11 h-11 rounded-xl bg-primary-fixed/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+</div>
+</div>
+<!-- Tarjeta principal: Directorio de Personal & Credenciales -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm flex flex-col overflow-hidden">
+<div class="p-space-lg flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-low/50">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">badge</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Directorio de Personal &amp; Credenciales</h2>
+</div>
+<!-- Barra de filtros -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-space-xs bg-surface-container-lowest px-space-md py-space-xs rounded-lg shadow-sm min-w-[240px]">
+<span class="material-symbols-outlined text-outline text-[18px]">search</span>
+<input class="bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none w-full" id="filter-search" placeholder="Buscar por nombre o email..." type="text">
+</div>
+<select class="bg-surface-container-lowest px-space-md py-space-xs rounded-lg shadow-sm font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer" id="filter-role">
+<option value="all">Todos los roles</option>
+<option value="Administrador / Capitán">Administrador / Capitán</option>
+<option value="Cajera POS">Cajera POS</option>
+<option value="Jefe de Cocina (KDS)">Jefe de Cocina (KDS)</option>
+<option value="Mesero Salón">Mesero Salón</option>
+<option value="Encargada Almacén">Encargada Almacén</option>
+</select>
+<select class="bg-surface-container-lowest px-space-md py-space-xs rounded-lg shadow-sm font-label-md text-label-md text-on-surface focus:outline-none cursor-pointer" id="filter-branch">
+<option value="Calacoto / Central">Calacoto / Central</option>
+<option value="all">Todas las sucursales</option>
+</select>
+</div>
+</div>
+<!-- Tabla de alta densidad -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-sm px-space-lg">Colaborador</th>
+<th class="py-space-sm px-space-md">Rol</th>
+<th class="py-space-sm px-space-md">Sucursal Asignada</th>
+<th class="py-space-sm px-space-md">Método Acceso POS</th>
+<th class="py-space-sm px-space-md">Último Acceso</th>
+<th class="py-space-sm px-space-md">Estado</th>
+<th class="py-space-sm px-space-lg text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md" id="staff-table-body">
+<!-- Fila 1 -->
+<tr class="staff-row hover:bg-surface-container-low/60 transition-colors" data-branch="Todas (4)" data-email="alejandro@laterraza.bo" data-name="Alejandro Ramos" data-role="Administrador / Capitán">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md shrink-0">AR</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Alejandro Ramos</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">alejandro@laterraza.bo</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-primary-fixed/60 text-on-primary-fixed-variant font-label-sm text-label-sm">
+                Administrador / Capitán
+              </span>
+</td>
+<td class="py-space-md px-space-md text-on-surface">Todas (4)</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface bg-surface-container-low px-space-sm py-1 rounded">
+<span class="material-symbols-outlined text-[15px] text-primary">fingerprint</span>
+<span>2FA + Huella</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5 text-primary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span>En línea ahora</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="status-badge inline-flex items-center px-space-sm py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-container font-label-sm text-label-sm uppercase">Activo</span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="btn-edit-user p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Editar usuario" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="btn-toggle-status p-1.5 rounded-lg text-error hover:bg-error-container/50 transition-colors" title="Revocar / Suspender" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Fila 2 -->
+<tr class="staff-row bg-surface-container-low/25 hover:bg-surface-container-low/60 transition-colors" data-branch="Calacoto / Central" data-email="mariana.t@laterraza.bo" data-name="Mariana Torrico" data-role="Cajera POS">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-label-md text-label-md shrink-0">MT</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Mariana Torrico</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">mariana.t@laterraza.bo</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed-variant font-label-sm text-label-sm">
+                Cajera POS
+              </span>
+</td>
+<td class="py-space-md px-space-md text-on-surface">Calacoto / Central</td>
+<td class="py-space-md px-space-md"><div class="flex flex-wrap items-center gap-1.5"><div class="inline-flex items-center gap-1 font-label-md text-label-md text-on-surface bg-surface-container-low px-space-sm py-1 rounded"><span class="material-symbols-outlined text-[15px] text-secondary">pin</span><span>PIN POS Activo</span></div><div class="inline-flex items-center gap-1 font-label-md text-label-md text-primary bg-primary-fixed/40 px-space-sm py-1 rounded"><span class="material-symbols-outlined text-[15px] text-primary">fingerprint</span><span>Biometría Vinculada (Huella OK)</span></div></div></td>
+<td class="py-space-md px-space-md text-on-surface-variant font-body-sm text-body-sm">Hoy, 12:05</td>
+<td class="py-space-md px-space-md">
+<span class="status-badge inline-flex items-center px-space-sm py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-container font-label-sm text-label-sm uppercase">Activo</span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="btn-edit-user p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Editar usuario" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="btn-toggle-status p-1.5 rounded-lg text-error hover:bg-error-container/50 transition-colors" title="Revocar / Suspender" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Fila 3 -->
+<tr class="staff-row hover:bg-surface-container-low/60 transition-colors" data-branch="Calacoto / Central" data-email="rodrigo.chef@laterraza.bo" data-name="Chef Rodrigo P." data-role="Jefe de Cocina (KDS)">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-label-md text-label-md shrink-0">RP</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Chef Rodrigo P.</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">rodrigo.chef@laterraza.bo</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm">
+                Jefe de Cocina (KDS)
+              </span>
+</td>
+<td class="py-space-md px-space-md text-on-surface">Calacoto / Central</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface bg-surface-container-low px-space-sm py-1 rounded">
+<span class="material-symbols-outlined text-[15px] text-tertiary">tv</span>
+<span>PIN **** (KDS)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant font-body-sm text-body-sm">Hoy, 11:40</td>
+<td class="py-space-md px-space-md">
+<span class="status-badge inline-flex items-center px-space-sm py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-container font-label-sm text-label-sm uppercase">Activo</span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="btn-edit-user p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Editar usuario" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="btn-toggle-status p-1.5 rounded-lg text-error hover:bg-error-container/50 transition-colors" title="Revocar / Suspender" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Fila 4 -->
+<tr class="staff-row bg-surface-container-low/25 hover:bg-surface-container-low/60 transition-colors" data-branch="Calacoto / Central" data-email="carlos.m@laterraza.bo" data-name="Carlos Mamani" data-role="Mesero Salón">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-surface-container-highest text-on-surface flex items-center justify-center font-label-md text-label-md shrink-0">CM</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Carlos Mamani</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">carlos.m@laterraza.bo</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm">
+                Mesero Salón
+              </span>
+</td>
+<td class="py-space-md px-space-md text-on-surface">Calacoto / Central</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface bg-surface-container-low px-space-sm py-1 rounded">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">smartphone</span>
+<span>PIN **** (App Móvil)</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant font-body-sm text-body-sm">Hoy, 12:15</td>
+<td class="py-space-md px-space-md">
+<span class="status-badge inline-flex items-center px-space-sm py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-container font-label-sm text-label-sm uppercase">Activo</span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="btn-edit-user p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Editar usuario" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="btn-toggle-status p-1.5 rounded-lg text-error hover:bg-error-container/50 transition-colors" title="Revocar / Suspender" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Fila 5 -->
+<tr class="staff-row hover:bg-surface-container-low/60 transition-colors" data-branch="Calacoto / Central" data-email="sofia.inv@laterraza.bo" data-name="Sofía Mendoza" data-role="Encargada Almacén">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-surface-container text-on-surface flex items-center justify-center font-label-md text-label-md shrink-0">SM</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Sofía Mendoza</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">sofia.inv@laterraza.bo</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+                Encargada Almacén
+              </span>
+</td>
+<td class="py-space-md px-space-md text-on-surface">Calacoto / Central</td>
+<td class="py-space-md px-space-md">
+<div class="inline-flex items-center gap-1.5 font-label-md text-label-md text-on-surface bg-surface-container-low px-space-sm py-1 rounded">
+<span class="material-symbols-outlined text-[15px] text-primary">lock</span>
+<span>Email + 2FA</span>
+</div>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant font-body-sm text-body-sm">Ayer, 18:30</td>
+<td class="py-space-md px-space-md">
+<span class="status-badge inline-flex items-center px-space-sm py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-container font-label-sm text-label-sm uppercase">Activo</span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="inline-flex items-center gap-space-xs">
+<button class="btn-edit-user p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Editar usuario" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="btn-toggle-status p-1.5 rounded-lg text-error hover:bg-error-container/50 transition-colors" title="Revocar / Suspender" type="button">
+<span class="material-symbols-outlined text-[18px]">block</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Sección inferior en 2 columnas -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-xl">
+<!-- Izquierda (2/3): Matriz de Permisos por Rol (RBAC) -->
+<section class="lg:col-span-2 bg-surface-container-lowest rounded-xl shadow-sm flex flex-col overflow-hidden">
+<div class="p-space-lg flex items-center justify-between bg-surface-container-low/50">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">admin_panel_settings</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Matriz de Permisos por Rol (RBAC)</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-space-sm py-1 rounded-full">
+          Guardado automático
+        </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-space-sm px-space-lg">Módulo / Acción</th>
+<th class="py-space-sm px-space-md text-center">Admin</th>
+<th class="py-space-sm px-space-md text-center">Cajero</th>
+<th class="py-space-sm px-space-md text-center">Mesero</th>
+<th class="py-space-sm px-space-md text-center">Chef KDS</th>
+<th class="py-space-sm px-space-md text-center">Almacén</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm" id="rbac-matrix-body">
+<!-- Generado dinámicamente o estático con toggles interactivos -->
+<tr class="hover:bg-surface-container-low/60 transition-colors"><td class="py-space-sm px-space-lg font-label-md text-label-md text-on-surface">Punto de Venta POS (Cobro)</td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td></tr><tr class="bg-surface-container-low/25 hover:bg-surface-container-low/60 transition-colors"><td class="py-space-sm px-space-lg font-label-md text-label-md text-on-surface">Anulación de comprobantes / Descuentos &gt;10%</td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td></tr><tr class="hover:bg-surface-container-low/60 transition-colors"><td class="py-space-sm px-space-lg font-label-md text-label-md text-on-surface">Cierre de Caja (Reporte Z)</td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td></tr><tr class="bg-surface-container-low/25 hover:bg-surface-container-low/60 transition-colors"><td class="py-space-sm px-space-lg font-label-md text-label-md text-on-surface">Cocina KDS (Despacho)</td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td></tr><tr class="hover:bg-surface-container-low/60 transition-colors"><td class="py-space-sm px-space-lg font-label-md text-label-md text-on-surface">Inventario &amp; Kardex</td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td></tr><tr class="bg-surface-container-low/25 hover:bg-surface-container-low/60 transition-colors"><td class="py-space-sm px-space-lg font-label-md text-label-md text-on-surface">Compras &amp; Proveedores</td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td></tr><tr class="hover:bg-surface-container-low/60 transition-colors"><td class="py-space-sm px-space-lg font-label-md text-label-md text-on-surface">Reportes Financieros (P&amp;L)</td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td></tr><tr class="bg-surface-container-low/25 hover:bg-surface-container-low/60 transition-colors"><td class="py-space-sm px-space-lg font-label-md text-label-md text-on-surface">Configuración &amp; RBAC</td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="true" class="w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td><td class="py-space-sm px-space-md text-center"><button type="button" aria-pressed="false" class="w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer"><span class="w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform"></span></button></td></tr></tbody>
+</table>
+</div>
+</section>
+<!-- Derecha (1/3): Registro de Auditoría RBAC -->
+<section class="lg:col-span-1 bg-surface-container-lowest rounded-xl shadow-sm flex flex-col overflow-hidden">
+<div class="p-space-lg flex items-center justify-between bg-surface-container-low/50">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">history</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Registro de Auditoría RBAC</h2>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-semibold">En vivo</span>
+</div>
+<div class="p-space-lg flex flex-col gap-space-md" id="audit-log-list"><div class="flex items-start gap-space-sm p-space-md rounded-xl bg-primary-fixed/20 border border-primary/20"><div class="w-8 h-8 rounded-lg bg-primary-fixed/60 flex items-center justify-center shrink-0 mt-0.5 text-primary"><span class="material-symbols-outlined text-[18px]">fingerprint</span></div><div class="flex flex-col gap-0.5 min-w-0"><p class="font-body-md text-body-md text-on-surface"><span class="font-semibold">Alejandro Rossi</span> actualizó credenciales y vinculó biometría POS a <span class="font-semibold">Mariana Torrico</span></p><span class="font-label-sm text-label-sm text-primary font-semibold">Hace un momento</span></div></div>
+<!-- Evento 1 -->
+<div class="flex items-start gap-space-sm p-space-md rounded-xl bg-surface-container-low/60">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">percent</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<p class="font-body-md text-body-md text-on-surface">
+<span class="font-semibold">Alejandro Ramos</span> aprobó descuento 15% en Mesa 08
+            </p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Hace 12 min</span>
+</div>
+</div>
+<!-- Evento 2 -->
+<div class="flex items-start gap-space-sm p-space-md rounded-xl bg-surface-container-low/60">
+<div class="w-8 h-8 rounded-lg bg-primary-fixed/60 flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-primary text-[18px]">login</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<p class="font-body-md text-body-md text-on-surface">
+<span class="font-semibold">Mariana Torrico</span> inició turno en Caja Principal #01
+            </p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Hoy, 12:05</span>
+</div>
+</div>
+<!-- Evento 3 -->
+<div class="flex items-start gap-space-sm p-space-md rounded-xl bg-surface-container-low/60">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-on-surface text-[18px]">tune</span>
+</div>
+<div class="flex flex-col gap-0.5 min-w-0">
+<p class="font-body-md text-body-md text-on-surface">
+              Cambio de permisos en rol <span class="font-semibold">Almacén</span>: +Recepción OC
+            </p>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ayer, 16:40</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Toast de notificación -->
+<div class="fixed bottom-6 right-6 z-50 flex items-center gap-space-sm px-space-lg py-space-md rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl font-label-md text-label-md transition-all" id="rbac-toast"><span class="material-symbols-outlined text-inverse-primary text-[20px]">check_circle</span><span id="rbac-toast-msg">✓ Colaborador actualizado con éxito: Cambios y credencial biométrica de Mariana Torrico guardados</span></div>
+<script>
+  (function () {
+    // 1. Renderizar Matriz RBAC interactiva
+    const modules = [
+      { name: 'Punto de Venta POS (Cobro)', perms: [true, true, true, false, false] },
+      { name: 'Anulaci\u00f3n de Facturas / Descuentos >10%', perms: [true, false, false, false, false] },
+      { name: 'Cierre de Caja (Reporte Z)', perms: [true, true, false, false, false] },
+      { name: 'Cocina KDS (Despacho)', perms: [true, false, false, true, false] },
+      { name: 'Inventario & Kardex', perms: [true, false, false, true, true] },
+      { name: 'Compras & Proveedores', perms: [true, false, false, false, true] },
+      { name: 'Reportes Financieros (P&L)', perms: [true, false, false, false, false] },
+      { name: 'Configuraci\u00f3n & RBAC', perms: [true, false, false, false, false] }
+    ];
+    const roles = ['Admin', 'Cajero', 'Mesero', 'Chef KDS', 'Almac\u00e9n'];
+    const matrixBody = document.getElementById('rbac-matrix-body');
+
+    function showToast(msg) {
+      const toast = document.getElementById('rbac-toast');
+      const toastMsg = document.getElementById('rbac-toast-msg');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__rbacToastTimer);
+      window.__rbacToastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    if (matrixBody) {
+      modules.forEach((mod, mIdx) => {
+        const tr = document.createElement('tr');
+        tr.className = mIdx % 2 === 1 ? 'bg-surface-container-low/25 hover:bg-surface-container-low/60 transition-colors' : 'hover:bg-surface-container-low/60 transition-colors';
+
+        const tdName = document.createElement('td');
+        tdName.className = 'py-space-sm px-space-lg font-label-md text-label-md text-on-surface';
+        tdName.textContent = mod.name;
+        tr.appendChild(tdName);
+
+        mod.perms.forEach((allowed, rIdx) => {
+          const td = document.createElement('td');
+          td.className = 'py-space-sm px-space-md text-center';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', allowed ? 'true' : 'false');
+          btn.className = allowed
+            ? 'w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer'
+            : 'w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer';
+
+          const knob = document.createElement('span');
+          knob.className = allowed
+            ? 'w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform'
+            : 'w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform';
+
+          btn.appendChild(knob);
+
+          btn.addEventListener('click', () => {
+            const isCurrentlyOn = btn.getAttribute('aria-pressed') === 'true';
+            const nextState = !isCurrentlyOn;
+            btn.setAttribute('aria-pressed', nextState ? 'true' : 'false');
+            btn.className = nextState
+              ? 'w-9 h-5 rounded-full bg-primary-container relative transition-colors inline-flex items-center px-0.5 cursor-pointer'
+              : 'w-9 h-5 rounded-full bg-surface-container-high relative transition-colors inline-flex items-center px-0.5 cursor-pointer';
+            knob.className = nextState
+              ? 'w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-4 transition-transform'
+              : 'w-4 h-4 rounded-full bg-surface-container-lowest shadow-sm transform translate-x-0 transition-transform';
+
+            showToast(`${roles[rIdx]}: ${mod.name} ${nextState ? 'habilitado' : 'deshabilitado'}`);
+          });
+
+          td.appendChild(btn);
+          tr.appendChild(td);
+        });
+
+        matrixBody.appendChild(tr);
+      });
+    }
+
+    // 2. Filtros del Directorio de Personal
+    const searchInput = document.getElementById('filter-search');
+    const roleSelect = document.getElementById('filter-role');
+    const branchSelect = document.getElementById('filter-branch');
+    const rows = document.querySelectorAll('.staff-row');
+
+    function filterStaff() {
+      const q = (searchInput.value || '').toLowerCase().trim();
+      const role = roleSelect.value;
+      const branch = branchSelect.value;
+
+      rows.forEach((row) => {
+        const name = row.dataset.name.toLowerCase();
+        const email = row.dataset.email.toLowerCase();
+        const rRole = row.dataset.role;
+        const rBranch = row.dataset.branch;
+
+        const matchQuery = !q || name.includes(q) || email.includes(q);
+        const matchRole = role === 'all' || rRole === role;
+        const matchBranch = branch === 'all' || rBranch === branch || rBranch === 'Todas (4)';
+
+        row.style.display = matchQuery && matchRole && matchBranch ? '' : 'none';
+      });
+    }
+
+    if (searchInput) searchInput.addEventListener('input', filterStaff);
+    if (roleSelect) roleSelect.addEventListener('change', filterStaff);
+    if (branchSelect) branchSelect.addEventListener('change', filterStaff);
+
+    // 3. Acciones de fila (Revocar / Suspender)
+    document.querySelectorAll('.btn-toggle-status').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        const badge = row.querySelector('.status-badge');
+        const isActive = badge.textContent.trim().toLowerCase() === 'activo';
+        if (isActive) {
+          badge.textContent = 'Suspendido';
+          badge.className = 'status-badge inline-flex items-center px-space-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm uppercase';
+          showToast(`Acceso revocado para ${row.dataset.name}`);
+        } else {
+          badge.textContent = 'Activo';
+          badge.className = 'status-badge inline-flex items-center px-space-sm py-0.5 rounded-full bg-primary-fixed/50 text-on-primary-container font-label-sm text-label-sm uppercase';
+          showToast(`Acceso reactivado para ${row.dataset.name}`);
+        }
+      });
+    });
+
+    // 4. Botones superiores
+    const btnExport = document.getElementById('btn-export-audit');
+    const btnInvite = document.getElementById('btn-invite-user');
+    if (btnExport) {
+      btnExport.addEventListener('click', () => showToast('Exportando registro de auditor\u00eda RBAC (CSV)...'));
+    }
+    if (btnInvite) {
+      btnInvite.addEventListener('click', () => showToast('Abriendo asistente de invitaci\u00f3n de personal...'));
+    }
+  })();
+</script></main></div>
+
+</body></html>
