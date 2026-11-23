@@ -16,6 +16,8 @@ CREATE ROLE restoos_platform LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATERO
 CREATE ROLE restoos_provisioner NOLOGIN NOSUPERUSER NOBYPASSRLS;
 CREATE ROLE restoos_auth NOLOGIN NOSUPERUSER NOBYPASSRLS;
 CREATE ROLE restoos_maintenance NOLOGIN NOSUPERUSER NOBYPASSRLS;
+-- El propietario de las migraciones asigna el dueño de las funciones SECURITY DEFINER (ALTER ... OWNER TO).
+GRANT restoos_auth, restoos_provisioner, restoos_maintenance TO restoos_owner;
 -- restoos_breakglass (BYPASSRLS) NO se crea en desarrollo: es un rol de emergencia fuera de la aplicación (O-23).
 CREATE DATABASE restoos OWNER restoos_owner;
 CREATE DATABASE restoos_test OWNER restoos_owner;

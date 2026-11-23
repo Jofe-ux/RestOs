@@ -1,0 +1,87 @@
+"""Autenticación de identidades globales mediante las funciones ``auth.*`` (MODELO_MULTI_TENANT §5.0).
+
+Respuesta uniforme: cuenta inexistente, bloqueada, deshabilitada o contraseña errónea producen el MISMO
+resultado, y siempre se verifica un hash (el real o uno ficticio) para igualar tiempos.
+"""
+from __future__ import annotations
+
+import functools
+import uuid
+from dataclasses import dataclass
+
+from django.contrib.auth.hashers import check_password, make_password
+from django.db import connections
+from django.utils import timezone
+
+MAX_ATTEMPTS = 5
+LOCK_MINUTES = 15
+MIN_PASSWORD_LENGTH = 12
+
+
+@functools.cache
+def _dummy_hash() -> str:
+    return make_password("contrasena-ficticia-constante")
+
+
+@dataclass(frozen=True)
+class LoginResult:
+    ok: bool
+    identity_id: uuid.UUID | None = None
+    code: str = "invalid_credentials"  # invalid_credentials | mfa_required | ok
+
+
+def normalize_email(email: str) -> str:
+    return email.strip().lower()
+
+
+def create_identity(email: str, password: str, *, email_verified: bool = True):
+    """Alta de una identidad (superadministrador, aprovisionamiento, pruebas). Alias ``platform``."""
+    from .models import Identity
+
+    if len(password) < MIN_PASSWORD_LENGTH:
+        raise ValueError(f"La contraseña debe tener al menos {MIN_PASSWORD_LENGTH} caracteres.")
+    now = timezone.now()
+    return Identity.objects.create(
+        email=normalize_email(email),
+        password_hash=make_password(password),
+        password_changed_at=now,
+        email_verified_at=now if email_verified else None,
+    )
+
+
+def _rows(sql: str, params: list) -> list[tuple]:
+    with connections["default"].cursor() as cur:
+        cur.execute(sql, params)
+        return cur.fetchall()
+
+
+def authenticate(email: str, password: str) -> LoginResult:
+    rows = _rows(
+        "select identity_id, password_hash, status, mfa_enabled, locked_until from auth.get_credentials(%s)",
+        [normalize_email(email)],
+    )
+    row = rows[0] if rows else None
+    password_ok = check_password(password, row[1] if row else _dummy_hash())
+    if row is None:
+        return LoginResult(False)
+    identity_id, _hash, status, mfa_enabled, locked_until = row
+    if status != "active" or (locked_until is not None and locked_until > timezone.now()):
+        return LoginResult(False)  # no se cuenta el intento: un bloqueo no se prolonga con tráfico del atacante
+    _rows("select auth.record_login_result(%s, %s, %s, %s)", [identity_id, password_ok, MAX_ATTEMPTS, LOCK_MINUTES])
+    if not password_ok:
+        return LoginResult(False)
+    if mfa_enabled:
+        # El 2FA se pide DESPUÉS de verificar la contraseña. La verificación TOTP llega en el siguiente bloque:
+        # hasta entonces una identidad con 2FA no puede iniciar sesión (falla cerrado).
+        return LoginResult(False, code="mfa_required")
+    return LoginResult(True, identity_id=identity_id, code="ok")
+
+
+def list_memberships(identity_id: uuid.UUID) -> list[dict]:
+    rows = _rows("select membership_id, tenant_id, tenant_display_name from auth.list_memberships(%s)", [identity_id])
+    return [{"membership_id": str(m), "tenant_id": str(t), "name": n} for m, t, n in rows]
+
+
+def resolve_membership(identity_id: uuid.UUID, membership_id: uuid.UUID) -> uuid.UUID | None:
+    rows = _rows("select tenant_id from auth.resolve_membership(%s, %s)", [identity_id, membership_id])
+    return rows[0][0] if rows else None

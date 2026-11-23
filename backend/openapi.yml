@@ -4,6 +4,68 @@ info:
   version: 0.1.0
   description: 'API de RestoOS (nombre provisional). Fase 0: base multi-tenant.'
 paths:
+  /api/v1/auth/csrf/:
+    get:
+      operationId: v1_auth_csrf_retrieve
+      description: Entrega la cookie CSRF al cliente (el frontend la devuelve en la
+        cabecera X-CSRFToken).
+      tags:
+      - v1
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/login/:
+    post:
+      operationId: v1_auth_login_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+          description: ''
+  /api/v1/auth/logout/:
+    post:
+      operationId: v1_auth_logout_create
+      tags:
+      - v1
+      security:
+      - identitySession: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/auth/select/:
+    post:
+      operationId: v1_auth_select_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Select'
+        required: true
+      security:
+      - identitySession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SelectResponse'
+          description: ''
   /api/v1/branches/:
     get:
       operationId: v1_branches_list
@@ -128,7 +190,70 @@ components:
       - created_at
       - id
       - name
+    Login:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          maxLength: 256
+      required:
+      - email
+      - password
+    LoginResponse:
+      type: object
+      properties:
+        memberships:
+          type: array
+          items:
+            $ref: '#/components/schemas/MembershipOption'
+      required:
+      - memberships
+    MembershipOption:
+      type: object
+      properties:
+        membership_id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+      - membership_id
+      - name
+      - tenant_id
+    Select:
+      type: object
+      properties:
+        membership_id:
+          type: string
+          format: uuid
+      required:
+      - membership_id
+    SelectResponse:
+      type: object
+      properties:
+        tenant_id:
+          type: string
+          format: uuid
+        membership_id:
+          type: string
+          format: uuid
+      required:
+      - membership_id
+      - tenant_id
   securitySchemes:
+    identitySession:
+      type: apiKey
+      in: cookie
+      name: restoos_sid
+      description: Sesión del servidor con identidad autenticada (cookie HttpOnly);
+        exige cabecera CSRF.
     tenantSession:
       type: apiKey
       in: cookie

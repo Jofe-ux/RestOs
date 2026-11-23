@@ -18,7 +18,7 @@ TENANT_TABLES = [
     "branches", "memberships", "branch_settings", "audit_log", "outbox_events", "tenant_event_counters", "idempotency_keys",
 ]
 APPEND_ONLY_TABLES = {"audit_log"}  # clase A (MODELO_DATOS §16)
-PLATFORM_TABLES = ["tenants"]
+PLATFORM_TABLES = ["tenants", "identities", "identity_memberships"]
 SYSTEM_TABLES = ["django_migrations"]
 
 

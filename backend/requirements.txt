@@ -10,3 +10,4 @@ channels-redis>=4.2
 celery>=5.4,<6
 uuid-utils>=0.10
 uvicorn[standard]>=0.34
+argon2-cffi>=23.1
