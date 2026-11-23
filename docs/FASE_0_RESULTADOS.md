@@ -1,6 +1,6 @@
 # Fase 0 — Resultados, evidencia y pendientes
 
-Fecha: 2026-11-22. **La fase 0 NO se da por cerrada**: quedan los pendientes del §5 y falta tu revisión (criterio de salida de la etapa).
+Fecha: 2026-11-22. **Estado:** lo técnico pendiente de la fase 0 está implementado y probado en local (54 pruebas; 1 omitida: solo corre con PgBouncer). El cierre formal requiere el resultado del CI en GitHub (repositorio privado: no se puede leer desde aquí) y tu revisión.
 
 ## 1. Qué existe y cómo se verificó
 
@@ -39,9 +39,11 @@ Fecha: 2026-11-22. **La fase 0 NO se da por cerrada**: quedan los pendientes del
 
 | Estado | Pruebas |
 |---|---|
-| Implementadas | ISO-01, 02, 03, 04, 05, 11, 12 (SQL, HTTP y pooler), 13, 16, 22 |
-| Implementadas **parcialmente** | ISO-06 (solo `branches`, no generada por endpoint), ISO-07 (cabeceras ignoradas; sin `branch_id` aún) |
-| Pendientes (se construyen con su funcionalidad) | ISO-08 y 15 (WebSocket y caché), ISO-09 (Celery), ISO-10 (exportaciones), ISO-14 (QR), ISO-17 a 21 y 23 a 29 (funciones puente, aprovisionamiento, identidad, inicio de sesión) |
+| Implementadas | ISO-01 (incluye las tablas de clase A), 02, 03, 04, 05, 06 (generada desde OpenAPI), 08 y 15 (WebSocket y caché), 09 (Celery), 11, 12 (SQL, HTTP y pooler), 13, 16, 22 |
+| Implementadas **parcialmente** | ISO-07 (cabeceras ignoradas; sin `branch_id` aún) |
+| Pendientes (se construyen con su funcionalidad) | ISO-10 (exportaciones), ISO-14 (QR), ISO-17 a 21 y 23 a 29 (funciones puente, aprovisionamiento, identidad, inicio de sesión) |
+
+Infraestructura transversal añadida y probada (`tests/test_phase1_infra.py`): `audit_log` (clase A, solo inserción), outbox con contador de secuencia por flujo (contigua con 8 hilos concurrentes, sin interbloqueo con flujos en orden opuesto, inicialización concurrente del contador, rollback, reanudación desde PostgreSQL con Redis caído) e idempotencia (repetición, conflicto, concurrencia). Falta: pruebas de integridad de clases B y C, y repetir esta suite con PgBouncer.
 
 ## 4. Decisiones adicionales de implementación
 
@@ -61,18 +63,16 @@ Fecha: 2026-11-22. **La fase 0 NO se da por cerrada**: quedan los pendientes del
 
 ## 5. Pendientes y límites (no marcados como completos)
 
-1. **El CI no se ha ejecutado en GitHub.** Sus pasos se ejecutaron por separado en local; el YAML solo se validó sintácticamente.
-2. **No se hizo ningún commit.** El repositorio está inicializado y los secretos están ignorados.
-3. **Shells solo de escritorio**: la barra lateral es fija; no hay navegación móvil ni modo quiosco. Capturas solo a 1440 px.
-4. **PWA**: se genera el *service worker* y el manifiesto; **no** se probó la instalación ni el funcionamiento sin conexión en un navegador.
-5. **Autenticación real no existe** (fase 1): las pruebas crean sesiones de servidor directamente. Los contextos de tenant en WebSocket y Celery solo están diseñados.
-6. **Componentes de Stitch**: solo cuatro componentes básicos; el resto llega con cada módulo.
-7. **Versiones muy recientes del frontend** (Vite 8, TypeScript 7, Vitest 5, `vite-plugin-pwa` 2): funcionan en esta instalación pero conviene revisarlas antes de producción.
-8. **Rendimiento y concurrencia**: no se midió nada; el contador de eventos por flujo (TIEMPO_REAL §2.3) no está implementado.
-9. **Pruebas ISO pendientes** (ver §3) y las pruebas de integridad por clases (A/B/C) de MODELO_DATOS §16: solo existe la clase F.
-10. **Versiones fijadas**: `backend/requirements.lock` se generó dentro de la imagen (Python 3.12); `frontend/package-lock.json` está versionable.
-11. **Los diseños HTML siguen sin `screen.png`** para las pantallas nuevas.
+1. **El CI no se ha observado en GitHub** (repositorio privado). Cada paso se ejecuta en local; falta el resultado de Actions.
+2. **Shells**: modo quiosco y navegación móvil existen con pruebas de componentes, pero la revisión visual a menos de 1440 px no se hizo en un navegador.
+3. **PWA**: se genera el *service worker* y el manifiesto; no se probó la instalación ni el uso sin conexión en un navegador.
+4. **Autenticación real no existe** (fase 1): las pruebas crean sesiones de servidor directamente.
+5. **Componentes de Stitch**: solo los básicos; el resto llega con cada módulo.
+6. **Versiones muy recientes del frontend** (Vite 8, TypeScript 7, Vitest 5, `vite-plugin-pwa` 2): conviene revisarlas antes de producción.
+7. **Rendimiento**: no se midió. La corrección de concurrencia del outbox sí se probó (§3).
+8. **Pruebas pendientes**: integridad de clases B y C; suite nueva con PgBouncer; ISO restantes (§3).
+9. **Los diseños HTML siguen sin `screen.png`** para las pantallas nuevas.
 
 ## 6. Criterio de salida de la fase 0
 
-Cumplido en lo técnico: base multi-tenant demostrable (§2), shells y límites verificados. Pendiente para cerrar: tu revisión, ejecutar el CI real y decidir el tratamiento de los pendientes del §5 (en especial 3, 4 y 5) antes de autorizar la fase 1.
+Cumplido en lo técnico: base multi-tenant demostrable (§2), shells, WebSocket/Celery/caché con contexto de tenant, auditoría, outbox e idempotencia probados. Para cerrar: CI verde en GitHub y tu revisión; los pendientes 2 a 5 y 8 pasan a la fase 1 o a su módulo.

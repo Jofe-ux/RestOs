@@ -16,10 +16,11 @@ from __future__ import annotations
 import uuid
 from dataclasses import dataclass
 
-from django.db import connections, transaction
+from django.db import transaction
 from django.http import JsonResponse
 
-from .context import apply_db_context, reset_request_context, set_request_context
+from .context import apply_db_context, request_meta, reset_request_context, revalidate_membership, set_request_context
+from .hooks import run_pre_commit, run_reset
 
 
 @dataclass(frozen=True)
@@ -35,16 +36,6 @@ def _parse(value) -> uuid.UUID | None:
         return None
 
 
-def _revalidate(using: str) -> bool:
-    """Con el contexto ya fijado: membresía activa y tenant activo (leído por la vista del propio tenant)."""
-    with connections[using].cursor() as cursor:
-        cursor.execute(
-            "select exists(select 1 from memberships where id = nullif(current_setting('app.membership_id', true), '')::uuid "
-            "and status = 'active') and exists(select 1 from tenant_self_view where status = 'active')"
-        )
-        return bool(cursor.fetchone()[0])
-
-
 class TenantContextMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
@@ -57,22 +48,28 @@ class TenantContextMiddleware:
         if not (tenant_id and membership_id):
             return self.get_response(request)
 
+        meta_token = request_meta.set({"ip": request.META.get("REMOTE_ADDR"), "request_id": request.headers.get("X-Request-ID", uuid.uuid4().hex)[:64]})
         tokens = set_request_context(tenant_id, membership_id)
+        run_reset()
         try:
             with transaction.atomic(using="default"):
                 apply_db_context("default", tenant_id, membership_id)
-                if not _revalidate("default"):
+                if not revalidate_membership("default"):
                     transaction.set_rollback(True, using="default")
                     invalid = True
                 else:
                     invalid = False
                     request.tenant_ctx = TenantContext(tenant_id, membership_id)
                     response = self.get_response(request)
+                    if response.status_code < 400:
+                        run_pre_commit("default")
                     if response.status_code >= 400:
                         # Un error no deja escrituras a medias (DRF convierte excepciones en respuestas).
                         transaction.set_rollback(True, using="default")
         finally:
+            run_reset()
             reset_request_context(tokens)
+            request_meta.reset(meta_token)
         if invalid:
             request.session.flush()
             return JsonResponse({"code": "session_invalid", "message": "Sesión no válida."}, status=401)

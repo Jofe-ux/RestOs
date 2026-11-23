@@ -10,3 +10,10 @@ def get_or_create_demo_tenant(slug: str, trade_name: str) -> tuple[uuid.UUID, bo
 
     tenant, created = Tenant.objects.get_or_create(slug=slug, defaults={"trade_name": trade_name, "status": "active"})
     return tenant.id, created
+
+
+def list_active_tenant_ids() -> list[uuid.UUID]:
+    """Para tareas de plataforma: enumera tenants SIN leer datos de negocio (alias ``platform``)."""
+    from .models import Tenant
+
+    return list(Tenant.objects.filter(status="active").values_list("id", flat=True))

@@ -36,12 +36,13 @@ def tenant_table(
         f"ALTER TABLE {q} FORCE ROW LEVEL SECURITY",
         f"CREATE POLICY tenant_select ON {q} FOR SELECT USING ({TENANT_PREDICATE})",
         f"CREATE POLICY tenant_insert ON {q} FOR INSERT WITH CHECK ({TENANT_PREDICATE})",
-        f"CREATE POLICY tenant_update ON {q} FOR UPDATE USING ({TENANT_PREDICATE}) WITH CHECK ({TENANT_PREDICATE})",
     ]
+    if "UPDATE" in grants:  # las tablas de solo inserción (clase A) no tienen política de UPDATE
+        sql.append(f"CREATE POLICY tenant_update ON {q} FOR UPDATE USING ({TENANT_PREDICATE}) WITH CHECK ({TENANT_PREDICATE})")
     if "DELETE" in grants:
         sql.append(f"CREATE POLICY tenant_delete ON {q} FOR DELETE USING ({TENANT_PREDICATE})")
     sql += [
         f"REVOKE ALL ON {q} FROM PUBLIC",
-        f"GRANT {', '.join(grants)} ON {q} TO restoos_app",
+        f"GRANT {', '.join(g for g in grants if g != 'UPDATE_COLUMNS')} ON {q} TO restoos_app",
     ]
     return {"sql": sql, "reverse_sql": []}

@@ -32,6 +32,9 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "apps.tenancy",
     "apps.core",
+    "apps.audit",
+    "apps.realtime",
+    "apps.idempotency",
 ]
 
 MIDDLEWARE = [

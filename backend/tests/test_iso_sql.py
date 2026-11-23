@@ -14,7 +14,10 @@ from apps.tenancy.context import tenant_context
 
 from .conftest import connect, sql_session
 
-TENANT_TABLES = ["branches", "memberships", "branch_settings"]
+TENANT_TABLES = [
+    "branches", "memberships", "branch_settings", "audit_log", "outbox_events", "tenant_event_counters", "idempotency_keys",
+]
+APPEND_ONLY_TABLES = {"audit_log"}  # clase A (MODELO_DATOS §16)
 PLATFORM_TABLES = ["tenants"]
 SYSTEM_TABLES = ["django_migrations"]
 
@@ -43,7 +46,10 @@ def test_iso01_toda_tabla_de_negocio_tiene_tenant_id_rls_forzada_y_politicas(own
         ).fetchone()
         assert has_tenant_id, f"{table}: falta tenant_id NOT NULL"
         cmds = {r[0] for r in owner_conn.execute("select cmd from pg_policies where tablename=%s", [table]).fetchall()}
-        assert {"SELECT", "INSERT", "UPDATE"} <= cmds, f"{table}: faltan políticas por comando ({cmds})"
+        required = {"SELECT", "INSERT"} if table in APPEND_ONLY_TABLES else {"SELECT", "INSERT", "UPDATE"}
+        assert required <= cmds, f"{table}: faltan políticas por comando ({cmds})"
+        if table in APPEND_ONLY_TABLES:
+            assert "UPDATE" not in cmds and "DELETE" not in cmds, f"{table}: clase A no debe tener política de UPDATE/DELETE"
         uniq = owner_conn.execute(
             """select 1 from pg_constraint where conrelid = %s::regclass and contype='u'
                and (select array_agg(attname order by attname) from pg_attribute
@@ -179,7 +185,7 @@ def test_iso13_el_rol_de_aplicacion_no_lee_tablas_de_plataforma(make_tenant):
 def test_iso16_la_plataforma_no_tiene_privilegios_sobre_tablas_de_negocio(make_tenant):
     a, _ = _two(make_tenant)
     for table in TENANT_TABLES:
-        for stmt in (f'select 1 from "{table}"', f'delete from "{table}"', f'update "{table}" set updated_at = now()'):
+        for stmt in (f'select 1 from "{table}"', f'delete from "{table}"', f'update "{table}" set tenant_id = tenant_id'):
             with sql_session("platform", a.id) as cur:
                 with pytest.raises(errors.InsufficientPrivilege):
                     cur.execute(stmt)

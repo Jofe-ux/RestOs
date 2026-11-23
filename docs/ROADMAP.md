@@ -62,7 +62,7 @@ Cambios respecto del documento maestro y de la versión anterior de este roadmap
 | Calidad | CI con lint, pruebas, esquema OpenAPI, ISO-01 y `import-linter` |
 | Decisiones | P-01…P-31 aprobadas (2026-11-22); P-32 pendiente; O-01 solo para producción (la fase 0 usa contenedores locales) |
 
-> **Estado (2026-11-22): implementada, pendiente de revisión.** Evidencia y pendientes en [FASE_0_RESULTADOS.md](FASE_0_RESULTADOS.md). La fase 1 no está autorizada.
+> **Estado (2026-11-22): técnicamente completa en local; cierre pendiente del CI en GitHub y de la revisión.** Evidencia y pendientes en [FASE_0_RESULTADOS.md](FASE_0_RESULTADOS.md). La infraestructura transversal de la fase 1 (auditoría, outbox, idempotencia) ya existe y está probada; identidad, planes y aprovisionamiento no han empezado.
 
 **Criterio de salida**: una petición de ejemplo pasa por middleware, `set_config`, RLS y devuelve datos de un solo tenant; ISO-01…ISO-05 pasan; el frontend carga el shell con datos de prueba.
 

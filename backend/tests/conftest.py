@@ -99,3 +99,13 @@ def api_client_for():
         return client
 
     return factory
+
+
+@pytest.fixture
+def make_tenant_async(make_tenant):
+    from asgiref.sync import sync_to_async
+
+    async def factory(*args, **kwargs):
+        return await sync_to_async(make_tenant)(*args, **kwargs)
+
+    return factory
