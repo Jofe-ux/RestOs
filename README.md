@@ -32,6 +32,28 @@ cd frontend; npm install; npm run dev            # http://localhost:5173
 
 Las migraciones se ejecutan **como `restoos_owner`** (DDL); en ejecución la aplicación usa `restoos_app` (sujeto a RLS) y `restoos_platform` (solo tablas de plataforma). Ningún rol tiene `BYPASSRLS`.
 
+### Alta de un restaurante (desarrollo)
+
+```powershell
+docker compose run --rm backend python manage.py provision_tenant --slug mi-local --name "Mi Local" --plan "Plan local" --create-plan --admin-name "Ana" --admin-email ana@ejemplo.test --key alta-001
+```
+
+El correo con el enlace de invitación se imprime en la consola. El token se canjea en `POST /api/v1/auth/invitations/accept/` (la pantalla del frontend aún no existe).
+
+### Si la base ya existía antes del aprovisionamiento
+
+El script de roles solo corre al crear el volumen. En un volumen anterior hay que crear lo nuevo una vez (o borrar el volumen):
+
+```powershell
+docker compose exec db psql -U postgres -c "CREATE ROLE restoos_invitations NOLOGIN NOSUPERUSER NOBYPASSRLS; GRANT restoos_auth, restoos_provisioner, restoos_maintenance, restoos_invitations TO restoos_owner;"
+```
+```powershell
+docker compose exec db psql -U postgres -d restoos -c "GRANT USAGE ON SCHEMA public TO restoos_invitations;"
+```
+```powershell
+docker compose exec db psql -U postgres -d restoos_test -c "GRANT USAGE ON SCHEMA public TO restoos_invitations;"
+```
+
 ## Pruebas y comprobaciones
 
 ```powershell

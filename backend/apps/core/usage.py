@@ -15,3 +15,13 @@ def active_branches(tenant_id: uuid.UUID) -> int:
 
 
 hooks.register_usage("max_branches", active_branches)
+
+
+def is_owner_or_admin(membership_id: uuid.UUID) -> bool:
+    """Propietario o administrador en alguna sucursal (RN-SUB-11). Se llama dentro del contexto del tenant."""
+    from .models import MembershipBranchRole
+
+    return MembershipBranchRole.objects.filter(membership_id=membership_id, role__base_code__in=("PRO", "ADM")).exists()
+
+
+hooks.register_privileged(is_owner_or_admin)

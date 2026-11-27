@@ -10,6 +10,7 @@ include_external_packages = False
 name = tenancy es la base: core puede depender de tenancy, nunca al revés
 type = layers
 layers =
+    apps.provisioning
     apps.core
     apps.billing
     apps.tenancy
@@ -22,6 +23,7 @@ source_modules =
 forbidden_modules =
     apps.core
     apps.billing
+    apps.provisioning
 
 [importlinter:contract:interfaz-publica-tenancy]
 name = los módulos usan solo la interfaz pública de tenancy (base, context, rls)

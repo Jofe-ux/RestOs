@@ -77,8 +77,46 @@ Auditoría `audit_log` (clase A), outbox con secuencia por flujo y publicador, i
 8. Solo `max_branches` se valida al crear; los demás límites llegan con sus módulos. AC-SUB-03, 04, 05 (terminales), 09 y 10 dependen de módulos futuros.
 9. Suite con PgBouncer sin repetir.
 
+## Bloque 4 — Aprovisionamiento e invitación (hecho en backend; sin API de superadministrador)
+
+**Qué existe**
+
+| Pieza | Detalle |
+|---|---|
+| Tablas de tenant | `roles` (13 base), `membership_branch_roles`, `employee_profiles`, `tenant_settings`, `payment_methods`; en `memberships`: `invited_email`, `invited_at`, `accepted_at` |
+| Tablas de plataforma | `provisioning_jobs`, `tenant_seed_log` (solo inserción), `auth_tokens` (solo el hash) |
+| `provisioning.seed_tenant` | `SECURITY DEFINER` de `restoos_provisioner`, ejecutable solo por la plataforma; bloqueo consultivo, idempotente, restaura el contexto, audita |
+| Alta | Una sola transacción en `platform`: restaurante, límites, suscripción, módulos, siembra, invitación y activación. Idempotente por clave |
+| Después del COMMIT | `finish_provisioning` envía la invitación; barrido cada 5 min; tras 8 fallos queda `failed` |
+| Invitación | `POST /auth/invitations/accept/` (token y contraseña); crea la identidad o vincula la existente sin cambiar su contraseña |
+| Consola | `manage.py provision_tenant` (mientras no exista la API de plataforma) |
+| Suscripción suspendida | El propietario y el administrador ya conservan lectura (cierra en parte el límite 1 del bloque 3) |
+
+**Pruebas** (`tests/test_provisioning.py`): ISO-23 a ISO-26; AC-F1, AC-F1b, AC-F1c; punta a punta invitación → login → selección → uso con límite de plan; invitación de un solo uso, vencida o desconocida con respuesta igual; identidad previa y deshabilitada; correo caído; error antes del COMMIT sin residuos; privilegios mínimos de los dos roles. Además, una verificación manual contra el servidor local (comando, correo en consola y llamadas HTTP reales con CSRF) pasó el 2026-11-27.
+
+**Decisiones**
+
+| ID | Decisión | Motivo |
+|---|---|---|
+| D-21 | La siembra crea la sucursal inicial y `restoos_provisioner` recibe `INSERT` en `branches` | Sin sucursal no se puede asignar el rol Propietario |
+| D-22 | Rol nuevo `restoos_invitations` para `auth.accept_invitation` | `restoos_auth` no debe tocar tablas de tenant (ISO-29) y la aplicación no puede escribir `identity_id` |
+| D-23 | `seed_tenant` recibe además los datos del administrador y de la sucursal | El aprovisionador no lee la tabla de trabajos |
+| D-24 | El token se genera al enviar el correo y `auth_tokens` guarda el destinatario | Solo se almacena el hash; la plataforma no lee tablas de tenant |
+| D-25 | Entrega de la invitación «al menos una vez» | Si el proceso muere entre enviar y confirmar, se reenvía un enlace nuevo y el anterior deja de valer |
+
+**Límites y pendientes de este bloque**
+
+1. **Sin autenticación ni API de superadministrador** (`platform_users`): el alta solo existe como servicio y comando.
+2. **Permisos**: se crean los 13 roles pero no `permissions` ni `role_permissions`; hoy solo se distingue propietario/administrador.
+3. **Correo**: se imprime en consola; falta elegir proveedor (O-08). Docker Compose sigue sin `worker` ni `beat`, así que el barrido no corre solo en local.
+4. Sin reenvío manual de invitaciones ni invitaciones a otros usuarios.
+5. La pantalla de aceptación (`/invitacion`) no existe en el frontend.
+6. Los identificadores sembrados dentro de la función son UUID v4, no v7 (P-08).
+7. No se preparan almacenamiento ni notificaciones posteriores al alta.
+8. ISO-27: cubierto en parte (sesión sin tenant no alcanza datos); ISO-28: respuesta uniforme probada, tiempos no medidos.
+
 ## Siguientes bloques (orden propuesto)
 
-4. Aprovisionamiento (`provisioning.seed_tenant`, ISO-23..26), primer administrador vinculado a su identidad y autenticación de plataforma.
-5. Invitaciones, TOTP, roles y política de PIN (P-26).
-6. Pantalla de login y selección de restaurante en el frontend.
+5. Autenticación y API de plataforma (superadministrador).
+6. Permisos y roles (matriz completa), invitaciones de empleados, TOTP y PIN (P-26).
+7. Pantallas de invitación, login y selección de restaurante en el frontend.

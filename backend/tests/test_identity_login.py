@@ -283,7 +283,8 @@ def test_funciones_auth_endurecidas(owner_conn):
     nombres = {r[0] for r in rows}
     assert {"get_credentials", "list_memberships", "resolve_membership", "record_login_result", "sync_identity_membership"} <= nombres
     for nombre, secdef, owner, config in rows:
-        assert secdef and owner == "restoos_auth", nombre
+        expected = "restoos_invitations" if nombre == "accept_invitation" else "restoos_auth"
+        assert secdef and owner == expected, nombre
         assert any("search_path=pg_catalog, pg_temp" in c for c in config), nombre
     for rol in ("restoos_platform", "public"):
         assert not owner_conn.execute(

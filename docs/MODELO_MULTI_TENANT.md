@@ -84,6 +84,7 @@ El rol de aplicación no ve tablas de plataforma. Solo estos objetos, todos de a
 | Función | Alcance | Efecto |
 |---|---|---|
 | `provisioning.seed_tenant(tenant_id, seed_version)` | Un tenant recién creado en estado `provisioning` | Crea roles base, ajustes iniciales, métodos de pago por defecto y la membresía del administrador. Idempotente (`tenant_seed_log`) |
+| `auth.accept_invitation(token_hash, password_hash)` | Dueño `restoos_invitations`; ejecuta `restoos_app` | Canjea una invitación de un solo uso, crea o vincula la identidad y activa la membresía invitada (D-22) |
 | `provisioning.disable_tenant_access(tenant_id)` | Un tenant | Marca sesiones para revocación (no lee datos de negocio) |
 | `support.open_grant(...)` / `support.close_grant(...)` | Tabla de plataforma | Gestiona las autorizaciones de soporte (§4.4) |
 
@@ -112,6 +113,7 @@ Cada función verifica que el `tenant_id` recibido exista, fija `app.tenant_id` 
 | `membership_branch_roles` | `INSERT` | F | Asignación inicial (si ya hay sucursal) |
 | `tenant_event_counters` | `INSERT` | B | Flujo `t` del tenant |
 | `tenant_seed_log` (plataforma) | `INSERT`, `SELECT` | A | Registrar la versión sembrada; **sin `UPDATE` ni `DELETE`** |
+| `branches` | `INSERT` | F | Sucursal inicial, necesaria para asignar el rol Propietario (D-21) |
 | `tenants` (plataforma) | `SELECT` | B | Comprobar estado `provisioning` |
 | `platform_audit_log` | `INSERT` | A | Auditoría |
 

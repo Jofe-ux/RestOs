@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "apps.core",
     "apps.identity",
     "apps.billing",
+    "apps.provisioning",
     "apps.audit",
     "apps.realtime",
     "apps.idempotency",
@@ -101,6 +102,10 @@ PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]
 LOGIN_THROTTLE_RATE = "20/min"
+# Correo: en desarrollo se imprime en consola. El proveedor real es una decisión pendiente (O-08).
+EMAIL_BACKEND = env("DJANGO_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+DEFAULT_FROM_EMAIL = env("DJANGO_DEFAULT_FROM_EMAIL", "no-responder@restoos.test")
+FRONTEND_URL = env("FRONTEND_URL", "http://localhost:5173")
 CSRF_COOKIE_SECURE = not DEBUG
 SESSION_COOKIE_AGE = 12 * 3600
 
@@ -139,6 +144,7 @@ CELERY_BROKER_URL = REDIS_URL
 CELERY_TASK_ALWAYS_EAGER = False
 CELERY_BEAT_SCHEDULE = {
     "billing-evaluate-subscriptions": {"task": "billing.evaluate_subscriptions", "schedule": 3600.0},
+    "provisioning-sweep": {"task": "provisioning.sweep", "schedule": 300.0},
 }
 
 TEMPLATES = [

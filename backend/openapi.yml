@@ -16,6 +16,24 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/auth/invitations/accept/:
+    post:
+      operationId: v1_auth_invitations_accept_create
+      description: Canje público de una invitación de un solo uso. La respuesta no
+        revela si la cuenta ya existía.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Accept'
+        required: true
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
   /api/v1/auth/login/:
     post:
       operationId: v1_auth_login_create
@@ -166,6 +184,19 @@ paths:
           description: ''
 components:
   schemas:
+    Accept:
+      type: object
+      properties:
+        token:
+          type: string
+          maxLength: 128
+        password:
+          type: string
+          maxLength: 256
+          minLength: 12
+      required:
+      - password
+      - token
     Branch:
       type: object
       properties:

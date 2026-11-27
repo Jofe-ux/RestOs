@@ -16,12 +16,14 @@ from .conftest import connect, sql_session
 
 TENANT_TABLES = [
     "branches", "memberships", "branch_settings", "audit_log", "outbox_events", "tenant_event_counters", "idempotency_keys",
+    "roles", "membership_branch_roles", "employee_profiles", "tenant_settings", "payment_methods",
 ]
 APPEND_ONLY_TABLES = {"audit_log"}  # clase A (MODELO_DATOS §16)
 PLATFORM_TABLES = [
     "tenants", "identities", "identity_memberships", "modules", "plans", "plan_prices", "plan_modules", "plan_limits",
     "tenant_modules", "tenant_limit_overrides", "billing_policies", "subscriptions", "subscription_payments",
     "payment_reports", "grace_extensions", "platform_audit_log",
+    "provisioning_jobs", "tenant_seed_log", "auth_tokens",
 ]
 SYSTEM_TABLES = ["django_migrations"]
 
