@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback } from 'react'
-import { ApiError, apiGet, apiPost } from '../api/client'
+import { ApiError, apiGet, apiPost, setActiveBranch } from '../api/client'
 
 export interface Membership {
   membership_id: string
@@ -37,6 +37,7 @@ export function useSessionActions() {
   const client = useQueryClient()
 
   const reload = useCallback(async () => {
+    setActiveBranch(null)
     client.removeQueries({ predicate: (query) => query.queryKey[0] !== KEY[0] })
     return client.fetchQuery({ queryKey: KEY, queryFn: fetchSession, staleTime: 0 })
   }, [client])
@@ -65,6 +66,7 @@ export function useSessionActions() {
     } catch (error) {
       if (!(error instanceof ApiError && (error.status === 401 || error.status === 403))) throw error
     }
+    setActiveBranch(null)
     client.clear()
   }, [client])
 

@@ -44,8 +44,21 @@ async function parse<T>(response: Response): Promise<T> {
   return body as T
 }
 
+let activeBranch: string | null = null
+
+/** Sucursal que acompaña las peticiones del restaurante. El servidor la valida; nunca decide el tenant. */
+export function setActiveBranch(branch: string | null) {
+  activeBranch = branch
+}
+
+function branchHeader(path: string): Record<string, string> {
+  const scoped = path.startsWith('/api/v1/') && !/^\/api\/v1\/(auth|platform|terminal|health)\//.test(path)
+  return scoped && activeBranch ? { 'X-Branch-Id': activeBranch } : {}
+}
+
 export async function apiGet<T>(path: string): Promise<T> {
-  return parse<T>(await fetch(path, { credentials: 'include', headers: { Accept: 'application/json' } }))
+  const headers = { Accept: 'application/json', ...branchHeader(path) }
+  return parse<T>(await fetch(path, { credentials: 'include', headers }))
 }
 
 function csrfToken(): string {
@@ -64,7 +77,13 @@ export async function apiSend<T>(
     await fetch(path, {
       method,
       credentials: 'include',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken(), ...extra },
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'X-CSRFToken': csrfToken(),
+        ...branchHeader(path),
+        ...extra,
+      },
       body: body === undefined ? undefined : JSON.stringify(body),
     }),
   )

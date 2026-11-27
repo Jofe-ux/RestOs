@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { ApiError, apiGet, apiPost, apiSend } from '../api/client'
 import { useMe, type Me } from '../auth/me'
 import { PageHeader, StatusChip } from '../components/ui'
+import { Assignments, Roles } from './Roles'
 
 interface Employee {
   id: string
@@ -59,6 +60,7 @@ export function Users() {
     <div className="flex flex-col gap-space-xl">
       <PageHeader title={t('users.title')} />
       <Staff me={me} />
+      {me.permissions.includes('core.role.view') && <Roles me={me} />}
       {me.permissions.includes('core.device.view') && <Devices me={me} />}
     </div>
   )
@@ -74,6 +76,7 @@ function Staff({ me }: { me: Me }) {
   })
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null)
   const [editing, setEditing] = useState<string | null>(null)
+  const [assigning, setAssigning] = useState<string | null>(null)
   const [pin, setPin] = useState('')
   const [form, setForm] = useState({ full_name: '', role: '', branch_id: '', pin: '' })
   const [busy, setBusy] = useState(false)
@@ -127,7 +130,7 @@ function Staff({ me }: { me: Me }) {
         {list.data?.employees.map((e) => (
           <li key={e.id} aria-label={e.display_name} className="flex flex-wrap items-center gap-space-sm py-space-sm">
             <span className="min-w-[10rem] flex-1 break-words text-headline-sm">{e.display_name}</span>
-            <span className="text-body-sm text-on-surface-variant">{e.roles.map((r) => t(`users.roles.${r}`)).join(', ')}</span>
+            <span className="text-body-sm text-on-surface-variant">{e.roles.map((r) => t(`users.roles.${r}`, r)).join(', ')}</span>
             <StatusChip tone={e.status === 'active' ? 'ok' : 'mute'}>{t(`users.${e.status}`)}</StatusChip>
             <StatusChip tone={e.pin_blocked ? 'bad' : e.has_pin ? 'info' : 'mute'}>
               {t(e.pin_blocked ? 'users.blocked' : e.has_pin ? 'users.withPin' : 'users.noPin')}
@@ -157,6 +160,12 @@ function Staff({ me }: { me: Me }) {
                 </button>
               </>
             )}
+            {me.permissions.includes('core.user.manage_roles') && (
+              <button type="button" className={plain} onClick={() => setAssigning(assigning === e.id ? null : e.id)}>
+                {t('roles.assignButton')}
+              </button>
+            )}
+            {assigning === e.id && <Assignments me={me} employeeId={e.id} onClose={() => setAssigning(null)} />}
             {editing === e.id && (
               <form onSubmit={(event) => void savePin(event, e.id)} className="flex w-full flex-wrap items-end gap-space-sm">
                 <Labeled label={t('users.newPin')}>

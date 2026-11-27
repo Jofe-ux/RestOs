@@ -397,6 +397,49 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/employees/{membership_id}/roles/:
+    get:
+      operationId: v1_employees_roles_retrieve
+      parameters:
+      - in: path
+        name: membership_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assignments'
+          description: ''
+    put:
+      operationId: v1_employees_roles_update
+      parameters:
+      - in: path
+        name: membership_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Assignments'
+        required: true
+      security:
+      - tenantSession: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/employees/{membership_id}/status/:
     put:
       operationId: v1_employees_status_update
@@ -490,6 +533,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/CurrentMember'
+          description: ''
+  /api/v1/permissions/:
+    get:
+      operationId: v1_permissions_list
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Permission'
           description: ''
   /api/v1/platform/audit/:
     get:
@@ -1164,6 +1223,68 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/roles/:
+    get:
+      operationId: v1_roles_list
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Role'
+          description: ''
+    post:
+      operationId: v1_roles_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleInput'
+        required: true
+      security:
+      - tenantSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
+  /api/v1/roles/{role_id}/:
+    put:
+      operationId: v1_roles_update
+      parameters:
+      - in: path
+        name: role_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RoleInput'
+        required: true
+      security:
+      - tenantSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+          description: ''
   /api/v1/terminal/:
     get:
       operationId: v1_terminal_retrieve
@@ -1210,6 +1331,27 @@ components:
       required:
       - password
       - token
+    Assignment:
+      type: object
+      properties:
+        branch_id:
+          type: string
+          format: uuid
+        role_id:
+          type: string
+          format: uuid
+      required:
+      - branch_id
+      - role_id
+    Assignments:
+      type: object
+      properties:
+        assignments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Assignment'
+      required:
+      - assignments
     Audit:
       type: object
       properties:
@@ -1754,6 +1896,19 @@ components:
       - method
       - paid_on
       - reference
+    Permission:
+      type: object
+      properties:
+        code:
+          type: string
+        module:
+          type: string
+        grantable:
+          type: boolean
+      required:
+      - code
+      - grantable
+      - module
     PinInput:
       type: object
       properties:
@@ -2024,6 +2179,46 @@ components:
             type: string
       required:
       - recovery_codes
+    Role:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        base_code:
+          type: string
+        is_locked:
+          type: boolean
+        is_system:
+          type: boolean
+        permissions:
+          type: array
+          items:
+            type: string
+      required:
+      - base_code
+      - id
+      - is_locked
+      - is_system
+      - name
+      - permissions
+    RoleInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 80
+        permissions:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+          maxItems: 500
+      required:
+      - name
+      - permissions
     Select:
       type: object
       properties:

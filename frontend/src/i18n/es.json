@@ -57,7 +57,8 @@
     "superadmin": "Superadministración",
     "openMenu": "Abrir menú",
     "signIn": "Ingresar a mi restaurante",
-    "nothingVisible": "Tu usuario no tiene pantallas disponibles en este restaurante. Pide acceso a quien lo administra."
+    "nothingVisible": "Tu usuario no tiene pantallas disponibles en este restaurante. Pide acceso a quien lo administra.",
+    "branch": "Sucursal activa"
   },
   "connectivity": {
     "offline": {
@@ -397,6 +398,33 @@
     },
     "audit": {
       "list": "Registro de la plataforma"
+    }
+  },
+  "roles": {
+    "title": "Roles y permisos",
+    "count": "{{count}} permisos",
+    "locked": "Bloqueado",
+    "new": "Rol nuevo",
+    "form": "Datos del rol",
+    "name": "Nombre del rol",
+    "hint": "Solo puedes agregar permisos que tú tienes. Los marcados que no puedas volver a otorgar se perderán si los quitas.",
+    "assign": "Roles por sucursal",
+    "assignButton": "Roles",
+    "modules": {
+      "core": "Administración",
+      "floor": "Salón",
+      "menu": "Menú",
+      "orders": "Pedidos",
+      "kds": "Cocina",
+      "pos": "Caja",
+      "inventory": "Inventario",
+      "purchasing": "Compras",
+      "expenses": "Gastos",
+      "reservations": "Reservas",
+      "crm": "Clientes",
+      "delivery": "Delivery",
+      "qr_menu": "Menú QR",
+      "reports": "Reportes"
     }
   }
 }

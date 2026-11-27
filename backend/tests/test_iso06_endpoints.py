@@ -15,12 +15,22 @@ def _device(tenant):
         return create_device(tenant.branches[0], "Caja", "pos")[0].id
 
 
+def _role(tenant):
+    from apps.core.models import Role
+    from apps.tenancy.context import tenant_context
+
+    with tenant_context(tenant.id):
+        return Role.objects.get(base_code="PRO").pk
+
+
 # plantilla de ruta -> función que devuelve el id de un recurso del tenant indicado
 RESOURCE_OF = {
     "/api/v1/branches/{id}/": lambda tenant: tenant.branches[0].id,
     "/api/v1/employees/{membership_id}/pin/": lambda tenant: tenant.membership.id,
     "/api/v1/employees/{membership_id}/status/": lambda tenant: tenant.membership.id,
     "/api/v1/devices/{device_id}/revoke/": _device,
+    "/api/v1/employees/{membership_id}/roles/": lambda tenant: tenant.membership.id,
+    "/api/v1/roles/{role_id}/": _role,
     "/api/v1/employees/{membership_id}/invitation/": lambda tenant: tenant.membership.id,
 }
 
@@ -55,8 +65,8 @@ def test_iso06_el_id_de_otro_tenant_siempre_responde_404(tmp_path, make_tenant, 
         for method in methods:
             call = getattr(client, method)
             # cuerpo válido para que la respuesta dependa del identificador y no de la validación
-            body = {"pin": "2580", "active": True}
+            body = {"pin": "2580", "active": True, "name": "x", "permissions": [], "assignments": []}
             resp = call(foreign, body, format="json") if method != "get" and method != "delete" else call(foreign)
             assert resp.status_code == 404, f"{method.upper()} {template} con id de otro tenant devolvió {resp.status_code}"
         if "get" in methods:  # control positivo
-            assert client.get(template.replace(parameter, str(resource(a)))).status_code == 200
+            assert client.get(template.replace(parameter, str(resource(a)))).status_code == 200, template

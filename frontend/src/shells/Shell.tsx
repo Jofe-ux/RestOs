@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Navigate, NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useMe, visibleNav } from '../auth/me'
+import { BranchSelector } from '../auth/BranchSelector'
 import { SessionMenu } from '../auth/SessionMenu'
 import { SubscriptionBanner } from '../auth/SubscriptionBanner'
 import { StaffMenu } from '../admin/session'
@@ -112,6 +113,7 @@ export function Shell({ groups, variant }: ShellProps) {
             <div className={dark ? '' : 'hidden sm:block'}>
               <BackendStatus />
             </div>
+            {!dark && <BranchSelector />}
             {dark ? <StaffMenu /> : <SessionMenu />}
           </div>
         </header>

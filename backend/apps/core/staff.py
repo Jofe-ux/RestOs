@@ -14,6 +14,7 @@ from apps.tenancy.base import new_uuid
 from .access import Access
 from .catalog import ROLES, TENANT_SCOPE, defaults_for
 from .models import Branch, EmployeeProfile, Membership, MembershipBranchRole, Role, RolePermission
+from .roles import ensure_another_owner
 
 STAFF_ROLES = tuple(code for code in ROLES if code not in TENANT_SCOPE)
 BRANCH_MANAGER_ROLES = ("MES", "COC", "CAJ")  # lo que un encargado puede crear y gestionar
@@ -32,7 +33,10 @@ def ensure_can_manage(actor: Access, membership: Membership) -> None:
     assignments = list(
         MembershipBranchRole.objects.filter(membership=membership).values_list("role__base_code", "branch_id")
     )
-    allowed = set(assignable_roles(actor))
+    # un encargado gestiona personal operativo; propietario y administrador, según a quién pueden invitar
+    allowed = set(invitable_roles(actor))
+    if actor.role_codes & {"PRO", "ADM"}:
+        allowed.add("")  # roles propios del restaurante
     in_reach = all(actor.branch_ids is None or branch in actor.branch_ids for _, branch in assignments)
     if not assignments or not in_reach or any(code not in allowed for code, _ in assignments):
         raise PermissionDenied("No puedes gestionar a esta persona.")
@@ -66,6 +70,8 @@ def set_active(actor: Access, membership: Membership, active: bool) -> None:
         raise PermissionDenied("No puedes darte de baja.")
     if membership.status not in ("active", "suspended"):
         raise PermissionDenied("Esta persona todavía no activó su acceso.")
+    if not active and MembershipBranchRole.objects.filter(membership=membership, role__base_code="PRO").exists():
+        ensure_another_owner(excluding=membership.pk)  # SoD-6
     before = membership.status
     membership.status = "active" if active else "suspended"
     membership.save()

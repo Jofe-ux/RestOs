@@ -11,7 +11,7 @@ from rest_framework.views import APIView
 from apps.audit.services import record
 from apps.core import pins, staff
 from apps.core.access import request_access
-from apps.core.models import Branch, Device, Membership, MembershipBranchRole, MembershipPin
+from apps.core.models import Branch, Device, Membership, MembershipBranchRole, MembershipPin, Role
 from apps.tenancy.context import tenant_context
 
 TERMINAL_ERRORS = {
@@ -72,12 +72,14 @@ def _set_pin(membership, pin: str) -> None:
 def _employees(access, memberships) -> list[dict]:
     memberships = list(memberships)
     assignments = {}
-    for member_id, code, branch in MembershipBranchRole.objects.filter(
+    for member_id, code, name, branch in MembershipBranchRole.objects.filter(
         membership__in=memberships
-    ).values_list("membership_id", "role__base_code", "branch_id"):
-        assignments.setdefault(member_id, []).append((code, branch))
+    ).values_list("membership_id", "role__base_code", "role__name", "branch_id"):
+        assignments.setdefault(member_id, []).append((code or name, branch))
     credentials = dict(MembershipPin.objects.filter(membership__in=memberships).values_list("membership_id", "blocked_at"))
-    allowed = set(staff.assignable_roles(access))
+    allowed = set(staff.invitable_roles(access))
+    if access.role_codes & {"PRO", "ADM"}:
+        allowed |= set(Role.objects.filter(base_code="").values_list("name", flat=True))
     result = []
     for m in memberships:
         own = assignments.get(m.pk, [])
