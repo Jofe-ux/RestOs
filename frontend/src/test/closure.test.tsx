@@ -35,7 +35,7 @@ class FakeSocket {
   }
 }
 
-function fakeServer(options: { permissions?: string[]; status?: string; platform?: boolean } = {}) {
+function fakeServer(options: { permissions?: string[]; status?: string; roles?: string[] } = {}) {
   const calls: { url: string; method: string; body: Record<string, unknown> | null }[] = []
   const json = (body: unknown, status = 200) => new Response(status === 204 ? null : JSON.stringify(body), { status })
   vi.stubGlobal('WebSocket', FakeSocket)
@@ -58,7 +58,7 @@ function fakeServer(options: { permissions?: string[]; status?: string; platform
       if (url.endsWith('/api/v1/me/')) {
         return reply(
           json({
-            membership_id: 'm1', roles: ['PRO'], modules: ['core'], branches: [{ id: 'b1', name: 'Central' }],
+            membership_id: 'm1', roles: options.roles ?? ['PRO'], modules: ['core'], branches: [{ id: 'b1', name: 'Central' }],
             permissions: options.permissions ?? OWNER, subscription_status: options.status ?? 'active',
           }),
         )
@@ -118,7 +118,7 @@ describe('mi suscripción', () => {
     const user = renderAt('/app/notifications')
     await user.click(await screen.findByRole('link', { name: es.subscriptionPage.go }))
     const form = await screen.findByRole('form', { name: es.subscriptionPage.report })
-    await user.type(within(form).getByLabelText(es.admin.plans.amount), '150')
+    await user.type(within(form).getByLabelText(es.subscriptionPage.amount), '150')
     await user.type(within(form).getByLabelText(es.admin.payments.reference), 'DEP-1')
     await user.click(within(form).getByRole('button', { name: es.subscriptionPage.send }))
     await waitFor(() => expect(server.sent('/payment-reports/')[0].body).toMatchObject({ amount: '150', currency: 'BOB', reference: 'DEP-1' }))
@@ -137,6 +137,22 @@ describe('mi suscripción', () => {
   })
 })
 
+describe('portal restringido', () => {
+  it.each(['suspended', 'cancelled'])('con la cuenta %s un empleado no ve el panel', async (status) => {
+    fakeServer({ status, roles: ['MES'], permissions: ['core.notification.view'] })
+    renderAt('/app/notifications')
+    expect(await screen.findByRole('heading', { name: es.subscriptionPage.blockedTitle })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: es.nav.items.notifications })).toBeNull()
+    expect(screen.queryByRole('link', { name: es.nav.items.notifications })).toBeNull()
+  })
+
+  it('el propietario sigue dentro para ver y pagar', async () => {
+    fakeServer({ status: 'suspended' })
+    renderAt('/app/subscription')
+    expect(await screen.findByRole('form', { name: es.subscriptionPage.report })).toBeInTheDocument()
+  })
+})
+
 describe('notificaciones en vivo', () => {
   it('marca como leída y, ante un hueco, pide reanudar antes de aplicar', async () => {
     const server = fakeServer()
@@ -148,15 +164,15 @@ describe('notificaciones en vivo', () => {
     socket.onopen?.()
     expect(socket.sent).toContainEqual({ type: 'subscribe', channel: 'tenant' })
     const before = server.gets('/api/v1/notifications/').length
-    socket.push({ type: 'event', seq: 10 })
+    socket.push({ type: 'notification.created', seq: 10 })
     await waitFor(() => expect(server.gets('/api/v1/notifications/').length).toBeGreaterThan(before))
     const afterFirst = server.gets('/api/v1/notifications/').length
-    socket.push({ type: 'event', seq: 12 }) // falta el 11
+    socket.push({ type: 'notification.created', seq: 12 }) // falta el 11
     expect(socket.sent.at(-1)).toEqual({ type: 'resume', channel: 'tenant', after: 10 })
-    socket.push({ type: 'event', seq: 10 }) // repetido: se ignora
+    socket.push({ type: 'notification.created', seq: 10 }) // repetido: se ignora
     expect(server.gets('/api/v1/notifications/')).toHaveLength(afterFirst)
-    socket.push({ type: 'event', seq: 11 })
-    socket.push({ type: 'event', seq: 12 })
+    socket.push({ type: 'notification.created', seq: 11 })
+    socket.push({ type: 'notification.created', seq: 12 })
     socket.push({ type: 'resumed', head: 12, more: false })
     await waitFor(() => expect(server.gets('/api/v1/notifications/').length).toBeGreaterThan(afterFirst))
   })

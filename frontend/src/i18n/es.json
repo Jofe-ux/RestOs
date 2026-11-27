@@ -462,7 +462,10 @@
       "verified": "Verificado",
       "approved": "Aprobada",
       "rejected": "Rechazado"
-    }
+    },
+    "amount": "Importe",
+    "blockedTitle": "Restaurante sin acceso",
+    "blocked": "La cuenta de este restaurante está suspendida o cancelada. Habla con quien la administra."
   },
   "notifications": {
     "unread": "Sin leer: {{count}}",

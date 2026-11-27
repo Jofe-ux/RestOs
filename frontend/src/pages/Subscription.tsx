@@ -107,7 +107,7 @@ export function MySubscription() {
             <p className="text-body-sm text-on-surface-variant">{t('subscriptionPage.reportHint')}</p>
             {open && (
               <form aria-label={t('subscriptionPage.report')} onSubmit={(e) => void sendReport(e)} className="grid grid-cols-1 items-end gap-gutter sm:grid-cols-2 xl:grid-cols-5">
-                <Labeled label={t('admin.plans.amount')}>
+                <Labeled label={t('subscriptionPage.amount')}>
                   <input className={input} type="number" min="0.01" step="0.01" required value={report.amount} onChange={(e) => setReport({ ...report, amount: e.target.value })} />
                 </Labeled>
                 <Labeled label={t('admin.plans.currency')}>

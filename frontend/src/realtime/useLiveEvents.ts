@@ -50,7 +50,8 @@ export function useLiveEvents(onEvent: () => void) {
           if (message.more) resume()
           return
         }
-        if (message.type !== 'event' || typeof message.seq !== 'number') return
+        // Un evento se reconoce por su número de secuencia; `type` es el tipo de evento.
+        if (typeof message.seq !== 'number') return
         if (last !== null && message.seq <= last) return // repetido
         if (last !== null && message.seq > last + 1) return resume() // hueco: no se aplica hasta recibir lo anterior
         last = message.seq

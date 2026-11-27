@@ -98,12 +98,14 @@ class TenantConsumer(AsyncJsonWebsocketConsumer):
             return
         events, head = result
         for event in events:
-            await self.send_json({"type": "event", **event})
+            await self.send_json(event)
         last = events[-1]["seq"] if events else after
         await self.send_json({"type": "resumed", "channel": channel, "head": head, "more": last < head})
 
     async def event_message(self, event):
-        await self.send_json({"type": "event", **event["payload"]})
+        # El sobre es el de TIEMPO_REAL §4: ``type`` es el tipo de EVENTO. Un evento se reconoce por su ``seq``;
+        # los mensajes de control (subscribed, resumed, pong, error) no lo llevan.
+        await self.send_json(event["payload"])
 
     async def disconnect(self, code):
         for name in getattr(self, "groups_joined", ()):

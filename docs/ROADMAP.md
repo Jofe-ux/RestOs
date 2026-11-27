@@ -80,6 +80,8 @@ Cambios respecto del documento maestro y de la versión anterior de este roadmap
 | Aislamiento | Suite ISO-01…ISO-29 completa | — |
 | Sesión de soporte | Solo si se aprueba O-11 | — |
 
+> **Estado (2026-11-27): técnicamente completa con excepciones declaradas; cierre pendiente del CI en GitHub y de tu aprobación.** Revisión criterio por criterio en [FASE_1_CIERRE.md](FASE_1_CIERRE.md).
+
 **Dependencias**: fase 0. **Criterios de salida**: AC-F1; AC-SUB-01…08; ISO-01…29; AC-RBAC-07/08 (módulos); el superadmin crea un tenant y el administrador entra.
 
 ## 4. Fase 2 — Administración del restaurante (L)

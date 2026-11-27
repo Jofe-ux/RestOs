@@ -17,7 +17,10 @@ DEBUG = False
 SESSION_COOKIE_SECURE = False
 CSRF_COOKIE_SECURE = False
 CHANNEL_LAYERS = {
-    "default": {"BACKEND": "channels_redis.core.RedisChannelLayer", "CONFIG": {"hosts": [REDIS_URL.rsplit("/", 1)[0] + "/1"]}}
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {"hosts": [{"address": REDIS_URL.rsplit("/", 1)[0] + "/1", "socket_timeout": None}]},
+    }
 }
 LOGIN_THROTTLE_RATE = "100000/min"  # una prueba dedicada la reduce con override_settings
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"

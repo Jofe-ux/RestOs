@@ -313,6 +313,18 @@ El menú y las acciones se muestran según el rol; el servidor lo verifica igual
 4. Listados sin total ni orden configurable.
 5. Sin gestión de cuentas de plataforma, panel global ni pagos reportados por restaurantes.
 
-## Siguientes bloques (orden propuesto)
+## Bloque 11 — Cierre de la fase 1
 
-11. Selector de sucursal, edición de roles y notificaciones; cierre de la fase 1 (pruebas con PgBouncer, procedimiento de recuperación del segundo factor y revisión de criterios de salida).
+Selector de sucursal; edición de roles y asignaciones (SoD-5, 6, 7, 13); recuperación del segundo factor (códigos nuevos, restablecimiento por la plataforma y por consola); reporte de pagos y solicitudes de gracia con puentes `billing.*` (rol `restoos_billing`); notificaciones internas con avisos en vivo y reanudación; exportación de datos; servicios `worker` y `beat`; pantallas correspondientes. Revisión de criterios, excepciones y fallos corregidos en [FASE_1_CIERRE.md](FASE_1_CIERRE.md).
+
+| ID | Decisión | Motivo |
+|---|---|---|
+| D-51 | Nadie agrega a un rol permisos que no tiene; los roles base no se renombran ni se eliminan y el de propietario está bloqueado | SoD-7 y 13 |
+| D-52 | Reportar pagos y pedir gracia usan el permiso `core.subscription.view` y la clase `settle` | Permitido con la cuenta restringida (RN-SUB-6) |
+| D-53 | Los avisos de suscripción exigen `core.settings.view`; los de PIN y terminal, `core.user.view` | RN-SUB-4 y P-26 |
+| D-54 | La exportación es un JSON generado en la petición | Volumen pequeño en esta fase; pasará a tarea cuando haya ventas |
+| D-55 | El mensaje en vivo es el sobre de TIEMPO_REAL §4, sin contenido; se reconoce por `seq` | El canal lo comparten todos los miembros |
+
+## Siguientes pasos
+
+Aprobar el cierre de la fase 1 y empezar la fase 2 (administración del restaurante).

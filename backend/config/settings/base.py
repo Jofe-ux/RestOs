@@ -117,7 +117,9 @@ SESSION_COOKIE_AGE = 12 * 3600
 CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
-        "CONFIG": {"hosts": [REDIS_URL]},
+        # La capa de canales espera mensajes con lecturas bloqueantes de varios segundos: el cliente no debe cortarlas
+        # (redis-py 8 aplica por defecto un límite de lectura que cerraba las conexiones inactivas).
+        "CONFIG": {"hosts": [{"address": REDIS_URL, "socket_timeout": None}]},
     }
 }
 

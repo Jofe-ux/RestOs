@@ -64,6 +64,26 @@ docker compose exec db psql -U postgres -d restoos -c "GRANT USAGE ON SCHEMA pub
 docker compose exec db psql -U postgres -d restoos_test -c "GRANT USAGE ON SCHEMA public TO restoos_invitations;"
 ```
 
+Una base creada antes del reporte de pagos necesita además el rol `restoos_billing`:
+
+```powershell
+docker compose exec db psql -U postgres -c "CREATE ROLE restoos_billing NOLOGIN NOSUPERUSER NOBYPASSRLS; GRANT restoos_billing TO restoos_owner;"
+```
+```powershell
+docker compose exec db psql -U postgres -d restoos -c "GRANT USAGE ON SCHEMA public TO restoos_billing;"
+```
+```powershell
+docker compose exec db psql -U postgres -d restoos_test -c "GRANT USAGE ON SCHEMA public TO restoos_billing;"
+```
+
+### Tareas en segundo plano
+
+Evaluación de suscripciones, reintento de invitaciones y publicación de avisos en vivo:
+
+```powershell
+docker compose up -d worker beat
+```
+
 ## Pruebas y comprobaciones
 
 ```powershell

@@ -30,7 +30,12 @@ export function Shell({ groups, variant }: ShellProps) {
   const me = useMe(!(variant === 'superadmin')).data
   const staff = useStaff(variant === 'superadmin').data
   // Cada panel muestra solo lo permitido; el servidor lo verifica de todos modos.
-  const menu = dark ? staffNav(staff?.permissions ?? []) : visibleNav(groups, me)
+  // Cuenta suspendida o cancelada: solo propietario y administrador siguen dentro (RN-SUB-11).
+  const blocked =
+    !dark &&
+    (me?.subscription_status === 'suspended' || me?.subscription_status === 'cancelled') &&
+    !me.roles.some((role) => role === 'PRO' || role === 'ADM')
+  const menu = dark ? staffNav(staff?.permissions ?? []) : blocked ? [] : visibleNav(groups, me)
   // Propietario y administrador activan el segundo factor antes de usar el panel (el servidor lo exige).
   if (!dark && me?.mfa_enrollment_required) return <Navigate to="/seguridad" replace />
   const subtitle = dark ? t('shell.superadminSubtitle') : t('shell.restaurantSubtitle')
@@ -120,7 +125,14 @@ export function Shell({ groups, variant }: ShellProps) {
         <main className="min-h-screen px-4 pb-8 pt-20 lg:px-8 lg:pt-24">
           <ConnectivityBanner />
           {!dark && <SubscriptionBanner />}
-          <Outlet />
+          {blocked ? (
+            <section role="alert" className="mx-auto flex max-w-lg flex-col gap-space-md rounded-xl bg-surface-container-lowest p-space-xl text-center shadow-sm">
+              <h1 className="text-headline-lg">{t('subscriptionPage.blockedTitle')}</h1>
+              <p className="text-body-lg text-on-surface-variant">{t('subscriptionPage.blocked')}</p>
+            </section>
+          ) : (
+            <Outlet />
+          )}
         </main>
       </div>
     </div>

@@ -411,7 +411,7 @@ async def test_ac_rt_14_el_cliente_reanuda_desde_el_ultimo_que_vio(make_tenant_a
     assert (await communicator.receive_json_from())["type"] == "subscribed"
     await communicator.send_json_to({"type": "resume", "channel": "tenant", "after": 1})
     got = [await communicator.receive_json_from() for _ in range(3)]
-    assert [m["seq"] for m in got[:2]] == [2, 3]
+    assert [(m["type"], m["seq"]) for m in got[:2]] == [("notification.created", 2), ("notification.created", 3)]
     assert got[2] == {"type": "resumed", "channel": "tenant", "head": 3, "more": False}
     assert "Aviso" not in json.dumps(got)  # el canal no lleva el contenido
     await produce(1)
@@ -431,3 +431,25 @@ async def test_ac_rt_14_el_cliente_reanuda_desde_el_ultimo_que_vio(make_tenant_a
 def _head(tenant_id):
     with tenant_context(tenant_id):
         return stream_head("t")
+
+
+async def test_una_conexion_inactiva_sigue_recibiendo(make_tenant_async):
+    """El cliente de Redis no debe cortar la espera del canal: una conexión quieta recibe el siguiente evento."""
+    t = await make_tenant_async("Quieta")
+    communicator = WebsocketCommunicator(TenantConsumer.as_asgi(), "/ws/")
+    communicator.scope["session"] = await _session(t.id, t.membership.id)
+    assert (await communicator.connect())[0]
+    await communicator.send_json_to({"type": "subscribe", "channel": "tenant"})
+    await communicator.receive_json_from()
+    await asyncio.sleep(12)  # más que dos esperas bloqueantes de la capa de canales
+
+    @sync_to_async
+    def produce():
+        with tenant_context(t.id):
+            notify(f"q{uuid.uuid4().hex}", "prueba", "Tarde")
+        publish_tenant(t.id)
+
+    await produce()
+    live = await communicator.receive_json_from(timeout=5)
+    assert live["type"] == "notification.created" and live["seq"] == 1
+    await communicator.disconnect()

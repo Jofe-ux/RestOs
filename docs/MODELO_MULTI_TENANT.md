@@ -75,7 +75,7 @@ El rol de aplicación no ve tablas de plataforma. Solo estos objetos, todos de a
 | `tenant_subscription_view` | Vista (`security_barrier`) | Plan, estado, límites y vencimiento del propio tenant |
 | `tenant_modules_view` | Vista | Módulos habilitados del propio tenant |
 | `billing.report_payment(...)` | Función `SECURITY DEFINER` | Crear un `payment_report` del propio tenant |
-| `billing.request_grace_extension(...)` | Función | Solicitar extensión de gracia |
+| `billing.request_grace_extension(...)` | Función | Solicitar extensión de gracia. Ambas funciones `billing.*` pertenecen al rol sin inicio de sesión `restoos_billing` |
 | `metrics.record_usage(...)` | Función | Registrar el uso diario del propio tenant |
 | `auth.get_credentials`, `auth.list_memberships`, `auth.resolve_membership`, `auth.record_login_result` | Funciones de `restoos_auth` (§5.0) | Autenticación; leen solo tablas de plataforma y no devuelven datos personales |
 
