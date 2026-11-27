@@ -505,6 +505,21 @@ paths:
               schema:
                 $ref: '#/components/schemas/StaffInvitationResult'
           description: ''
+  /api/v1/export/:
+    get:
+      operationId: v1_export_retrieve
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/v1/health/live/:
     get:
       operationId: v1_health_live_retrieve
@@ -556,6 +571,37 @@ paths:
               schema:
                 $ref: '#/components/schemas/CurrentMember'
           description: ''
+  /api/v1/notifications/:
+    get:
+      operationId: v1_notifications_retrieve
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationList'
+          description: ''
+  /api/v1/notifications/{notification_id}/read/:
+    post:
+      operationId: v1_notifications_read_create
+      parameters:
+      - in: path
+        name: notification_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/permissions/:
     get:
       operationId: v1_permissions_list
@@ -684,6 +730,74 @@ paths:
               schema:
                 $ref: '#/components/schemas/Policy'
           description: ''
+  /api/v1/platform/grace-requests/:
+    get:
+      operationId: v1_platform_grace_requests_list
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GraceRequest'
+          description: ''
+  /api/v1/platform/grace-requests/{request_id}/approve/:
+    post:
+      operationId: v1_platform_grace_requests_approve_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: request_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApproveGraceInput'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/platform/grace-requests/{request_id}/reject/:
+    post:
+      operationId: v1_platform_grace_requests_reject_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: request_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reason'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/platform/identities/reset-second-factor/:
     post:
       operationId: v1_platform_identities_reset_second_factor_create
@@ -720,6 +834,74 @@ paths:
                 items:
                   $ref: '#/components/schemas/Module'
           description: ''
+  /api/v1/platform/payment-reports/:
+    get:
+      operationId: v1_platform_payment_reports_list
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PaymentReport'
+          description: ''
+  /api/v1/platform/payment-reports/{report_id}/reject/:
+    post:
+      operationId: v1_platform_payment_reports_reject_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: report_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reason'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/platform/payment-reports/{report_id}/verify/:
+    post:
+      operationId: v1_platform_payment_reports_verify_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: report_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyReportInput'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/platform/payments/{payment_id}/void/:
     post:
       operationId: v1_platform_payments_void_create
@@ -1325,6 +1507,60 @@ paths:
               schema:
                 $ref: '#/components/schemas/Role'
           description: ''
+  /api/v1/subscription/:
+    get:
+      operationId: v1_subscription_retrieve
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnSubscription'
+          description: ''
+  /api/v1/subscription/grace-extensions/:
+    post:
+      operationId: v1_subscription_grace_extensions_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GraceReasonInput'
+        required: true
+      security:
+      - tenantSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Created'
+          description: ''
+  /api/v1/subscription/payment-reports/:
+    post:
+      operationId: v1_subscription_payment_reports_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportInput'
+        required: true
+      security:
+      - tenantSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Created'
+          description: ''
   /api/v1/terminal/:
     get:
       operationId: v1_terminal_retrieve
@@ -1371,6 +1607,15 @@ components:
       required:
       - password
       - token
+    ApproveGraceInput:
+      type: object
+      properties:
+        extra_days:
+          type: integer
+          maximum: 90
+          minimum: 1
+      required:
+      - extra_days
     Assignment:
       type: object
       properties:
@@ -1477,6 +1722,14 @@ components:
           maxLength: 20
       required:
       - code
+    Created:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+      required:
+      - id
     CurrentMember:
       type: object
       properties:
@@ -1672,6 +1925,27 @@ components:
       - assignable_roles
       - employees
       - invitable_roles
+    Extension:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        reason:
+          type: string
+        status:
+          type: string
+        extra_days:
+          type: integer
+      required:
+      - created_at
+      - extra_days
+      - id
+      - reason
+      - status
     ExtensionInput:
       type: object
       properties:
@@ -1694,6 +1968,62 @@ components:
           maxLength: 254
       required:
       - email
+    GraceReasonInput:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 300
+          minLength: 5
+      required:
+      - reason
+    GraceRequest:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        subscription_id:
+          type: string
+          format: uuid
+          readOnly: true
+        tenant_id:
+          type: string
+          format: uuid
+        reason:
+          type: string
+          maxLength: 300
+        status:
+          $ref: '#/components/schemas/GraceRequestStatusEnum'
+        extra_days:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        applies_to_period_end:
+          type: string
+          format: date
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - applies_to_period_end
+      - created_at
+      - id
+      - reason
+      - subscription_id
+      - tenant_id
+    GraceRequestStatusEnum:
+      enum:
+      - pending
+      - approved
+      - rejected
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `approved` - Approved
+        * `rejected` - Rejected
     KindEnum:
       enum:
       - pos
@@ -1813,6 +2143,77 @@ components:
       required:
       - code
       - name
+    Notification:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        kind:
+          type: string
+        title:
+          type: string
+        body:
+          type: string
+        severity:
+          type: string
+        read:
+          type: boolean
+      required:
+      - body
+      - created_at
+      - id
+      - kind
+      - read
+      - severity
+      - title
+    NotificationList:
+      type: object
+      properties:
+        unread:
+          type: integer
+        notifications:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+      required:
+      - notifications
+      - unread
+    OwnSubscription:
+      type: object
+      properties:
+        status:
+          type: string
+          nullable: true
+        plan_name:
+          type: string
+          nullable: true
+        current_period_end:
+          type: string
+          format: date
+          nullable: true
+        grace_until:
+          type: string
+          format: date
+          nullable: true
+        payment_reports:
+          type: array
+          items:
+            $ref: '#/components/schemas/Report'
+        grace_extensions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Extension'
+      required:
+      - current_period_end
+      - grace_extensions
+      - grace_until
+      - payment_reports
+      - plan_name
+      - status
     PatchedPolicy:
       type: object
       properties:
@@ -1936,6 +2337,60 @@ components:
       - method
       - paid_on
       - reference
+    PaymentReport:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        subscription_id:
+          type: string
+          format: uuid
+          readOnly: true
+        tenant_id:
+          type: string
+          format: uuid
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          maxLength: 3
+        paid_on:
+          type: string
+          format: date
+        reference:
+          type: string
+          maxLength: 120
+        status:
+          $ref: '#/components/schemas/PaymentReportStatusEnum'
+        resolution_note:
+          type: string
+          maxLength: 300
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - amount
+      - created_at
+      - currency
+      - id
+      - paid_on
+      - subscription_id
+      - tenant_id
+    PaymentReportStatusEnum:
+      enum:
+      - pending
+      - verified
+      - rejected
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `verified` - Verified
+        * `rejected` - Rejected
     Permission:
       type: object
       properties:
@@ -2219,6 +2674,60 @@ components:
             type: string
       required:
       - recovery_codes
+    Report:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        currency:
+          type: string
+        paid_on:
+          type: string
+          format: date
+        reference:
+          type: string
+        status:
+          type: string
+        resolution_note:
+          type: string
+      required:
+      - amount
+      - created_at
+      - currency
+      - id
+      - paid_on
+      - reference
+      - resolution_note
+      - status
+    ReportInput:
+      type: object
+      properties:
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+        paid_on:
+          type: string
+          format: date
+        reference:
+          type: string
+          maxLength: 120
+      required:
+      - amount
+      - currency
+      - paid_on
+      - reference
     ResetSecondFactorInput:
       type: object
       properties:
@@ -2372,24 +2881,6 @@ components:
         * `DEL` - DEL
         * `CON` - CON
         * `AUD` - AUD
-    StatusEnum:
-      enum:
-      - trialing
-      - active
-      - grace
-      - restricted
-      - suspended
-      - cancelled
-      - expired_trial
-      type: string
-      description: |-
-        * `trialing` - Trialing
-        * `active` - Active
-        * `grace` - Grace
-        * `restricted` - Restricted
-        * `suspended` - Suspended
-        * `cancelled` - Cancelled
-        * `expired_trial` - Expired Trial
     StatusInput:
       type: object
       properties:
@@ -2414,7 +2905,7 @@ components:
         plan_name:
           type: string
         status:
-          $ref: '#/components/schemas/StatusEnum'
+          $ref: '#/components/schemas/SubscriptionStatusEnum'
         billing_cycle:
           $ref: '#/components/schemas/BillingCycleEnum'
         billing_currency:
@@ -2458,6 +2949,24 @@ components:
       - started_on
       - status
       - tenant_id
+    SubscriptionStatusEnum:
+      enum:
+      - trialing
+      - active
+      - grace
+      - restricted
+      - suspended
+      - cancelled
+      - expired_trial
+      type: string
+      description: |-
+        * `trialing` - Trialing
+        * `active` - Active
+        * `grace` - Grace
+        * `restricted` - Restricted
+        * `suspended` - Suspended
+        * `cancelled` - Cancelled
+        * `expired_trial` - Expired Trial
     Tenant:
       type: object
       properties:
@@ -2573,6 +3082,17 @@ components:
       required:
       - membership_id
       - name
+    VerifyReportInput:
+      type: object
+      properties:
+        method:
+          type: string
+          maxLength: 32
+        period_end:
+          type: string
+          format: date
+      required:
+      - method
   securitySchemes:
     identitySession:
       type: apiKey

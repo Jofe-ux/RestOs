@@ -16,7 +16,11 @@ from channels.generic.websocket import AsyncJsonWebsocketConsumer
 
 from apps.tenancy.context import revalidate_membership, tenant_context
 
+from .services import replay, stream_head
+
 ALLOWED_CHANNELS = {"tenant"}
+STREAM_OF_CHANNEL = {"tenant": "t"}
+REPLAY_LIMIT = 500
 CLOSE_UNAUTHENTICATED = 4401
 
 
@@ -28,6 +32,15 @@ def group_name(tenant_id: uuid.UUID, channel: str) -> str:
 def _validate_session(tenant_id, membership_id) -> bool:
     with tenant_context(tenant_id, membership_id):
         return revalidate_membership()
+
+
+@database_sync_to_async
+def _replay(tenant_id, membership_id, stream: str, after: int) -> tuple[list[dict], int] | None:
+    """Eventos posteriores a ``after`` desde PostgreSQL; ``None`` si la membresía ya no es válida."""
+    with tenant_context(tenant_id, membership_id):
+        if not revalidate_membership():
+            return None
+        return replay(stream, after, REPLAY_LIMIT), stream_head(stream)
 
 
 class TenantConsumer(AsyncJsonWebsocketConsumer):
@@ -45,11 +58,13 @@ class TenantConsumer(AsyncJsonWebsocketConsumer):
             await self.close(code=CLOSE_UNAUTHENTICATED)
             return
         self.tenant_id = tenant_id
+        self.membership_id = membership_id
         self.groups_joined: set[str] = set()
         await self.accept()
 
     async def receive_json(self, content, **kwargs):
-        if not isinstance(content, dict) or set(content) - {"type", "channel"}:
+        allowed = {"type", "channel", "after"} if isinstance(content, dict) and content.get("type") == "resume" else {"type", "channel"}
+        if not isinstance(content, dict) or set(content) - allowed:
             # Claves no previstas (p. ej. tenant_id o group): el cliente no decide el ámbito.
             await self.send_json({"type": "error", "code": "invalid_message"})
             return
@@ -64,8 +79,28 @@ class TenantConsumer(AsyncJsonWebsocketConsumer):
             await self.channel_layer.group_add(name, self.channel_name)
             self.groups_joined.add(name)
             await self.send_json({"type": "subscribed", "channel": channel})
+        elif kind == "resume":
+            await self._resume(channel, content.get("after"))
         else:
             await self.send_json({"type": "error", "code": "invalid_message"})
+
+    async def _resume(self, channel, after):
+        """El cliente detectó un hueco o se reconectó: recibe, en orden, lo posterior a ``after``."""
+        if channel not in ALLOWED_CHANNELS:
+            await self.send_json({"type": "error", "code": "forbidden_channel"})
+            return
+        if not isinstance(after, int) or isinstance(after, bool) or after < 0:
+            await self.send_json({"type": "error", "code": "invalid_message"})
+            return
+        result = await _replay(self.tenant_id, self.membership_id, STREAM_OF_CHANNEL[channel], after)
+        if result is None:
+            await self.close(code=CLOSE_UNAUTHENTICATED)
+            return
+        events, head = result
+        for event in events:
+            await self.send_json({"type": "event", **event})
+        last = events[-1]["seq"] if events else after
+        await self.send_json({"type": "resumed", "channel": channel, "head": head, "more": last < head})
 
     async def event_message(self, event):
         await self.send_json({"type": "event", **event["payload"]})

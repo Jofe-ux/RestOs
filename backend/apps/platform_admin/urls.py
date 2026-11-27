@@ -31,5 +31,11 @@ urlpatterns = [
     path(P + "billing-policies/", v.PolicyListView.as_view(), name="platform-policies"),
     path(P + "billing-policies/<uuid:policy_id>/", v.PolicyDetailView.as_view(), name="platform-policy"),
     path(P + "identities/reset-second-factor/", v.IdentitySecondFactorView.as_view(), name="platform-reset-mfa"),
+    path(P + "payment-reports/", v.PaymentReportListView.as_view(), name="platform-reports"),
+    path(P + "payment-reports/<uuid:report_id>/verify/", v.PaymentReportVerifyView.as_view(), name="platform-report-verify"),
+    path(P + "payment-reports/<uuid:report_id>/reject/", v.PaymentReportRejectView.as_view(), name="platform-report-reject"),
+    path(P + "grace-requests/", v.GraceRequestListView.as_view(), name="platform-grace-requests"),
+    path(P + "grace-requests/<uuid:request_id>/approve/", v.GraceRequestApproveView.as_view(), name="platform-grace-approve"),
+    path(P + "grace-requests/<uuid:request_id>/reject/", v.GraceRequestRejectView.as_view(), name="platform-grace-reject"),
     path(P + "audit/", v.AuditListView.as_view(), name="platform-audit"),
 ]

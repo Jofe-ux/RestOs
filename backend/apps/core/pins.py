@@ -25,6 +25,7 @@ from apps.audit.services import record
 from apps.tenancy.context import get_current_tenant_id, tenant_context
 
 from .models import Device, Membership, MembershipBranchRole, MembershipPin, PinAttempt, PinTerminalState, TenantSetting
+from .notifications import STAFF_PERMISSION, notify
 
 SALT = "restoos.device"
 COOKIE = "restoos_device"
@@ -167,6 +168,11 @@ def _verify(tenant_id, device_id, token, membership_id, pin) -> PinResult:
             credential.blocked_at = now
             credential.save(update_fields=["blocked_at", "updated_at"])
             record("pin.blocked", "Membership", member.pk, branch_id=device.branch_id)
+            notify(
+                f"pin.blocked:{credential.pk}:{now.isoformat()}", "pin.blocked", "PIN bloqueado",
+                f"El PIN de {member.display_name} quedó bloqueado por intentos fallidos.", severity="warning",
+                permission=STAFF_PERMISSION, branch_id=device.branch_id,
+            )
             result = PinResult(False, "pin_blocked")
     since = now - C_WINDOW
     if device.locked_until:
@@ -175,6 +181,11 @@ def _verify(tenant_id, device_id, token, membership_id, pin) -> PinResult:
         device.locked_until = now + C_LOCK
         device.save(update_fields=["locked_until", "updated_at"])
         record("terminal.locked", "Device", device.pk, branch_id=device.branch_id)
+        notify(
+            f"terminal.locked:{device.pk}:{now.isoformat()}", "terminal.locked", "Terminal bloqueada",
+            f"«{device.name}» se bloqueó por intentos fallidos.", severity="warning",
+            permission=STAFF_PERMISSION, branch_id=device.branch_id,
+        )
         result = PinResult(False, "terminal_locked", int(C_LOCK.total_seconds()))
     return result
 

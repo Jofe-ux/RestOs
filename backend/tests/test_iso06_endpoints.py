@@ -23,6 +23,14 @@ def _role(tenant):
         return Role.objects.get(base_code="PRO").pk
 
 
+def _notification(tenant):
+    from apps.core.notifications import notify
+    from apps.tenancy.context import tenant_context
+
+    with tenant_context(tenant.id):
+        return notify("iso06", "prueba", "Prueba").pk
+
+
 # plantilla de ruta -> función que devuelve el id de un recurso del tenant indicado
 RESOURCE_OF = {
     "/api/v1/branches/{id}/": lambda tenant: tenant.branches[0].id,
@@ -31,6 +39,7 @@ RESOURCE_OF = {
     "/api/v1/devices/{device_id}/revoke/": _device,
     "/api/v1/employees/{membership_id}/roles/": lambda tenant: tenant.membership.id,
     "/api/v1/roles/{role_id}/": _role,
+    "/api/v1/notifications/{notification_id}/read/": _notification,
     "/api/v1/employees/{membership_id}/invitation/": lambda tenant: tenant.membership.id,
 }
 

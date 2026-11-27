@@ -5,8 +5,10 @@ from rest_framework import serializers
 from apps.billing.models import (
     BillingCycle,
     BillingPolicy,
+    GraceExtension,
     LimitKey,
     Module,
+    PaymentReport,
     Plan,
     PlatformAuditLog,
     Subscription,
@@ -35,6 +37,32 @@ class ReasonSerializer(serializers.Serializer):
 class ResetSecondFactorInput(serializers.Serializer):
     email = serializers.EmailField(max_length=254)
     reason = serializers.CharField(max_length=300, min_length=10)
+
+
+class PaymentReportSerializer(serializers.ModelSerializer):
+    tenant_id = serializers.UUIDField(source="subscription.tenant_id")
+
+    class Meta:
+        model = PaymentReport
+        fields = ["id", "subscription_id", "tenant_id", "amount", "currency", "paid_on", "reference", "status",
+                  "resolution_note", "created_at"]
+
+
+class VerifyReportInput(serializers.Serializer):
+    method = serializers.CharField(max_length=32)
+    period_end = serializers.DateField(required=False)
+
+
+class GraceRequestSerializer(serializers.ModelSerializer):
+    tenant_id = serializers.UUIDField(source="subscription.tenant_id")
+
+    class Meta:
+        model = GraceExtension
+        fields = ["id", "subscription_id", "tenant_id", "reason", "status", "extra_days", "applies_to_period_end", "created_at"]
+
+
+class ApproveGraceInput(serializers.Serializer):
+    extra_days = serializers.IntegerField(min_value=1, max_value=90)
 
 
 class ModuleSerializer(serializers.ModelSerializer):

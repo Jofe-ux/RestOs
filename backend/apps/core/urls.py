@@ -1,7 +1,7 @@
 from django.urls import path
 from rest_framework.routers import DefaultRouter
 
-from .api import roles, staff
+from .api import data, roles, staff
 from .api.views import BranchViewSet, MeView
 
 router = DefaultRouter(trailing_slash=True)
@@ -13,6 +13,9 @@ urlpatterns = [
     path("employees/", staff.EmployeeListView.as_view(), name="employees"),
     path("employees/<uuid:membership_id>/pin/", staff.EmployeePinView.as_view(), name="employee-pin"),
     path("employees/<uuid:membership_id>/status/", staff.EmployeeStatusView.as_view(), name="employee-status"),
+    path("notifications/", data.NotificationListView.as_view(), name="notifications"),
+    path("notifications/<uuid:notification_id>/read/", data.NotificationReadView.as_view(), name="notification-read"),
+    path("export/", data.ExportView.as_view(), name="export"),
     path("permissions/", roles.PermissionListView.as_view(), name="permissions"),
     path("roles/", roles.RoleListView.as_view(), name="roles"),
     path("roles/<uuid:role_id>/", roles.RoleDetailView.as_view(), name="role"),

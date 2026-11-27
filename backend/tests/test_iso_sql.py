@@ -18,8 +18,9 @@ TENANT_TABLES = [
     "branches", "memberships", "branch_settings", "audit_log", "outbox_events", "tenant_event_counters", "idempotency_keys",
     "roles", "membership_branch_roles", "employee_profiles", "tenant_settings", "payment_methods", "role_permissions",
     "devices", "membership_pins", "pin_terminal_states", "pin_attempts",
+    "notifications", "notification_reads",
 ]
-APPEND_ONLY_TABLES = {"audit_log", "pin_attempts"}  # clase A (MODELO_DATOS §16)
+APPEND_ONLY_TABLES = {"audit_log", "pin_attempts", "notifications", "notification_reads"}  # clase A (MODELO_DATOS §16)
 PLATFORM_TABLES = [
     "tenants", "identities", "identity_memberships", "modules", "plans", "plan_prices", "plan_modules", "plan_limits",
     "tenant_modules", "tenant_limit_overrides", "billing_policies", "subscriptions", "subscription_payments",

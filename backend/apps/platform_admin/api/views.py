@@ -9,7 +9,9 @@ from rest_framework.views import APIView
 from apps.billing import services as billing
 from apps.billing.models import (
     BillingPolicy,
+    GraceExtension,
     Module,
+    PaymentReport,
     Plan,
     PlatformAuditLog,
     Subscription,
@@ -340,6 +342,66 @@ class IdentitySecondFactorView(PlatformView):
         data = _valid(s.ResetSecondFactorInput, request)
         if not services.reset_identity_second_factor(actor=request.user.actor, **data):
             return Response({"code": "not_found", "message": "No existe una cuenta con ese correo."}, status=404)
+        return Response(status=204)
+
+
+def _listing(request, model, serializer):
+    queryset = model.objects.select_related("subscription").order_by("created_at", "id")
+    if wanted := request.query_params.get("status", "pending"):
+        queryset = queryset.filter(status=wanted)
+    return Response(serializer(_page(request, queryset), many=True).data)
+
+
+class PaymentReportListView(PlatformView):
+    required_permissions = {"get": "platform.subscription.view"}
+
+    @extend_schema(responses={200: s.PaymentReportSerializer(many=True)})
+    def get(self, request):
+        return _listing(request, PaymentReport, s.PaymentReportSerializer)
+
+
+class PaymentReportVerifyView(PlatformView):
+    required_permissions = {"post": "platform.payment.register"}
+
+    @extend_schema(request=s.VerifyReportInput, responses={204: None})
+    def post(self, request, report_id):
+        billing.verify_payment_report(report_id, actor=request.user.actor, **_valid(s.VerifyReportInput, request))
+        return Response(status=204)
+
+
+class PaymentReportRejectView(PlatformView):
+    required_permissions = {"post": "platform.payment.register"}
+
+    @extend_schema(request=s.ReasonSerializer, responses={204: None})
+    def post(self, request, report_id):
+        billing.reject_payment_report(report_id, actor=request.user.actor, **_valid(s.ReasonSerializer, request))
+        return Response(status=204)
+
+
+class GraceRequestListView(PlatformView):
+    required_permissions = {"get": "platform.subscription.view"}
+
+    @extend_schema(responses={200: s.GraceRequestSerializer(many=True)})
+    def get(self, request):
+        return _listing(request, GraceExtension, s.GraceRequestSerializer)
+
+
+class GraceRequestApproveView(PlatformView):
+    required_permissions = {"post": "platform.subscription.manage"}
+
+    @extend_schema(request=s.ApproveGraceInput, responses={204: None})
+    def post(self, request, request_id):
+        billing.resolve_grace_request(request_id, actor=request.user.actor, **_valid(s.ApproveGraceInput, request))
+        return Response(status=204)
+
+
+class GraceRequestRejectView(PlatformView):
+    required_permissions = {"post": "platform.subscription.manage"}
+
+    @extend_schema(request=s.ReasonSerializer, responses={204: None})
+    def post(self, request, request_id):
+        reason = _valid(s.ReasonSerializer, request)["reason"]
+        billing.resolve_grace_request(request_id, actor=request.user.actor, extra_days=None, reason=reason)
         return Response(status=204)
 
 

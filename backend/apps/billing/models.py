@@ -234,6 +234,7 @@ class PaymentReport(PlatformModel):
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     resolved_by = models.CharField(max_length=120, blank=True)
     resolved_payment = models.ForeignKey(SubscriptionPayment, on_delete=models.PROTECT, null=True, blank=True)
+    resolution_note = models.CharField(max_length=300, blank=True, default="", db_default="")
 
     class Meta:
         db_table = "payment_reports"

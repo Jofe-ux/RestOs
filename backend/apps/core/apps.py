@@ -13,3 +13,9 @@ class CoreConfig(AppConfig):
         from .pins import check_terminal_session
 
         register_session_check(check_terminal_session)  # sesiones abiertas con PIN
+
+        from apps.billing import hooks as billing_hooks
+
+        from .notifications import notify_subscription
+
+        billing_hooks.register_notifier(notify_subscription)

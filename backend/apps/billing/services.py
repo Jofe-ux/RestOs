@@ -21,6 +21,7 @@ from .models import (
     BillingPolicy,
     GraceExtension,
     Module,
+    PaymentReport,
     PlanModule,
     PlatformAuditLog,
     Subscription,
@@ -110,7 +111,40 @@ def _apply(sub: Subscription, result: Evaluation, actor: str) -> bool:
     sub.save(using=DB)
     if previous != sub.status:
         _audit(actor, "subscription.status", sub, sub.tenant_id, before=previous, after=sub.status)
+        if sub.status in STATUS_NOTICES:
+            title, severity = STATUS_NOTICES[sub.status]
+            _later(sub.tenant_id, f"subscription:{sub.pk}:{sub.status}:{sub.current_period_end}", "subscription.status",
+                   title, f"Vencimiento: {sub.current_period_end}.", severity)
     return True
+
+
+STATUS_NOTICES = {
+    "grace": ("La suscripción está en periodo de gracia", "warning"),
+    "restricted": ("La suscripción quedó restringida", "critical"),
+    "expired_trial": ("La prueba gratuita terminó", "critical"),
+    "suspended": ("La cuenta quedó suspendida", "critical"),
+}
+
+
+def _later(tenant_id, key, kind, title, body, severity="info") -> None:
+    """El aviso se escribe en el restaurante solo si la operación de plataforma se confirma."""
+    transaction.on_commit(lambda: hooks.notify(tenant_id, key, kind, title, body, severity), using=DB)
+
+
+def send_due_notices(now: dt.datetime | None = None) -> int:
+    """Avisos previos al vencimiento según la política (RN-SUB-2). Repetirlo no duplica avisos."""
+    sent = 0
+    for sub in Subscription.objects.filter(status__in=["trialing", "active"]).select_related("billing_policy"):
+        remaining = (sub.current_period_end - local_now(sub.tenant_id, now).date()).days
+        due = [d for d in sub.billing_policy.notice_days if 0 < remaining <= d]
+        if due:
+            step = min(due)
+            hooks.notify(
+                sub.tenant_id, f"subscription:{sub.pk}:due:{sub.current_period_end}:{step}", "subscription.due",
+                "La suscripción vence pronto", f"Vence el {sub.current_period_end} (en {remaining} días).", "warning",
+            )
+            sent += 1
+    return sent
 
 
 def reevaluate(subscription_id: uuid.UUID, now: dt.datetime | None = None, actor: str = "system") -> bool:
@@ -123,7 +157,9 @@ def reevaluate(subscription_id: uuid.UUID, now: dt.datetime | None = None, actor
 
 def evaluate_all(now: dt.datetime | None = None) -> int:
     ids = list(Subscription.objects.exclude(status__in=["cancelled", "suspended"]).values_list("id", flat=True))
-    return sum(reevaluate(i, now) for i in ids)
+    changed = sum(reevaluate(i, now) for i in ids)
+    send_due_notices(now)
+    return changed
 
 
 # ------------------------------------------------------------------ módulos
@@ -476,3 +512,54 @@ def update_policy(policy_id: uuid.UUID, changes: dict, *, actor: str) -> Billing
         policy.save(using=DB)
         _audit(actor, "policy.update", policy, before=before, after={k: str(v) for k, v in changes.items()})
         return policy
+
+
+# ------------------------------------------------------------------ solicitudes de los restaurantes
+def _pending(model, pk):
+    item = model.objects.select_for_update().get(pk=pk)
+    if item.status != "pending":
+        raise InvalidTransition("La solicitud ya fue resuelta.")
+    return item
+
+
+def verify_payment_report(report_id: uuid.UUID, *, actor: str, method: str, period_end: dt.date | None = None) -> None:
+    """Convierte un reporte en un pago verificado (RN-SUB-9)."""
+    with transaction.atomic(using=DB):
+        report = _pending(PaymentReport, report_id)
+        payment = register_payment(
+            report.subscription_id, actor=actor, amount=report.amount, currency=report.currency, method=method,
+            reference=report.reference, paid_on=report.paid_on, period_end=period_end,
+        )
+        report.status, report.resolved_by, report.resolved_payment = "verified", actor, payment
+        report.save(using=DB)
+        sub = report.subscription
+        _audit(actor, "payment_report.verify", report, sub.tenant_id)
+        _later(sub.tenant_id, f"report:{report.pk}", "billing.report_verified", "Pago verificado",
+               f"Se verificó el pago {report.reference}.")
+
+
+def reject_payment_report(report_id: uuid.UUID, *, actor: str, reason: str) -> None:
+    with transaction.atomic(using=DB):
+        report = _pending(PaymentReport, report_id)
+        report.status, report.resolved_by, report.resolution_note = "rejected", actor, reason.strip()[:300]
+        report.save(using=DB)
+        sub = report.subscription
+        _audit(actor, "payment_report.reject", report, sub.tenant_id, reason=report.resolution_note)
+        _later(sub.tenant_id, f"report:{report.pk}", "billing.report_rejected", "Pago rechazado",
+               f"{report.reference}: {report.resolution_note}", "warning")
+
+
+def resolve_grace_request(extension_id: uuid.UUID, *, actor: str, extra_days: int | None, reason: str = "") -> None:
+    """Aprueba (``extra_days``) o rechaza una solicitud de extensión (RN-SUB-12)."""
+    with transaction.atomic(using=DB):
+        extension = _pending(GraceExtension, extension_id)
+        tenant_id = extension.subscription.tenant_id
+        if extra_days:
+            approve_grace_extension(extension.pk, actor=actor, extra_days=extra_days)
+            title, body = "Extensión de gracia aprobada", f"{extra_days} días adicionales."
+        else:
+            extension.status, extension.approved_by = "rejected", actor
+            extension.save(using=DB)
+            _audit(actor, "grace.reject", extension, tenant_id, reason=reason)
+            title, body = "Extensión de gracia rechazada", reason.strip()[:300]
+        _later(tenant_id, f"grace:{extension.pk}", "billing.grace", title, body)

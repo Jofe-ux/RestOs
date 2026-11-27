@@ -200,3 +200,30 @@ class PinAttempt(TenantModel):
             models.Index(fields=["tenant_id", "device", "at"], name="pin_attempt_device_idx"),
             models.Index(fields=["tenant_id", "membership_id", "at"], name="pin_attempt_member_idx"),
         ]
+
+
+# ---------------------------------------------------------------- notificaciones internas
+class Notification(TenantModel):
+    updated_at = None
+    kind = models.CharField(max_length=60)
+    title = models.CharField(max_length=160)
+    body = models.CharField(max_length=400, blank=True)
+    severity = models.CharField(max_length=10, default="info")  # info | warning | critical
+    dedup_key = models.CharField(max_length=200)
+    required_permission = models.CharField(max_length=80, blank=True)  # "" = todos los miembros
+    branch_id = models.UUIDField(null=True, blank=True)
+
+    class Meta:
+        db_table = "notifications"
+        constraints = [models.UniqueConstraint(fields=["tenant_id", "dedup_key"], name="notification_dedup_uniq")]
+        indexes = [models.Index(fields=["tenant_id", "created_at"], name="notification_time_idx")]
+
+
+class NotificationRead(TenantModel):
+    updated_at = None
+    notification = models.ForeignKey(Notification, on_delete=models.CASCADE, db_constraint=False, related_name="reads")
+    membership = models.ForeignKey(Membership, on_delete=models.PROTECT, db_constraint=False, related_name="+")
+
+    class Meta:
+        db_table = "notification_reads"
+        constraints = [models.UniqueConstraint(fields=["notification", "membership"], name="notification_read_uniq")]

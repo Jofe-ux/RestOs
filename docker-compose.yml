@@ -58,5 +58,31 @@ services:
         condition: service_healthy
     command: uvicorn config.asgi:application --host 0.0.0.0 --port 8000 --reload
 
+  worker:
+    build: ./backend
+    env_file: .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: celery -A config worker --loglevel=info --concurrency=2
+
+  beat:
+    build: ./backend
+    env_file: .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+    volumes:
+      - ./backend:/app
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: celery -A config beat --loglevel=info --schedule=/tmp/celerybeat-schedule
+
 volumes:
   pgdata:

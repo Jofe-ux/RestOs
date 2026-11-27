@@ -154,6 +154,7 @@ CELERY_TASK_ALWAYS_EAGER = False
 CELERY_BEAT_SCHEDULE = {
     "billing-evaluate-subscriptions": {"task": "billing.evaluate_subscriptions", "schedule": 3600.0},
     "provisioning-sweep": {"task": "provisioning.sweep", "schedule": 300.0},
+    "realtime-publish": {"task": "realtime.publish", "schedule": 2.0},
 }
 
 TEMPLATES = [

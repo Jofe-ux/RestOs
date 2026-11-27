@@ -49,3 +49,17 @@ def register_pendings(fn: Callable[[uuid.UUID], bool]) -> None:
 
 def has_pendings(membership_id: uuid.UUID) -> bool:
     return any(fn(membership_id) for fn in _pendings)
+
+
+_notifiers: list[Callable] = []
+
+
+def register_notifier(fn: Callable) -> None:
+    """``fn(tenant_id, key, kind, title, body, severity)``: avisa al restaurante (RN-SUB-2)."""
+    if fn not in _notifiers:
+        _notifiers.append(fn)
+
+
+def notify(tenant_id: uuid.UUID, key: str, kind: str, title: str, body: str, severity: str = "info") -> None:
+    for fn in _notifiers:
+        fn(tenant_id, key, kind, title, body, severity)
