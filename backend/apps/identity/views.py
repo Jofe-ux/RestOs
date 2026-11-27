@@ -99,6 +99,29 @@ class SelectView(APIView):
         return Response({"tenant_id": str(tenant_id), "membership_id": str(membership_id)})
 
 
+class SessionStateSerializer(serializers.Serializer):
+    authenticated = serializers.BooleanField()
+    memberships = MembershipOptionSerializer(many=True)
+    current = MembershipOptionSerializer(allow_null=True)
+
+
+class SessionView(APIView):
+    """Estado de la sesión para el frontend: quién ha entrado y qué restaurante está elegido."""
+
+    subscription_exempt = True
+    authentication_classes = [IdentitySessionAuthentication]
+    permission_classes = [AllowAny]
+
+    @extend_schema(responses={200: SessionStateSerializer})
+    def get(self, request):
+        if request.user is None:
+            return Response({"authenticated": False, "memberships": [], "current": None})
+        memberships = services.list_memberships(request.user.identity_id)
+        selected = request._request.session.get("membership_id")
+        current = next((m for m in memberships if m["membership_id"] == selected), None)
+        return Response({"authenticated": True, "memberships": memberships, "current": current})
+
+
 class LogoutView(APIView):
     subscription_exempt = True
     authentication_classes = [IdentitySessionAuthentication]

@@ -149,7 +149,39 @@ Auditoría `audit_log` (clase A), outbox con secuencia por flujo y publicador, i
 6. Listados paginados solo con `offset` (50 por página), sin total.
 7. Sin pantallas de superadministrador en el frontend.
 
+## Bloque 6 — Pantallas de acceso del restaurante (hecho)
+
+**Qué existe**
+
+| Pantalla | Detalle |
+|---|---|
+| `/ingresar` | Correo y contraseña; mensajes para credenciales no válidas, demasiados intentos, 2FA no disponible y fallo del servidor |
+| `/ingresar/restaurante` | Selección y cambio de restaurante; con uno solo se entra directamente |
+| `/invitacion#token=…` | Define la contraseña; el token se retira de la dirección |
+| Panel `/app` | Exige sesión con restaurante; la cabecera muestra el restaurante activo, el cambio y el cierre de sesión |
+| API | `GET /api/v1/auth/session/` (estado de la sesión) |
+
+Al cambiar de restaurante o salir se descarta todo lo cargado en el navegador. La guarda del frontend es solo comodidad: la autorización la hace el servidor.
+
+**Pruebas**: `frontend/src/test/auth.test.tsx` (14) y estado de sesión en `tests/test_identity_login.py`. Recorrido manual en el navegador contra el backend local (2026-11-27), a 1440 px y 375 px: invitación, segunda invitación del mismo correo, login, selección, cambio, cierre, redirección del panel y contraseña errónea. Sin desplazamiento horizontal a 375 px.
+
+**Decisiones**
+
+| ID | Decisión | Motivo |
+|---|---|---|
+| D-31 | No se muestran las pestañas de PIN, el campo 2FA ni «¿Olvidaste tu contraseña?» del diseño | No hay función detrás todavía |
+| D-32 | El botón principal usa `primary` y no `primary-container` | Contraste del texto blanco |
+| D-33 | En móvil el panel del restaurante oculta el indicador de servidor | Deja sitio al nombre del restaurante; la falta de conexión la avisa el banner |
+
+**Límites y pendientes de este bloque**
+
+1. Sin recuperación de contraseña, 2FA de restaurante ni ingreso con PIN.
+2. Las pantallas de superadministrador (`/admin`) siguen siendo de muestra y sin acceso protegido; no muestran datos.
+3. El menú aún no se filtra por permisos ni módulos habilitados.
+4. No se avisa en el panel del estado de la suscripción (gracia, restringido).
+5. Sin pruebas automáticas en navegador real ni auditoría de accesibilidad.
+
 ## Siguientes bloques (orden propuesto)
 
-6. Permisos y roles (matriz completa), invitaciones de empleados, TOTP de restaurante y PIN (P-26).
-7. Pantallas de invitación, login, selección de restaurante y superadministrador en el frontend.
+7. Permisos y roles (matriz completa), invitaciones de empleados, TOTP de restaurante y PIN (P-26).
+8. Pantallas de superadministrador.

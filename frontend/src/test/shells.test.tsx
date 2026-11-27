@@ -19,13 +19,29 @@ function renderAt(path: string) {
   )
 }
 
+const MEMBER = { membership_id: 'm1', tenant_id: 't1', name: 'La Terraza' }
+
+/** Servidor simulado: sesión con restaurante elegido y el estado de salud indicado. */
+function stubServer(health: () => Response = () => new Response(JSON.stringify({ status: 'ready', database: 'ok', redis: 'ok' }))) {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn((url: string) =>
+      Promise.resolve(
+        url.includes('/auth/session/')
+          ? new Response(JSON.stringify({ authenticated: true, memberships: [MEMBER], current: MEMBER }))
+          : health(),
+      ),
+    ),
+  )
+}
+
 afterEach(() => vi.restoreAllMocks())
 
 describe('shells de la fase 0', () => {
-  it('el shell del restaurante carga con el menú agrupado canónico', () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(JSON.stringify({ status: 'ready', database: 'ok', redis: 'ok' })))))
+  it('el shell del restaurante carga con el menú agrupado canónico', async () => {
+    stubServer()
     renderAt('/app/dashboard')
-    const nav = screen.getByRole('navigation', { name: es.shell.restaurantSubtitle })
+    const nav = await screen.findByRole('navigation', { name: es.shell.restaurantSubtitle })
     for (const group of restaurantNav) {
       expect(within(nav).getByText(es.nav.groups[group.key as keyof typeof es.nav.groups])).toBeInTheDocument()
       for (const item of group.items) {
@@ -38,7 +54,7 @@ describe('shells de la fase 0', () => {
   })
 
   it('el shell de superadmin es otro shell (oscuro) con su propio menú', () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(JSON.stringify({ status: 'ready', database: 'ok', redis: 'ok' })))))
+    stubServer()
     const { container } = renderAt('/admin/collections')
     expect(container.querySelector('[data-shell="superadmin"]')).not.toBeNull()
     const nav = screen.getByRole('navigation', { name: es.shell.superadminSubtitle })
@@ -51,13 +67,13 @@ describe('shells de la fase 0', () => {
   })
 
   it('muestra el estado del servidor mediante TanStack Query', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response(JSON.stringify({ status: 'ready', database: 'ok', redis: 'ok' })))))
+    stubServer()
     renderAt('/app/dashboard')
     await waitFor(() => expect(screen.getByText(/Conectado/)).toBeInTheDocument())
   })
 
   it('indica sin conexión si el servidor falla', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response('{}', { status: 503 }))))
+    stubServer(() => new Response('{}', { status: 503 }))
     renderAt('/app/dashboard')
     await waitFor(() => expect(screen.getByText(es.shell.backendDown)).toBeInTheDocument())
   })

@@ -327,3 +327,20 @@ def test_quitar_el_vinculo_elimina_la_fila_del_indice(make_tenant, make_identity
         owner_conn.execute("select set_config('app.tenant_id', %s, true)", [str(t.id)])
         owner_conn.execute("update memberships set identity_id = null where id = %s", [m.id])
     assert not IdentityMembership.objects.filter(membership_id=m.id).exists()
+
+
+def test_estado_de_la_sesion_en_cada_etapa(make_tenant, make_identity, link):
+    a, b = make_tenant("Uno"), make_tenant("Dos")
+    ident = make_identity()
+    m = link(a, ident)
+    link(b, ident)
+    client = _client()
+    url = "/api/v1/auth/session/"
+    assert client.get(url).json() == {"authenticated": False, "memberships": [], "current": None}
+    _login(client, ident.email)
+    state = client.get(url).json()
+    assert state["authenticated"] and state["current"] is None and len(state["memberships"]) == 2
+    client.post(SELECT, {"membership_id": str(m.id)}, format="json")
+    assert client.get(url).json()["current"]["name"] == "Uno"
+    client.post(LOGOUT, format="json")
+    assert client.get(url).json()["authenticated"] is False

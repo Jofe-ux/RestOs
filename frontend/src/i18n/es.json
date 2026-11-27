@@ -55,7 +55,8 @@
     "pickShell": "Elige un panel",
     "restaurant": "Panel del restaurante",
     "superadmin": "Superadministración",
-    "openMenu": "Abrir menú"
+    "openMenu": "Abrir menú",
+    "signIn": "Ingresar a mi restaurante"
   },
   "connectivity": {
     "offline": {
@@ -79,5 +80,62 @@
   },
   "kiosk": {
     "kds": "Pantalla de cocina (modo quiosco)"
+  },
+  "auth": {
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "logout": "Cerrar sesión",
+    "changeRestaurant": "Cambiar de restaurante",
+    "brand": {
+      "tagline": "Gestión gastronómica",
+      "headline": "Sala, cocina y caja en un mismo ritmo.",
+      "summary": "Pedidos en tiempo real entre meseros, cocina y caja, con control de inventario y cierres trazables por sucursal.",
+      "live": "Sincronización en vivo entre dispositivos",
+      "isolated": "Datos aislados por restaurante",
+      "pwa": "Web adaptable e instalable (PWA)",
+      "provisional": "{{name}} • nombre provisional"
+    },
+    "login": {
+      "title": "Ingresa a tu restaurante",
+      "description": "Acceso para propietarios, administradores y personal de oficina.",
+      "submit": "Ingresar",
+      "invitationHint": "¿Tienes una invitación pendiente? Abre el enlace que recibiste por correo."
+    },
+    "select": {
+      "title": "Elige un restaurante",
+      "description": "Solo aparecen los restaurantes a los que tienes acceso.",
+      "empty": "Tu cuenta no tiene ningún restaurante activo. Pide acceso a quien lo administra."
+    },
+    "invitation": {
+      "title": "Activa tu acceso",
+      "description": "Define la contraseña con la que ingresarás.",
+      "newPassword": "Contraseña nueva",
+      "repeat": "Repite la contraseña",
+      "hint": "Mínimo {{count}} caracteres.",
+      "submit": "Activar acceso",
+      "tooShort": "La contraseña debe tener al menos {{count}} caracteres.",
+      "mismatch": "Las contraseñas no coinciden.",
+      "existingAccount": "Si ya tenías una cuenta con este correo, se conserva tu contraseña anterior: ingresa con ella.",
+      "doneTitle": "Acceso activado",
+      "done": "Ya puedes ingresar con tu correo y tu contraseña. Si ya tenías una cuenta, usa la contraseña anterior.",
+      "missingTitle": "Falta el enlace de invitación",
+      "missing": "Abre esta página desde el enlace completo que recibiste por correo.",
+      "goToLogin": "Ir a ingresar"
+    },
+    "session": {
+      "checking": "Comprobando tu sesión…",
+      "failed": "No se pudo contactar con el servidor.",
+      "retry": "Reintentar"
+    },
+    "errors": {
+      "credentials": "El correo o la contraseña no son válidos.",
+      "mfa": "Esta cuenta tiene verificación en dos pasos, que todavía no está disponible. Contacta con soporte.",
+      "throttled": "Demasiados intentos. Espera un minuto y vuelve a probar.",
+      "invitation": "La invitación no es válida o ya venció. Pide que te envíen una nueva.",
+      "membership": "Ese restaurante ya no está disponible para tu cuenta.",
+      "generic": "No se pudo completar la operación. Revisa tu conexión y vuelve a intentarlo."
+    }
   }
 }

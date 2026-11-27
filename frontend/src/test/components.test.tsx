@@ -83,8 +83,16 @@ describe('shell responsive y modo quiosco', () => {
       </QueryClientProvider>,
     )
   it('el menú es un cajón en pantallas pequeñas: se abre y se cierra', async () => {
-    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response('{}', { status: 503 }))))
+    const member = { membership_id: 'm1', tenant_id: 't1', name: 'La Terraza' }
+    const session = JSON.stringify({ authenticated: true, memberships: [member], current: member })
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string) =>
+        Promise.resolve(url.includes('/auth/session/') ? new Response(session) : new Response('{}', { status: 503 })),
+      ),
+    )
     renderAt('/app/dashboard')
+    await screen.findByRole('button', { name: 'Abrir menú' })
     const menu = document.getElementById('main-menu')!
     expect(menu).toHaveAttribute('data-open', 'false')
     expect(menu.className).toContain('-translate-x-full')

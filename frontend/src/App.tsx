@@ -1,4 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { AcceptInvitation } from './auth/AcceptInvitation'
+import { Login } from './auth/Login'
+import { RequireRestaurant } from './auth/RequireRestaurant'
+import { SelectRestaurant } from './auth/SelectRestaurant'
 import { Home } from './pages/Home'
 import { Kiosk } from './pages/Kiosk'
 import { Placeholder } from './pages/Placeholder'
@@ -9,7 +13,17 @@ export function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/app" element={<Shell groups={restaurantNav} variant="restaurant" />}>
+      <Route path="/ingresar" element={<Login />} />
+      <Route path="/ingresar/restaurante" element={<SelectRestaurant />} />
+      <Route path="/invitacion" element={<AcceptInvitation />} />
+      <Route
+        path="/app"
+        element={
+          <RequireRestaurant>
+            <Shell groups={restaurantNav} variant="restaurant" />
+          </RequireRestaurant>
+        }
+      >
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="*" element={<Placeholder />} />
       </Route>

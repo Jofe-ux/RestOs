@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { SessionMenu } from '../auth/SessionMenu'
 import { brand } from '../brand'
 import { BackendStatus } from '../components/BackendStatus'
 import { ConnectivityBanner } from '../components/ConnectivityBanner'
@@ -94,9 +95,15 @@ export function Shell({ groups, variant }: ShellProps) {
             >
               <Icon name="menu" className="text-[24px]" />
             </button>
-            <span className="text-headline-sm">{brand.name}</span>
+            <span className="hidden text-headline-sm sm:inline">{brand.name}</span>
           </div>
-          <BackendStatus />
+          <div className="flex min-w-0 items-center gap-space-sm">
+            {/* En móvil el espacio es del restaurante activo; la falta de conexión la avisa ConnectivityBanner. */}
+            <div className={dark ? '' : 'hidden sm:block'}>
+              <BackendStatus />
+            </div>
+            {!dark && <SessionMenu />}
+          </div>
         </header>
         <main className="min-h-screen px-4 pb-8 pt-20 lg:px-8 lg:pt-24">
           <ConnectivityBanner />

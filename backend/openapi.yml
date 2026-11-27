@@ -84,6 +84,23 @@ paths:
               schema:
                 $ref: '#/components/schemas/SelectResponse'
           description: ''
+  /api/v1/auth/session/:
+    get:
+      operationId: v1_auth_session_retrieve
+      description: 'Estado de la sesión para el frontend: quién ha entrado y qué restaurante
+        está elegido.'
+      tags:
+      - v1
+      security:
+      - identitySession: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionState'
+          description: ''
   /api/v1/branches/:
     get:
       operationId: v1_branches_list
@@ -1439,6 +1456,23 @@ components:
       required:
       - membership_id
       - tenant_id
+    SessionState:
+      type: object
+      properties:
+        authenticated:
+          type: boolean
+        memberships:
+          type: array
+          items:
+            $ref: '#/components/schemas/MembershipOption'
+        current:
+          allOf:
+          - $ref: '#/components/schemas/MembershipOption'
+          nullable: true
+      required:
+      - authenticated
+      - current
+      - memberships
     StatusEnum:
       enum:
       - trialing

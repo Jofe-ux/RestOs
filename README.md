@@ -46,7 +46,7 @@ Pide la contraseña por teclado y muestra una sola vez la dirección `otpauth://
 docker compose run --rm backend python manage.py provision_tenant --slug mi-local --name "Mi Local" --plan "Plan local" --create-plan --admin-name "Ana" --admin-email ana@ejemplo.test --key alta-001
 ```
 
-El correo con el enlace de invitación se imprime en la consola. El token se canjea en `POST /api/v1/auth/invitations/accept/` (la pantalla del frontend aún no existe).
+El correo con el enlace de invitación se imprime en la consola. Con el frontend en marcha (`npm run dev`), abre ese enlace para definir la contraseña y entra por `http://localhost:5173/ingresar`.
 
 ### Si la base ya existía antes del aprovisionamiento
 
