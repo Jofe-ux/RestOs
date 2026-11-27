@@ -354,3 +354,76 @@ def test_la_invitacion_de_otro_restaurante_no_se_puede_reenviar(make_tenant, api
     with sql_session("app") as cur:
         cur.execute("select auth.create_invitation(%s, %s)", [member, "y" * 64])
         assert cur.fetchone()[0] is None
+
+
+# ------------------------------------------------------------------ recuperación del segundo factor
+def test_codigos_de_respaldo_nuevos_anulan_los_anteriores():
+    ident, secret, old, client = _enrolled()
+    url = API + "auth/mfa/recovery-codes/"
+    assert client.post(url, {"code": old[0]}, format="json").status_code == 400  # exige la aplicación
+    fresh = client.post(url, {"code": _code(secret)}, format="json")
+    assert fresh.status_code == 200 and len(fresh.json()["recovery_codes"]) == 10
+    assert _login(_client(), ident.email, code=old[1]).status_code == 401
+    assert _login(_client(), ident.email, code=fresh.json()["recovery_codes"][0]).status_code == 200
+
+
+def _staff_client(role="superadmin"):
+    from apps.platform_admin import services as platform
+
+    email = f"{role}-{uuid.uuid4().hex[:8]}@ejemplo.test"
+    _, uri = platform.create_user(email, "contrasena-de-plataforma-1", role, actor="pruebas")
+    secret = parse_qs(urlparse(uri).query)["secret"][0]
+    client = _client()
+    login = {"email": email, "password": "contrasena-de-plataforma-1", "code": _code(secret)}
+    assert client.post(API + "platform/auth/login/", login, format="json").status_code == 200
+    client.email, client.secret = email, secret
+    return client
+
+
+def test_la_plataforma_restablece_el_segundo_factor_con_motivo_auditoria_y_aviso(django_capture_on_commit_callbacks):
+    from apps.billing.models import PlatformAuditLog
+
+    ident, _, _, open_session = _enrolled()
+    staff = _staff_client()
+    url = API + "platform/identities/reset-second-factor/"
+    assert staff.post(url, {"email": ident.email, "reason": "corto"}, format="json").status_code == 400
+    assert staff.post(url, {"email": "nadie@ejemplo.test", "reason": "llamada verificada"}, format="json").status_code == 404
+    mail.outbox.clear()
+    done = staff.post(url, {"email": ident.email, "reason": "Llamada verificada al telefono registrado"}, format="json")
+    assert done.status_code == 204
+    assert [m.to for m in mail.outbox] == [[ident.email]]
+    stored = Identity.objects.get(pk=ident.pk)
+    assert not stored.mfa_enabled and stored.mfa_recovery_hashes is None
+    assert not open_session.get(API + "auth/session/").json()["authenticated"]
+    assert _login(_client(), ident.email).status_code == 200  # solo con la contraseña
+    entry = PlatformAuditLog.objects.get(action="identity.reset_second_factor", details__email=ident.email)
+    assert entry.actor == f"platform:{staff.email}" and "Llamada" in entry.reason
+
+
+@pytest.mark.parametrize("role", ["billing", "support", "auditor"])
+def test_solo_el_superadministrador_restablece(role):
+    ident, _, _, _ = _enrolled()
+    r = _staff_client(role).post(
+        API + "platform/identities/reset-second-factor/",
+        {"email": ident.email, "reason": "motivo suficientemente largo"}, format="json",
+    )
+    assert r.status_code == 403
+    assert Identity.objects.get(pk=ident.pk).mfa_enabled
+
+
+def test_restablecer_el_segundo_factor_de_la_plataforma_por_consola():
+    from io import StringIO
+
+    from django.core.management import call_command
+
+    from apps.platform_admin.models import PlatformUser
+
+    staff = _staff_client()
+    out = StringIO()
+    call_command("reset_platform_second_factor", "--email", staff.email, "--reason", "equipo perdido", stdout=out)
+    new_secret = parse_qs(urlparse(out.getvalue().strip().splitlines()[-1]).query)["secret"][0]
+    assert new_secret != staff.secret
+    assert staff.get(API + "platform/auth/me/").status_code in (401, 403)
+    login = {"email": staff.email, "password": "contrasena-de-plataforma-1", "code": _code(new_secret)}
+    assert _client().post(API + "platform/auth/login/", login, format="json").status_code == 200
+    assert PlatformUser.objects.get(email=staff.email).session_version == 2

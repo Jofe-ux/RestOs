@@ -13,6 +13,7 @@ PERMISSIONS = frozenset(
         "platform.payment.register",
         "platform.payment.void",
         "platform.audit.view",
+        "platform.identity.reset_mfa",
     }
 )
 VIEW = frozenset(p for p in PERMISSIONS if p.endswith(".view"))

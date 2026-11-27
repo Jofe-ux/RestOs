@@ -105,3 +105,22 @@ def current_tenant_name() -> str:
     """Nombre del restaurante del contexto (vista ``tenant_self_view``)."""
     rows = _rows("select trade_name from tenant_self_view", [])
     return rows[0][0] if rows else ""
+
+
+def reset_second_factor(email: str) -> str | None:
+    """Restablecimiento por la PLATAFORMA (docs/RECUPERACION_SEGUNDO_FACTOR.md). Alias ``platform``.
+
+    Quita el segundo factor y cierra todas las sesiones. Devuelve el correo, o ``None`` si no existe.
+    """
+    from django.db.models import F
+
+    from .models import Identity
+
+    identity = Identity.objects.filter(email=normalize_email(email)).first()
+    if identity is None:
+        return None
+    Identity.objects.filter(pk=identity.pk).update(
+        mfa_enabled=False, mfa_secret_enc="", mfa_last_step=0, mfa_recovery_hashes=None,
+        session_version=F("session_version") + 1, updated_at=timezone.now(),
+    )
+    return identity.email

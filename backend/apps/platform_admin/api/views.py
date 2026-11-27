@@ -330,6 +330,19 @@ class PolicyDetailView(PlatformView):
         return Response(s.PolicySerializer(billing.update_policy(policy_id, changes, actor=request.user.actor)).data)
 
 
+class IdentitySecondFactorView(PlatformView):
+    """Ver docs/RECUPERACION_SEGUNDO_FACTOR.md: la identidad se verifica ANTES de usar esto."""
+
+    required_permissions = {"post": "platform.identity.reset_mfa"}
+
+    @extend_schema(request=s.ResetSecondFactorInput, responses={204: None})
+    def post(self, request):
+        data = _valid(s.ResetSecondFactorInput, request)
+        if not services.reset_identity_second_factor(actor=request.user.actor, **data):
+            return Response({"code": "not_found", "message": "No existe una cuenta con ese correo."}, status=404)
+        return Response(status=204)
+
+
 class AuditListView(PlatformView):
     required_permissions = {"get": "platform.audit.view"}
 

@@ -83,10 +83,39 @@ def confirm_enrollment(identity_id: uuid.UUID, code: str) -> list[str] | None:
     step = totp.matching_step(totp.decrypt(security.mfa_secret_enc), code, timezone.now().timestamp(), 0)
     if step is None:
         return None
-    codes = [base64.b32encode(secrets.token_bytes(7)).decode()[:10] for _ in range(RECOVERY_CODES)]
+    codes = _new_codes()
     if not _one("select auth.enable_mfa(%s, %s, %s)", [identity_id, step, [_recovery_hash(c) for c in codes]])[0]:
         return None
+    return _printable(codes)
+
+
+def _new_codes() -> list[str]:
+    return [base64.b32encode(secrets.token_bytes(7)).decode()[:10] for _ in range(RECOVERY_CODES)]
+
+
+def _printable(codes: list[str]) -> list[str]:
     return [f"{c[:5]}-{c[5:]}" for c in codes]
+
+
+def regenerate_codes(identity_id: uuid.UUID, code: str) -> list[str] | None:
+    """Sustituye los códigos de respaldo. Exige un código vigente de la APLICACIÓN (no uno de respaldo)."""
+    security = get(identity_id)
+    if security is None or not security.mfa_enabled:
+        return None
+    if security.locked_until and security.locked_until > timezone.now():
+        return None
+    step = totp.matching_step(
+        totp.decrypt(security.mfa_secret_enc), "".join(code.split()), timezone.now().timestamp(), security.mfa_last_step
+    )
+    ok = step is not None and _one("select auth.consume_totp_step(%s, %s)", [identity_id, step])[0]
+    from .services import LOCK_MINUTES, MAX_ATTEMPTS
+
+    _one("select auth.record_login_result(%s, %s, %s, %s)", [identity_id, ok, MAX_ATTEMPTS, LOCK_MINUTES])
+    if not ok:
+        return None
+    codes = _new_codes()
+    _one("select auth.set_recovery_codes(%s, %s)", [identity_id, [_recovery_hash(c) for c in codes]])
+    return _printable(codes)
 
 
 def disable(identity_id: uuid.UUID, password: str, code: str) -> bool:

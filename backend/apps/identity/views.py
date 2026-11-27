@@ -216,6 +216,19 @@ class MfaConfirmView(_MfaView):
         return Response({"recovery_codes": codes})
 
 
+class MfaRecoveryCodesView(_MfaView):
+    throttle_classes = [LoginThrottle]
+
+    @extend_schema(request=CodeSerializer, responses={200: RecoveryCodesSerializer})
+    def post(self, request):
+        data = CodeSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        codes = security.regenerate_codes(request.user.identity_id, data.validated_data["code"])
+        if codes is None:
+            return Response(MFA_ERRORS["mfa_invalid"], status=status.HTTP_400_BAD_REQUEST)
+        return Response({"recovery_codes": codes})
+
+
 class MfaDisableView(_MfaView):
     throttle_classes = [LoginThrottle]
 

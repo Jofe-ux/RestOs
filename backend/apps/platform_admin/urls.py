@@ -30,5 +30,6 @@ urlpatterns = [
     path(P + "payments/<uuid:payment_id>/void/", v.PaymentVoidView.as_view(), name="platform-payment-void"),
     path(P + "billing-policies/", v.PolicyListView.as_view(), name="platform-policies"),
     path(P + "billing-policies/<uuid:policy_id>/", v.PolicyDetailView.as_view(), name="platform-policy"),
+    path(P + "identities/reset-second-factor/", v.IdentitySecondFactorView.as_view(), name="platform-reset-mfa"),
     path(P + "audit/", v.AuditListView.as_view(), name="platform-audit"),
 ]

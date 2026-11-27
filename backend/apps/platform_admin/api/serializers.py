@@ -32,6 +32,11 @@ class ReasonSerializer(serializers.Serializer):
     reason = serializers.CharField(max_length=300)
 
 
+class ResetSecondFactorInput(serializers.Serializer):
+    email = serializers.EmailField(max_length=254)
+    reason = serializers.CharField(max_length=300, min_length=10)
+
+
 class ModuleSerializer(serializers.ModelSerializer):
     class Meta:
         model = Module
