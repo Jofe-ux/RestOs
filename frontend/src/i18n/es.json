@@ -254,5 +254,149 @@
     "disable": "Desactivar",
     "invalid": "La contraseña o el código no son válidos.",
     "back": "Volver al panel"
+  },
+  "admin": {
+    "loading": "Cargando…",
+    "empty": "No hay resultados.",
+    "saved": "Cambios guardados.",
+    "reason": "Motivo",
+    "previous": "Anteriores",
+    "next": "Siguientes",
+    "login": {
+      "title": "Consola de plataforma",
+      "description": "Acceso del personal de la plataforma. El segundo factor es obligatorio.",
+      "invalid": "Las credenciales no son válidas o la cuenta está bloqueada."
+    },
+    "status": {
+      "none": "Sin suscripción",
+      "trialing": "En prueba",
+      "active": "Activa",
+      "grace": "En gracia",
+      "restricted": "Restringida",
+      "expired_trial": "Prueba vencida",
+      "suspended": "Suspendida",
+      "cancelled": "Cancelada"
+    },
+    "provisioning": {
+      "none": "Sin alta registrada",
+      "requested": "Solicitada",
+      "db_committed": "Pendiente de envío",
+      "notified": "Enviada",
+      "completed": "Enviada",
+      "failed": "Falló el envío"
+    },
+    "cycle": {
+      "monthly": "mes",
+      "annual": "año"
+    },
+    "methods": {
+      "transfer": "Transferencia",
+      "qr": "QR",
+      "cash": "Efectivo",
+      "other": "Otro"
+    },
+    "limits": {
+      "max_branches": "Sucursales",
+      "max_users": "Usuarios",
+      "max_pos_terminals": "Terminales de caja",
+      "max_kds_screens": "Pantallas de cocina",
+      "storage_mb": "Almacenamiento (MB)",
+      "qr_orders_month": "Pedidos QR al mes"
+    },
+    "tenants": {
+      "list": "Restaurantes",
+      "search": "Buscar por nombre",
+      "summary": "Resumen",
+      "invitation": "Invitación al propietario",
+      "billing": "Ver cobranza",
+      "modules": "Módulos",
+      "limits": "Límites propios",
+      "limitsHint": "Deja un campo vacío para usar el límite del plan. Hoy solo se aplica el de sucursales."
+    },
+    "onboarding": {
+      "description": "Crea el restaurante, su suscripción y envía la invitación al propietario.",
+      "data": "Datos del alta",
+      "noPlans": "Primero crea un plan disponible.",
+      "name": "Nombre comercial",
+      "slug": "Identificador",
+      "plan": "Plan",
+      "branch": "Sucursal inicial",
+      "owner": "Nombre del propietario",
+      "email": "Correo del propietario",
+      "trial": "Iniciar con la prueba gratuita del plan",
+      "submit": "Crear restaurante"
+    },
+    "subscriptions": {
+      "list": "Suscripciones",
+      "filter": "Estado",
+      "all": "Todos",
+      "due": "Vence: {{date}}",
+      "graceUntil": "Gracia hasta: {{date}}",
+      "title": "Suscripción",
+      "tenant": "Ver restaurante"
+    },
+    "payments": {
+      "title": "Pagos",
+      "none": "Sin pagos registrados.",
+      "register": "Registrar pago",
+      "registered": "Pago registrado.",
+      "amount": "Importe ({{currency}})",
+      "method": "Método",
+      "reference": "Referencia",
+      "date": "Fecha del pago",
+      "void": "Anular",
+      "confirmVoid": "Confirmar anulación",
+      "voided": "Pago anulado.",
+      "annulled": "Anulado"
+    },
+    "actions": {
+      "title": "Estado de la suscripción",
+      "suspend": "Suspender",
+      "reactivate": "Reactivar",
+      "cancel": "Cancelar suscripción",
+      "suspendHint": "El restaurante dejará de operar. Solo propietario y administrador podrán consultar y exportar.",
+      "reactivateHint": "Se levanta la suspensión. Si sigue sin pago, volverá a gracia o restringida.",
+      "cancelHint": "Es definitivo: una suscripción cancelada no se reactiva. Los datos se conservan.",
+      "confirm": "Confirmar",
+      "planAndGrace": "Plan y gracia",
+      "newPlan": "Plan nuevo",
+      "changePlan": "Cambiar de plan",
+      "extraDays": "Días adicionales de gracia",
+      "graceReason": "Motivo de la extensión",
+      "extend": "Conceder extensión"
+    },
+    "policy": {
+      "title": "Política de vencimiento",
+      "grace": "Días de gracia",
+      "after": "Al terminar la gracia"
+    },
+    "plans": {
+      "list": "Planes",
+      "new": "Plan nuevo",
+      "edit": "Editar",
+      "editing": "Plan: {{name}}",
+      "form": "Datos del plan",
+      "name": "Nombre del plan",
+      "trial": "Días de prueba",
+      "available": "Disponible para altas",
+      "limits": "Límites",
+      "hint": "Cambiar los módulos de un plan no afecta a los restaurantes ya suscritos hasta que cambien de plan.",
+      "save": "Guardar plan",
+      "close": "Cerrar",
+      "summary": "{{modules}} módulos · {{days}} días de prueba",
+      "noPrice": "Sin precio",
+      "active": "Disponible",
+      "inactive": "No disponible",
+      "price": "Agregar precio",
+      "amount": "Precio",
+      "currency": "Moneda",
+      "cycle": "Ciclo",
+      "from": "Vigente desde",
+      "addPrice": "Agregar",
+      "priceSaved": "Precio agregado."
+    },
+    "audit": {
+      "list": "Registro de la plataforma"
+    }
   }
 }

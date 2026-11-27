@@ -13,7 +13,7 @@ export function Home() {
           <Icon name="restaurant" className="text-[28px] text-primary" />
           <span className="text-headline-sm">{t('shell.signIn')}</span>
         </Link>
-        <Link to="/admin/dashboard" className="flex items-center gap-3 rounded-xl bg-inverse-surface p-space-xl text-inverse-on-surface shadow-sm">
+        <Link to="/admin" className="flex items-center gap-3 rounded-xl bg-inverse-surface p-space-xl text-inverse-on-surface shadow-sm">
           <Icon name="admin_panel_settings" className="text-[28px] text-primary-fixed-dim" />
           <span className="text-headline-sm">{t('shell.superadmin')}</span>
         </Link>

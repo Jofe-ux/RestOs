@@ -15,12 +15,12 @@ export interface Me {
 }
 
 /** Permisos de la membresía activa. Solo sirven para mostrar u ocultar: el servidor verifica siempre. */
-export function useMe() {
+export function useMe(enabled = true) {
   const membership = useSession().data?.current?.membership_id
   return useQuery({
     queryKey: ['me', membership],
     queryFn: () => apiGet<Me>('/api/v1/me/'),
-    enabled: Boolean(membership),
+    enabled: enabled && Boolean(membership),
     staleTime: 30_000,
     retry: 1,
   })

@@ -1,4 +1,10 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { Audit } from './admin/Audit'
+import { Collections, SubscriptionPage } from './admin/Collections'
+import { AdminHome } from './admin/Home'
+import { Plans } from './admin/Plans'
+import { PlatformLogin, RequireStaff } from './admin/session'
+import { Onboarding, TenantPage, Tenants } from './admin/Tenants'
 import { AcceptInvitation } from './auth/AcceptInvitation'
 import { AppHome } from './auth/AppHome'
 import { Login } from './auth/Login'
@@ -37,9 +43,24 @@ export function App() {
         <Route path="users" element={<Users />} />
         <Route path="*" element={<Placeholder />} />
       </Route>
-      <Route path="/admin" element={<Shell groups={superadminNav} variant="superadmin" />}>
-        <Route index element={<Navigate to="dashboard" replace />} />
-        <Route path="*" element={<Placeholder />} />
+      <Route path="/admin/ingresar" element={<PlatformLogin />} />
+      <Route
+        path="/admin"
+        element={
+          <RequireStaff>
+            <Shell groups={superadminNav} variant="superadmin" />
+          </RequireStaff>
+        }
+      >
+        <Route index element={<AdminHome />} />
+        <Route path="clients" element={<Tenants />} />
+        <Route path="clients/:id" element={<TenantPage />} />
+        <Route path="onboarding" element={<Onboarding />} />
+        <Route path="collections" element={<Collections />} />
+        <Route path="collections/:id" element={<SubscriptionPage />} />
+        <Route path="plans" element={<Plans />} />
+        <Route path="audit" element={<Audit />} />
+        <Route path="*" element={<AdminHome />} />
       </Route>
       <Route path="/kiosk/kds" element={<Kiosk />} />
       <Route path="*" element={<Navigate to="/" replace />} />

@@ -4,11 +4,13 @@ import { useTranslation } from 'react-i18next'
 import { useMe, visibleNav } from '../auth/me'
 import { SessionMenu } from '../auth/SessionMenu'
 import { SubscriptionBanner } from '../auth/SubscriptionBanner'
+import { StaffMenu } from '../admin/session'
+import { useStaff } from '../admin/staff'
 import { brand } from '../brand'
 import { BackendStatus } from '../components/BackendStatus'
 import { ConnectivityBanner } from '../components/ConnectivityBanner'
 import { Icon } from '../components/ui'
-import type { NavGroup } from './nav'
+import { staffNav, type NavGroup } from './nav'
 
 interface ShellProps {
   groups: NavGroup[]
@@ -24,9 +26,10 @@ export function Shell({ groups, variant }: ShellProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const dark = variant === 'superadmin'
-  const me = useMe().data
-  // El panel del restaurante muestra solo lo permitido; el de superadmin aún es de muestra.
-  const menu = dark ? groups : visibleNav(groups, me)
+  const me = useMe(!(variant === 'superadmin')).data
+  const staff = useStaff(variant === 'superadmin').data
+  // Cada panel muestra solo lo permitido; el servidor lo verifica de todos modos.
+  const menu = dark ? staffNav(staff?.permissions ?? []) : visibleNav(groups, me)
   // Propietario y administrador activan el segundo factor antes de usar el panel (el servidor lo exige).
   if (!dark && me?.mfa_enrollment_required) return <Navigate to="/seguridad" replace />
   const subtitle = dark ? t('shell.superadminSubtitle') : t('shell.restaurantSubtitle')
@@ -109,7 +112,7 @@ export function Shell({ groups, variant }: ShellProps) {
             <div className={dark ? '' : 'hidden sm:block'}>
               <BackendStatus />
             </div>
-            {!dark && <SessionMenu />}
+            {dark ? <StaffMenu /> : <SessionMenu />}
           </div>
         </header>
         <main className="min-h-screen px-4 pb-8 pt-20 lg:px-8 lg:pt-24">

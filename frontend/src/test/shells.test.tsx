@@ -30,7 +30,11 @@ function stubServer(health: () => Response = () => new Response(JSON.stringify({
     'fetch',
     vi.fn((url: string) =>
       Promise.resolve(
-        url.includes('/auth/session/')
+        url.includes('/platform/auth/me/')
+          ? new Response(JSON.stringify({ email: 'equipo@ejemplo.test', role: 'superadmin', permissions: superadminNav.flatMap((g) => g.items.flatMap((i) => [i.permission].flat())) }))
+          : url.includes('/platform/')
+            ? new Response('[]')
+            : url.includes('/auth/session/')
           ? new Response(JSON.stringify({ authenticated: true, memberships: [MEMBER], current: MEMBER }))
           : url.endsWith('/api/v1/me/')
             ? new Response(JSON.stringify(ME))
@@ -59,9 +63,10 @@ describe('shells de la fase 0', () => {
     expect(within(nav).getByRole('link', { name: es.nav.items.dashboard })).toHaveClass('bg-primary-container')
   })
 
-  it('el shell de superadmin es otro shell (oscuro) con su propio menú', () => {
+  it('el shell de superadmin es otro shell (oscuro) con su propio menú', async () => {
     stubServer()
     const { container } = renderAt('/admin/collections')
+    await screen.findByRole('link', { name: es.nav.items.collections })
     expect(container.querySelector('[data-shell="superadmin"]')).not.toBeNull()
     const nav = screen.getByRole('navigation', { name: es.shell.superadminSubtitle })
     for (const group of superadminNav) {

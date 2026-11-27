@@ -38,7 +38,7 @@ Las migraciones se ejecutan **como `restoos_owner`** (DDL); en ejecución la apl
 docker compose run --rm backend python manage.py create_platform_user --email superadmin@ejemplo.test
 ```
 
-Pide la contraseña por teclado y muestra una sola vez la dirección `otpauth://` para registrar el segundo factor. La API está bajo `/api/v1/platform/` (ver `/api/docs/`).
+Pide la contraseña por teclado y muestra una sola vez la dirección `otpauth://` para registrar el segundo factor. La consola está en `http://localhost:5173/admin`. La API está bajo `/api/v1/platform/` (ver `/api/docs/`).
 
 ### Alta de un restaurante (desarrollo)
 

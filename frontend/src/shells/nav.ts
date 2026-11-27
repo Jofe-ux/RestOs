@@ -59,14 +59,8 @@ export const restaurantNav: NavGroup[] = [
   },
 ]
 
+/** Solo pantallas que existen. Métricas, MRR y add-ons llegan con sus funciones (RF-PLT-14). */
 export const superadminNav: NavGroup[] = [
-  {
-    key: 'saasMetrics',
-    items: [
-      { key: 'globalDashboard', icon: 'query_stats', path: '/admin/dashboard', permission: 'platform.metrics.view', module: 'platform' },
-      { key: 'mrr', icon: 'payments', path: '/admin/mrr', permission: 'platform.metrics.view', module: 'platform' },
-    ],
-  },
   {
     key: 'tenants',
     items: [
@@ -78,9 +72,14 @@ export const superadminNav: NavGroup[] = [
   {
     key: 'saasConfig',
     items: [
-      { key: 'plans', icon: 'price_change', path: '/admin/plans', permission: 'platform.plan.manage', module: 'platform' },
-      { key: 'addons', icon: 'extension', path: '/admin/addons', permission: 'platform.plan.manage', module: 'platform' },
+      { key: 'plans', icon: 'price_change', path: '/admin/plans', permission: 'platform.plan.view', module: 'platform' },
       { key: 'globalAudit', icon: 'shield', path: '/admin/audit', permission: 'platform.audit.view', module: 'platform' },
     ],
   },
 ]
+
+export function staffNav(permissions: string[]): NavGroup[] {
+  return superadminNav
+    .map((g) => ({ ...g, items: g.items.filter((i) => [i.permission].flat().some((p) => permissions.includes(p))) }))
+    .filter((g) => g.items.length > 0)
+}

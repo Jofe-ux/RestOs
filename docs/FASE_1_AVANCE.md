@@ -281,7 +281,38 @@ Al cambiar de restaurante o salir se descarta todo lo cargado en el navegador. L
 5. El correo sigue en consola (O-08); si el envío falla hay que pedir otro enlace.
 6. Quien tiene varias sucursales y un rol no global sigue sin permisos mientras el frontend no envíe `X-Branch-Id`.
 
+## Bloque 10 — Consola de superadministrador (hecho)
+
+**Qué existe**
+
+| Pantalla | Detalle |
+|---|---|
+| `/admin/ingresar` | Correo, contraseña y segundo factor |
+| Clientes y restaurantes | Búsqueda, resumen, reenvío de invitación, módulos y límites propios |
+| Onboarding | Alta completa; propone el identificador y reintenta con la misma clave de idempotencia |
+| Vencimientos y cobranza | Suscripciones por estado, pagos (registrar y anular), suspender, reactivar, cancelar, cambiar de plan, extender gracia y política de vencimiento |
+| Planes | Crear y editar con módulos (arrastran dependencias), límites y precios |
+| Auditoría | Registro de plataforma |
+
+El menú y las acciones se muestran según el rol; el servidor lo verifica igualmente.
+
+**Pruebas**: `frontend/src/test/admin.test.tsx` (11). Recorrido manual contra el backend local (ingreso, lista, alta, pago, suspensión, edición de plan, precio, auditoría, 375 px) correcto el 2026-11-27.
+
+**Decisiones**
+
+| ID | Decisión | Motivo |
+|---|---|---|
+| D-49 | El menú muestra solo pantallas que existen: se retiran «Dashboard Global», «Métricas MRR / ARR» y «Licencias y Add-ons» | No hay función detrás (RF-PLT-14) |
+| D-50 | Las pantallas usan los componentes propios y no replican al detalle los diseños de Stitch | Priorizar funciones reales; falta una pasada visual |
+
+**Límites y pendientes de este bloque**
+
+1. La lista de cobranza pide el nombre de cada restaurante por separado (hasta 50 peticiones); la API debería devolverlo.
+2. El rol de cobranza identifica cada restaurante por un código, no por su nombre (no tiene permiso para verlos).
+3. No se pueden ofrecer módulos como adicionales con precio desde la pantalla (la API sí lo admite).
+4. Listados sin total ni orden configurable.
+5. Sin gestión de cuentas de plataforma, panel global ni pagos reportados por restaurantes.
+
 ## Siguientes bloques (orden propuesto)
 
-10. Pantallas de superadministrador.
-11. Selector de sucursal, edición de roles y notificaciones; cierre de la fase 1 (pruebas con PgBouncer y revisión de criterios de salida).
+11. Selector de sucursal, edición de roles y notificaciones; cierre de la fase 1 (pruebas con PgBouncer, procedimiento de recuperación del segundo factor y revisión de criterios de salida).
