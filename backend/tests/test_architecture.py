@@ -8,7 +8,7 @@ BACKEND = Path(__file__).resolve().parent.parent
 def test_import_linter_contratos_se_cumplen():
     result = subprocess.run(["lint-imports"], cwd=BACKEND, capture_output=True, text=True)
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "Contracts: 3 kept, 0 broken" in result.stdout
+    assert "Contracts: 4 kept, 0 broken" in result.stdout
 
 
 def test_import_linter_detecta_una_violacion(tmp_path):

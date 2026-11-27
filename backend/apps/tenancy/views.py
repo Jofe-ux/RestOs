@@ -8,6 +8,7 @@ from .permissions import AllowPublic
 
 
 class LiveView(APIView):
+    subscription_exempt = True  # salud: no es una operacion del negocio
     authentication_classes = []
     permission_classes = [AllowPublic]
 
@@ -17,6 +18,7 @@ class LiveView(APIView):
 
 
 class ReadyView(APIView):
+    subscription_exempt = True
     authentication_classes = []
     permission_classes = [AllowPublic]
 

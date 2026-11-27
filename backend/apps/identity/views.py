@@ -40,6 +40,7 @@ class SelectResponseSerializer(serializers.Serializer):
 class CsrfView(APIView):
     """Entrega la cookie CSRF al cliente (el frontend la devuelve en la cabecera X-CSRFToken)."""
 
+    subscription_exempt = True
     authentication_classes: list = []
     permission_classes = [AllowAny]
 
@@ -50,6 +51,7 @@ class CsrfView(APIView):
 
 
 class LoginView(APIView):
+    subscription_exempt = True
     authentication_classes: list = []
     permission_classes = [AllowAny]
     throttle_classes = [LoginThrottle]
@@ -73,6 +75,7 @@ class LoginView(APIView):
 
 
 class SelectView(APIView):
+    subscription_exempt = True
     authentication_classes = [IdentitySessionAuthentication]
     permission_classes = [IsAuthenticated]
 
@@ -97,6 +100,7 @@ class SelectView(APIView):
 
 
 class LogoutView(APIView):
+    subscription_exempt = True
     authentication_classes = [IdentitySessionAuthentication]
     permission_classes = [IsAuthenticated]
 

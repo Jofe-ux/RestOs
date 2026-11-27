@@ -17,3 +17,10 @@ def list_active_tenant_ids() -> list[uuid.UUID]:
     from .models import Tenant
 
     return list(Tenant.objects.filter(status="active").values_list("id", flat=True))
+
+
+def get_tenant_timezone(tenant_id: uuid.UUID) -> str:
+    """Zona horaria del restaurante (alias ``platform``)."""
+    from .models import Tenant
+
+    return Tenant.objects.values_list("timezone", flat=True).get(pk=tenant_id)

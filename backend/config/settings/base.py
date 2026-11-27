@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     "apps.tenancy",
     "apps.core",
     "apps.identity",
+    "apps.billing",
     "apps.audit",
     "apps.realtime",
     "apps.idempotency",
@@ -46,6 +47,8 @@ MIDDLEWARE = [
     "django.middleware.csrf.CsrfViewMiddleware",
     # Fija el contexto de tenant dentro de una transacción y revalida la membresía (MODELO_MULTI_TENANT §5).
     "apps.tenancy.middleware.TenantContextMiddleware",
+    # Estado de la suscripcion y modulos; debe ir despues del contexto de tenant.
+    "apps.billing.middleware.SubscriptionMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -134,6 +137,9 @@ USE_I18N = True
 
 CELERY_BROKER_URL = REDIS_URL
 CELERY_TASK_ALWAYS_EAGER = False
+CELERY_BEAT_SCHEDULE = {
+    "billing-evaluate-subscriptions": {"task": "billing.evaluate_subscriptions", "schedule": 3600.0},
+}
 
 TEMPLATES = [
     {

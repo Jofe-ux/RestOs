@@ -44,7 +44,7 @@ def _prepare_database(django_db_blocker):
     env = {**os.environ, "DJANGO_SETTINGS_MODULE": "config.settings.migrate", "DB_NAME": os.environ["DB_TEST_NAME"]}
     subprocess.run([sys.executable, "manage.py", "migrate", "--noinput"], cwd=BACKEND_DIR, env=env, check=True)
     with connect("owner", autocommit=True) as conn:
-        conn.execute("TRUNCATE tenants, identities, identity_memberships CASCADE")
+        conn.execute("TRUNCATE tenants, identities, identity_memberships, plans, platform_audit_log CASCADE")
     with django_db_blocker.unblock():
         yield
 
@@ -75,11 +75,17 @@ def make_tenant():
     from apps.tenancy.context import tenant_context
     from apps.tenancy.models import Tenant
 
-    def factory(name="Restaurante", status="active", branches=2, membership_status="active"):
+    def factory(name="Restaurante", status="active", branches=2, membership_status="active", subscribed=True):
         tenant = Tenant.objects.create(slug=f"{name.lower().replace(' ', '-')}-{uuid.uuid4().hex[:8]}", trade_name=name, status=status)
         with tenant_context(tenant.id):
             membership = Membership.objects.create(display_name=f"Admin {name}", status=membership_status)
             made = [Branch.objects.create(code=f"S{i + 1}", name=f"{name} sucursal {i + 1}") for i in range(branches)]
+        if subscribed:  # sin suscripción el restaurante no puede crear nada (falla cerrado)
+            from apps.billing.models import Plan
+            from apps.billing.services import create_subscription
+
+            plan = Plan.objects.create(name=f"Pruebas {uuid.uuid4().hex[:10]}")
+            tenant.subscription = create_subscription(tenant.id, plan, actor="pruebas")
         tenant.membership = membership
         tenant.branches = made
         return tenant

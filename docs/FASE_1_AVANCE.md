@@ -39,11 +39,46 @@ Auditoría `audit_log` (clase A), outbox con secuencia por flujo y publicador, i
 4. El login no tiene CSRF (no hay sesión previa); la mitigación es la cookie `SameSite`. Evaluar un token previo al login.
 5. Sin retardo artificial: la igualdad de tiempos se apoya en verificar siempre un hash Argon2.
 6. La pantalla de login del frontend aún no existe; los endpoints están probados solo por API.
-7. Suite con PgBouncer sin repetir para estas pruebas.
+7. Suite con PgBouncer sin repetir para estas pruebas. CI de GitHub pendiente de confirmar para `c4848f0`.
+
+## Bloque 3 — Planes y suscripciones (hecho en backend, con límites)
+
+**Qué existe**
+
+| Pieza | Detalle |
+|---|---|
+| Tablas de plataforma | `modules` (14, sembrados), `plans`, `plan_prices`, `plan_modules`, `plan_limits`, `tenant_modules`, `tenant_limit_overrides`, `billing_policies` (por defecto: gracia 7 días, avisos 15/7/3/1, modo `restricted`, corte 04:00), `subscriptions` (una vigente por tenant), `subscription_payments`, `payment_reports`, `grace_extensions`, `platform_audit_log`. No se siembran planes ni precios (O-06) |
+| Acceso del tenant | Solo las vistas `tenant_subscription_view` y `tenant_modules_view`; el rol de aplicación no tiene privilegios sobre las tablas |
+| Estados | Evaluación pura y convergente con corte controlado (RN-SUB-1, 3, 4, 5, 15); tarea Celery `billing.evaluate_subscriptions` programada cada hora |
+| Cumplimiento | `SubscriptionMiddleware`: cada vista declara `op_classes`; una escritura sin declarar se trata como `create`; `402 subscription_restricted`, `403 account_suspended`, `403 subscription_cancelled`, `403 module_not_enabled` |
+| Servicios del superadministrador | Alta (con o sin prueba), registrar y anular pagos, suspender, reactivar, cancelar, aprobar extensión de gracia, activar y desactivar módulos, cambio de plan con validación de límites. Todos auditan en la misma transacción |
+| Límites | `max_branches` se valida al crear una sucursal, con bloqueo consultivo (`409 limit_reached`) |
+
+**Pruebas** (`tests/test_billing.py`): reglas de estado y de decisión; evaluación idempotente; corte controlado; pagos, duplicados, anulación, suspensión, cancelación sin pérdida de datos, extensiones; cumplimiento por API y por estado; módulos y dependencias; límites con 6 altas simultáneas; cambio de plan; aislamiento por vistas; pagos y auditoría inalterables; **SEG-16** (falla si una vista de escritura no declara clase). **Control negativo**: sin el middleware fallan 5 pruebas. Cubre AC-SUB-01, 02 (parte de rechazo), 06, 07, 08 y 11.
+
+**Decisiones**
+
+| ID | Decisión | Motivo |
+|---|---|---|
+| D-17 | `current_period_end` es el primer día **no** cubierto; la gracia dura desde ese día `grace_days` completos | AC-SUB-01 y 02: «vence hoy» pasa a gracia y a los 7 días se restringe |
+| D-18 | `billing_policies.restriction_cutoff_local` (04:00), `subscriptions.base_period_end` y `grace_days`, `grace_extensions.applies_to_period_end` | Campos no listados en MODELO_DATOS, necesarios para RN-SUB-3, 5, 10 y 12 |
+| D-19 | Sin suscripción el restaurante se trata como `restricted` y no puede crear sucursales | Falla cerrado; el aprovisionamiento creará siempre la suscripción |
+| D-20 | El límite se valida con bloqueo consultivo por (tenant, clave) | El rol de aplicación no puede bloquear filas de plataforma |
+
+**Límites y pendientes de este bloque**
+
+1. **`suspended` y `cancelled` deniegan a todos**: el propietario/administrador y los «pendientes propios» (RN-SUB-11) dependen de roles, cajas y órdenes, que no existen. Los ganchos están y fallan cerrado.
+2. **Corte controlado**: aún no hay cajas ni mesas; el gancho de operaciones abiertas responde «ninguna».
+3. `allow_close_cash` y `allow_resolve_orders` solo bloquean `settle` cuando ambos son falsos; separarlos exige subclases de operación.
+4. **Sin API**: no hay endpoints de superadministrador (falta la autenticación de plataforma) ni funciones puente `billing.report_payment` / `request_grace_extension` para el tenant.
+5. Avisos de vencimiento (RN-SUB-2) pendientes del módulo de notificaciones.
+6. Docker Compose no tiene servicios `worker` ni `beat`: la tarea horaria está programada pero no se ejecuta sola en local.
+7. Los restaurantes de demostración (`seed_demo_tenants`) no tienen suscripción: no pueden crear sucursales.
+8. Solo `max_branches` se valida al crear; los demás límites llegan con sus módulos. AC-SUB-03, 04, 05 (terminales), 09 y 10 dependen de módulos futuros.
+9. Suite con PgBouncer sin repetir.
 
 ## Siguientes bloques (orden propuesto)
 
-3. Planes, módulos y suscripciones (tablas de plataforma, estados y `op_class`).
-4. Aprovisionamiento (`provisioning.seed_tenant`, ISO-23..26) y primer administrador vinculado a su identidad.
-5. Invitaciones, TOTP y política de PIN (P-26).
+4. Aprovisionamiento (`provisioning.seed_tenant`, ISO-23..26), primer administrador vinculado a su identidad y autenticación de plataforma.
+5. Invitaciones, TOTP, roles y política de PIN (P-26).
 6. Pantalla de login y selección de restaurante en el frontend.
