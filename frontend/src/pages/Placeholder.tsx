@@ -16,7 +16,7 @@ export function Placeholder() {
       <PageHeader eyebrow={item ? t(`nav.groups.${item.group}`) : undefined} title={title} description={t('shell.phase0')} />
       <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
         <StatCard label="Módulo" value={item?.module ?? '—'} hint="Habilitado según el plan (fase 1)" />
-        <StatCard label="Permiso" value={item?.permission ?? '—'} hint="Catálogo de permisos (fase 2)" />
+        <StatCard label="Permiso" value={item ? [item.permission].flat().join(', ') : '—'} hint="Basta uno para ver la pantalla" />
         <StatCard label="Estado" value="Pendiente" hint="Diseño de referencia disponible" />
       </div>
     </div>

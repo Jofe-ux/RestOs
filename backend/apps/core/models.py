@@ -3,6 +3,7 @@
 Son entidades reales de MODELO_DATOS §3 en su forma mínima; el resto (roles, perfiles, sesiones...)
 llega en las fases 1 y 2.
 """
+from django.contrib.postgres.fields import ArrayField
 from django.db import models
 
 from apps.tenancy.base import TenantModel
@@ -108,3 +109,28 @@ class PaymentMethod(TenantModel):
     class Meta:
         db_table = "payment_methods"
         constraints = [models.UniqueConstraint(fields=["tenant_id", "code"], name="payment_methods_code_uniq")]
+
+
+class Permission(models.Model):
+    """Catálogo GLOBAL de permisos (solo lectura en ejecución). Se vuelca desde ``catalog.py``."""
+
+    code = models.CharField(primary_key=True, max_length=80)
+    default_roles = ArrayField(models.CharField(max_length=3), default=list)
+
+    class Meta:
+        db_table = "permissions"
+
+    def __str__(self):
+        return self.code
+
+
+class RolePermission(TenantModel):
+    role = models.ForeignKey(Role, on_delete=models.CASCADE, db_constraint=False, related_name="grants")
+    permission = models.ForeignKey(
+        Permission, on_delete=models.PROTECT, db_column="permission_code", related_name="+", db_constraint=False
+    )
+    limit_value = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)  # tope de autorización
+
+    class Meta:
+        db_table = "role_permissions"
+        constraints = [models.UniqueConstraint(fields=["role", "permission"], name="role_permission_uniq")]

@@ -241,11 +241,17 @@ def _set_status(tenant, status):
 
 
 @pytest.mark.parametrize(
-    "status, read, admin_write",
-    [("active", 200, 201), ("grace", 200, 201), ("restricted", 200, 201), ("suspended", 403, 403), ("cancelled", 403, 403)],
+    "status, role, read, admin_write",
+    [
+        ("active", "PRO", 200, 201), ("grace", "PRO", 200, 201), ("restricted", "PRO", 200, 201),
+        # suspendido o cancelado: quien no es propietario ni administrador queda fuera
+        ("suspended", "CON", 403, 403), ("cancelled", "CON", 403, 403),
+        # el propietario conserva el acceso; con la cuenta cancelada solo consulta
+        ("suspended", "PRO", 200, 201), ("cancelled", "PRO", 200, 403),
+    ],
 )
-def test_api_segun_estado(make_tenant, api_client_for, status, read, admin_write):
-    t = make_tenant()
+def test_api_segun_estado(make_tenant, api_client_for, status, role, read, admin_write):
+    t = make_tenant(role=role)
     _set_status(t, status)
     client = api_client_for(t)
     assert client.get("/api/v1/branches/").status_code == read
@@ -256,7 +262,7 @@ def test_api_segun_estado(make_tenant, api_client_for, status, read, admin_write
 
 
 def test_suspendido_con_privilegio_puede_leer(make_tenant, api_client_for, monkeypatch):
-    t = make_tenant()
+    t = make_tenant(role="CON")
     _set_status(t, "suspended")
     monkeypatch.setattr(hooks, "_privileged", [lambda membership_id: membership_id == t.membership.id])
     assert api_client_for(t).get("/api/v1/branches/").status_code == 200

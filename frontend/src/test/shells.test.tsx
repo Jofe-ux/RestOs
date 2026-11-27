@@ -20,6 +20,9 @@ function renderAt(path: string) {
 }
 
 const MEMBER = { membership_id: 'm1', tenant_id: 't1', name: 'La Terraza' }
+const ME = { membership_id: 'm1', display_name: 'Ana', roles: ['PRO'], subscription_status: 'active',
+  modules: [...new Set(restaurantNav.flatMap((g) => g.items.map((i) => i.module)))],
+  permissions: restaurantNav.flatMap((g) => g.items.flatMap((i) => [i.permission].flat())).map((p) => p.replace('*', 'pos.refund')) }
 
 /** Servidor simulado: sesión con restaurante elegido y el estado de salud indicado. */
 function stubServer(health: () => Response = () => new Response(JSON.stringify({ status: 'ready', database: 'ok', redis: 'ok' }))) {
@@ -29,7 +32,9 @@ function stubServer(health: () => Response = () => new Response(JSON.stringify({
       Promise.resolve(
         url.includes('/auth/session/')
           ? new Response(JSON.stringify({ authenticated: true, memberships: [MEMBER], current: MEMBER }))
-          : health(),
+          : url.endsWith('/api/v1/me/')
+            ? new Response(JSON.stringify(ME))
+            : health(),
       ),
     ),
   )
@@ -42,6 +47,7 @@ describe('shells de la fase 0', () => {
     stubServer()
     renderAt('/app/dashboard')
     const nav = await screen.findByRole('navigation', { name: es.shell.restaurantSubtitle })
+    await within(nav).findByText(es.nav.items.dashboard)
     for (const group of restaurantNav) {
       expect(within(nav).getByText(es.nav.groups[group.key as keyof typeof es.nav.groups])).toBeInTheDocument()
       for (const item of group.items) {

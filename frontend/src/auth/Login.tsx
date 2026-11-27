@@ -14,7 +14,7 @@ export function Login() {
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  if (session.data?.current) return <Navigate to="/app/dashboard" replace />
+  if (session.data?.current) return <Navigate to="/app" replace />
   if (session.data?.authenticated) return <Navigate to="/ingresar/restaurante" replace />
 
   async function submit(event: FormEvent) {

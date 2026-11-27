@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useMe, visibleNav } from '../auth/me'
 import { SessionMenu } from '../auth/SessionMenu'
+import { SubscriptionBanner } from '../auth/SubscriptionBanner'
 import { brand } from '../brand'
 import { BackendStatus } from '../components/BackendStatus'
 import { ConnectivityBanner } from '../components/ConnectivityBanner'
@@ -16,12 +18,15 @@ interface ShellProps {
 /**
  * Shell único por tipo de panel (A-11): sidebar agrupado + cabecera. El del restaurante es claro y el de
  * superadmin oscuro, como en los diseños de Stitch. En pantallas menores a `lg` el menú es un cajón
- * que se abre con el botón de la cabecera. Las entradas se ocultarán por permiso en la fase 2.
+ * que se abre con el botón de la cabecera.
  */
 export function Shell({ groups, variant }: ShellProps) {
   const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const dark = variant === 'superadmin'
+  const me = useMe().data
+  // El panel del restaurante muestra solo lo permitido; el de superadmin aún es de muestra.
+  const menu = dark ? groups : visibleNav(groups, me)
   const subtitle = dark ? t('shell.superadminSubtitle') : t('shell.restaurantSubtitle')
   return (
     <div className="min-h-screen bg-background text-on-surface" data-shell={variant}>
@@ -44,7 +49,7 @@ export function Shell({ groups, variant }: ShellProps) {
             </div>
           </div>
           <nav className="flex flex-col gap-6 px-3 py-4" aria-label={subtitle}>
-            {groups.map((group) => (
+            {menu.map((group) => (
               <div key={group.key} className="flex flex-col gap-1">
                 <span className={`px-3 text-label-sm uppercase tracking-wider ${dark ? 'text-outline-variant' : 'text-outline'}`}>
                   {t(`nav.groups.${group.key}`)}
@@ -53,7 +58,7 @@ export function Shell({ groups, variant }: ShellProps) {
                   <NavLink
                     key={item.key}
                     to={item.path}
-                    data-permission={item.permission}
+                    data-permission={[item.permission].flat().join(' ')}
                     data-module={item.module}
                     onClick={() => setOpen(false)}
                     className={({ isActive }) =>
@@ -107,6 +112,7 @@ export function Shell({ groups, variant }: ShellProps) {
         </header>
         <main className="min-h-screen px-4 pb-8 pt-20 lg:px-8 lg:pt-24">
           <ConnectivityBanner />
+          {!dark && <SubscriptionBanner />}
           <Outlet />
         </main>
       </div>

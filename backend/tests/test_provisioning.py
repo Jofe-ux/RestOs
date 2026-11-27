@@ -27,7 +27,7 @@ PASSWORD = "una-contrasena-larga-1"
 ACCEPT = "/api/v1/auth/invitations/accept/"
 SEEDED = [
     "tenant_event_counters", "tenant_settings", "payment_methods", "roles", "branches", "memberships",
-    "employee_profiles", "membership_branch_roles",
+    "employee_profiles", "membership_branch_roles", "role_permissions",
 ]
 STEPS = ["counters", "settings", "payment_methods", "roles", "branches", "memberships", "employee_profiles",
          "membership_branch_roles", "audit"]
@@ -281,7 +281,10 @@ SEED_SQL = "select provisioning.seed_tenant(%s, %s, %s, %s, %s, %s, %s, %s)"
 def test_iso23_privilegios_del_aprovisionador_son_exactamente_los_permitidos(owner_conn):
     from importlib import import_module
 
-    allowed = import_module("apps.provisioning.migrations.0002_seed_and_invitations").PROVISIONER_GRANTS
+    allowed = {
+        **import_module("apps.provisioning.migrations.0002_seed_and_invitations").PROVISIONER_GRANTS,
+        **import_module("apps.provisioning.migrations.0003_seed_role_permissions").EXTRA_GRANTS,
+    }
     expected = {(table, priv) for table, privs in allowed.items() for priv in privs}
     real = set(owner_conn.execute(
         "select table_name, privilege_type from information_schema.role_table_grants where grantee = 'restoos_provisioner'"

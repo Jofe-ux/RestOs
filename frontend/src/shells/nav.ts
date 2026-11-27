@@ -1,10 +1,10 @@
 // Navegación canónica (docs/MATRIZ_ROLES_PERMISOS.md §7). Cada entrada declara el permiso que la hace visible
-// y el módulo que la habilita; en la fase 0 todas se muestran porque aún no hay sesión ni permisos reales.
+// (basta uno de la lista) y el módulo que la habilita. Los códigos existen en el catálogo del backend.
 export interface NavItem {
   key: string
   icon: string
   path: string
-  permission: string
+  permission: string | string[]
   module: string
 }
 
@@ -18,7 +18,7 @@ export const restaurantNav: NavGroup[] = [
     key: 'operations',
     items: [
       { key: 'dashboard', icon: 'dashboard', path: '/app/dashboard', permission: 'reports.sales.view', module: 'reports' },
-      { key: 'pos', icon: 'point_of_sale', path: '/app/pos', permission: 'pos.payment.create', module: 'pos' },
+      { key: 'pos', icon: 'point_of_sale', path: '/app/pos', permission: ['pos.payment.create', 'pos.account.view'], module: 'pos' },
       { key: 'tables', icon: 'table_restaurant', path: '/app/tables', permission: 'floor.table.view', module: 'floor' },
       { key: 'layoutEditor', icon: 'floor', path: '/app/layout-editor', permission: 'floor.layout.manage', module: 'floor' },
       { key: 'reservations', icon: 'event_seat', path: '/app/reservations', permission: 'reservations.reservation.view', module: 'reservations' },
@@ -48,7 +48,7 @@ export const restaurantNav: NavGroup[] = [
       { key: 'financialReports', icon: 'monitoring', path: '/app/financial-reports', permission: 'reports.financial.view', module: 'reports' },
       { key: 'expenses', icon: 'receipt', path: '/app/expenses', permission: 'expenses.expense.view', module: 'expenses' },
       { key: 'cashOpening', icon: 'lock_open', path: '/app/cash-opening', permission: 'pos.session.open', module: 'pos' },
-      { key: 'cashClosing', icon: 'lock_clock', path: '/app/cash-closing', permission: 'pos.session.close', module: 'pos' },
+      { key: 'cashClosing', icon: 'lock_clock', path: '/app/cash-closing', permission: ['pos.session.close', 'pos.session.view'], module: 'pos' },
       { key: 'approvals', icon: 'verified_user', path: '/app/approvals', permission: '*.authorize', module: 'core' },
       { key: 'printers', icon: 'print', path: '/app/printers', permission: 'printing.printer.view', module: 'pos' },
       { key: 'users', icon: 'group', path: '/app/users', permission: 'core.user.view', module: 'core' },

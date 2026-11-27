@@ -1,15 +1,19 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, useLocation } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { App } from '../App'
 import type { Membership } from '../auth/session'
 import es from '../i18n/es.json'
+import { restaurantNav } from '../shells/nav'
 
 const A: Membership = { membership_id: 'm-a', tenant_id: 't-a', name: 'La Terraza' }
 const B: Membership = { membership_id: 'm-b', tenant_id: 't-b', name: 'El Buen Sabor' }
 const PASSWORD = 'contrasena-de-prueba-1'
+
+const EVERY_PERMISSION = restaurantNav.flatMap((g) => g.items.flatMap((i) => [i.permission].flat()))
+const EVERY_MODULE = [...new Set(restaurantNav.flatMap((g) => g.items.map((i) => i.module)))]
 
 interface Call {
   url: string
@@ -19,7 +23,15 @@ interface Call {
 }
 
 /** Servidor simulado con estado: reproduce el contrato de /api/v1/auth/*. */
-function fakeServer(options: { memberships?: Membership[]; loginStatus?: number; loginCode?: string; acceptStatus?: number } = {}) {
+interface Options {
+  memberships?: Membership[]
+  loginStatus?: number
+  loginCode?: string
+  acceptStatus?: number
+  me?: { permissions?: string[]; modules?: string[]; subscription_status?: string }
+}
+
+function fakeServer(options: Options = {}) {
   const memberships = options.memberships ?? [A, B]
   const state = { authenticated: false, current: null as Membership | null }
   const calls: Call[] = []
@@ -39,6 +51,11 @@ function fakeServer(options: { memberships?: Membership[]; loginStatus?: number;
       if (url.endsWith('/auth/csrf/')) {
         document.cookie = 'csrftoken=token-de-prueba'
         return Promise.resolve(json(null, 204))
+      }
+      if (url.endsWith('/api/v1/me/')) {
+        return Promise.resolve(
+          json({ permissions: EVERY_PERMISSION, modules: EVERY_MODULE, subscription_status: 'active', roles: [], ...options.me }),
+        )
       }
       if (url.endsWith('/auth/session/')) {
         return Promise.resolve(
@@ -117,7 +134,7 @@ describe('acceso al panel', () => {
     await screen.findByRole('heading', { name: es.auth.select.title })
     await user.click(screen.getByRole('button', { name: B.name }))
     await screen.findByRole('navigation', { name: es.shell.restaurantSubtitle })
-    expect(where()).toBe('/app/dashboard')
+    await waitFor(() => expect(where()).toBe('/app/dashboard'))
     expect(screen.getByTitle(B.name)).toBeInTheDocument()
     expect(server.to('/auth/select/')[0].body).toEqual({ membership_id: B.membership_id }) // el tenant no se envía
     expect(server.calls.filter((c) => c.method === 'POST').every((c) => c.csrf === 'token-de-prueba')).toBe(true)
@@ -179,6 +196,54 @@ describe('acceso al panel', () => {
     await user.click(await screen.findByRole('button', { name: B.name }))
     await waitFor(() => expect(screen.getByTitle(B.name)).toBeInTheDocument())
     expect(client.getQueryData(['ventas'])).toBeUndefined()
+  })
+})
+
+describe('menú según permisos y suscripción', () => {
+  const signedIn = (me: Options['me']) => {
+    const server = fakeServer({ memberships: [A], me })
+    server.state.authenticated = true
+    server.state.current = A
+    return server
+  }
+
+  it('muestra solo lo permitido y entra en la primera pantalla visible', async () => {
+    signedIn({ permissions: ['kds.ticket.view', 'core.notification.view'], modules: ['core', 'kds'] })
+    renderAt('/app')
+    const nav = await screen.findByRole('navigation', { name: es.shell.restaurantSubtitle })
+    await waitFor(() => expect(where()).toBe('/app/kds'))
+    const links = within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))
+    expect(links).toEqual(['/app/kds', '/app/notifications'])
+    expect(within(nav).queryByText(es.nav.groups.culinary)).toBeNull() // sin grupos vacíos
+  })
+
+  it('un módulo desactivado oculta sus pantallas aunque haya permiso', async () => {
+    signedIn({ permissions: EVERY_PERMISSION, modules: ['core'] })
+    renderAt('/app')
+    const nav = await screen.findByRole('navigation', { name: es.shell.restaurantSubtitle })
+    await waitFor(() => expect(where()).toBe('/app/notifications'))
+    expect(within(nav).queryByText(es.nav.items.pos)).toBeNull()
+  })
+
+  it('basta uno de los permisos y cualquier *.authorize abre Autorizaciones', async () => {
+    signedIn({ permissions: ['pos.account.view', 'orders.cancel.authorize'], modules: ['core', 'pos'] })
+    renderAt('/app')
+    const nav = await screen.findByRole('navigation', { name: es.shell.restaurantSubtitle })
+    expect(await within(nav).findByText(es.nav.items.pos)).toBeInTheDocument()
+    expect(within(nav).getByText(es.nav.items.approvals)).toBeInTheDocument()
+    expect(within(nav).queryByText(es.nav.items.cashOpening)).toBeNull()
+  })
+
+  it('sin ninguna pantalla lo explica', async () => {
+    signedIn({ permissions: [], modules: ['core'] })
+    renderAt('/app')
+    expect(await screen.findByText(es.shell.nothingVisible)).toBeInTheDocument()
+  })
+
+  it.each(['grace', 'restricted', 'suspended'] as const)('avisa del estado %s', async (status) => {
+    signedIn({ subscription_status: status })
+    renderAt('/app')
+    expect(await screen.findByText(es.subscription[status])).toBeInTheDocument()
   })
 })
 

@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AcceptInvitation } from './auth/AcceptInvitation'
+import { AppHome } from './auth/AppHome'
 import { Login } from './auth/Login'
 import { RequireRestaurant } from './auth/RequireRestaurant'
 import { SelectRestaurant } from './auth/SelectRestaurant'
@@ -24,7 +25,7 @@ export function App() {
           </RequireRestaurant>
         }
       >
-        <Route index element={<Navigate to="dashboard" replace />} />
+        <Route index element={<AppHome />} />
         <Route path="*" element={<Placeholder />} />
       </Route>
       <Route path="/admin" element={<Shell groups={superadminNav} variant="superadmin" />}>

@@ -23,7 +23,7 @@ export function SelectRestaurant() {
     setError(null)
     try {
       await select(membershipId)
-      navigate('/app/dashboard', { replace: true })
+      navigate('/app', { replace: true })
     } catch (cause) {
       setError(t(errorKey(cause)))
       setPending(null)

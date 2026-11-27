@@ -181,7 +181,39 @@ Al cambiar de restaurante o salir se descarta todo lo cargado en el navegador. L
 4. No se avisa en el panel del estado de la suscripción (gracia, restringido).
 5. Sin pruebas automáticas en navegador real ni auditoría de accesibilidad.
 
+## Bloque 7 — Permisos y roles (hecho)
+
+**Qué existe**
+
+| Pieza | Detalle |
+|---|---|
+| Catálogo | `apps/core/catalog.py`: 117 permisos con sus roles base, transcritos de MATRIZ_ROLES_PERMISOS §3 y §4; volcado a la tabla global `permissions` |
+| `role_permissions` | Permisos por rol de cada restaurante; el alta los siembra y la migración los concede a los restaurantes existentes (4 en desarrollo, verificado) |
+| Cálculo efectivo | Por sucursal, sin combinar sucursales; cabecera `X-Branch-Id` validada; los permisos de módulos desactivados no cuentan |
+| API | Cada vista de restaurante declara `required_permissions`; sin declarar se deniega. `GET /api/v1/me/`. Las sucursales visibles son las asignadas |
+| Frontend | El menú muestra solo lo permitido y habilitado; `/app` abre la primera pantalla visible; aviso del estado de la suscripción |
+
+**Pruebas** (`tests/test_permissions.py` y `auth.test.tsx`): SoD-4, 8, 9 y 10; herencia del propietario; base igual al catálogo; cada permiso del menú existe; RB-3 y RB-8; los 13 roles contra los endpoints de sucursales; cada vista declara permisos; catálogo de solo lectura; aislamiento; siembra completa; menú filtrado y avisos.
+
+**Decisiones**
+
+| ID | Decisión | Motivo |
+|---|---|---|
+| D-34 | El catálogo vive en Python (`catalog.py`) y no en `permissions.yml` | Sin dependencia de YAML en producción; cambiarlo exige una migración |
+| D-35 | Propietario, administrador, contador y auditor valen en todas las sucursales por su rol | No existe aún `memberships.all_branches` (RB-2) |
+| D-36 | Sin `X-Branch-Id`, quien tiene una sola sucursal actúa en ella; con varias y sin rol global no tiene permisos de sucursal | Falla cerrado sin obligar a elegir cuando no hay elección |
+| D-37 | `restoos_provisioner` suma `SELECT` en `permissions` e `INSERT` en `role_permissions` | Siembra de permisos; sigue sin leer tablas de negocio |
+| D-38 | Cualquier miembro lista sus sucursales aunque su rol no tenga `core.branch.view` | Necesita saber dónde trabaja |
+| D-39 | El permiso de aprobar pagos a proveedores se llama `purchasing.supplier_payment.authorize` | Todas las aprobaciones terminan en `.authorize` |
+
+**Límites y pendientes de este bloque**
+
+1. Sin API ni pantalla para crear empleados, editar roles o asignarlos (faltan SoD-5, 6, 7 y 13).
+2. Los topes de autorización (`limit_value`) y la exclusión de campos sensibles (§4.1) llegan con sus módulos.
+3. La transcripción de la matriz no está revisada línea a línea por ti.
+4. El frontend no envía todavía `X-Branch-Id` ni permite elegir sucursal.
+
 ## Siguientes bloques (orden propuesto)
 
-7. Permisos y roles (matriz completa), invitaciones de empleados, TOTP de restaurante y PIN (P-26).
-8. Pantallas de superadministrador.
+8. Empleados, terminales y PIN (P-26).
+9. TOTP de restaurante, recuperación de contraseña y pantallas de superadministrador.

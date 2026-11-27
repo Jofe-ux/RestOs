@@ -69,13 +69,27 @@ def sql_session(role: str, tenant_id=None):
         conn.close()
 
 
+def grant_role(membership, role_code, branches):
+    """Crea (si falta) el rol base con sus permisos y lo asigna en las sucursales dadas. Dentro del contexto."""
+    from apps.core.catalog import ROLES, defaults_for
+    from apps.core.models import MembershipBranchRole, Role, RolePermission
+
+    role, created = Role.objects.get_or_create(base_code=role_code, defaults={"name": ROLES[role_code], "is_system": True})
+    if created:
+        for code in sorted(defaults_for(role_code)):
+            RolePermission.objects.create(role=role, permission_id=code)
+    for branch in branches:
+        MembershipBranchRole.objects.get_or_create(membership=membership, branch=branch, role=role)
+    return role
+
+
 @pytest.fixture
 def make_tenant():
     from apps.core.models import Branch, Membership
     from apps.tenancy.context import tenant_context
     from apps.tenancy.models import Tenant
 
-    def factory(name="Restaurante", status="active", branches=2, membership_status="active", subscribed=True):
+    def factory(name="Restaurante", status="active", branches=2, membership_status="active", subscribed=True, role="PRO"):
         tenant = Tenant.objects.create(slug=f"{name.lower().replace(' ', '-')}-{uuid.uuid4().hex[:8]}", trade_name=name, status=status)
         with tenant_context(tenant.id):
             membership = Membership.objects.create(display_name=f"Admin {name}", status=membership_status)
@@ -86,6 +100,9 @@ def make_tenant():
 
             plan = Plan.objects.create(name=f"Pruebas {uuid.uuid4().hex[:10]}")
             tenant.subscription = create_subscription(tenant.id, plan, actor="pruebas")
+        if role:
+            with tenant_context(tenant.id):
+                grant_role(membership, role, made)
         tenant.membership = membership
         tenant.branches = made
         return tenant

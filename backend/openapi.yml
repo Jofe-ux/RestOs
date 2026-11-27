@@ -199,6 +199,22 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /api/v1/me/:
+    get:
+      operationId: v1_me_retrieve
+      description: Lo que el frontend necesita saber de la membresía activa. La autorización
+        la hace cada endpoint.
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentMember'
+          description: ''
   /api/v1/platform/audit/:
     get:
       operationId: v1_platform_audit_list
@@ -964,6 +980,46 @@ components:
           format: uuid
       required:
       - plan_id
+    CurrentMember:
+      type: object
+      properties:
+        membership_id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+        permissions:
+          type: array
+          items:
+            type: string
+        modules:
+          type: array
+          items:
+            type: string
+        branch_id:
+          type: string
+          format: uuid
+          nullable: true
+        branches:
+          type: array
+          items:
+            $ref: '#/components/schemas/Branch'
+        subscription_status:
+          type: string
+          nullable: true
+      required:
+      - branch_id
+      - branches
+      - display_name
+      - membership_id
+      - modules
+      - permissions
+      - roles
+      - subscription_status
     ExtensionInput:
       type: object
       properties:

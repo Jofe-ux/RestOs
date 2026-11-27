@@ -56,7 +56,8 @@
     "restaurant": "Panel del restaurante",
     "superadmin": "Superadministración",
     "openMenu": "Abrir menú",
-    "signIn": "Ingresar a mi restaurante"
+    "signIn": "Ingresar a mi restaurante",
+    "nothingVisible": "Tu usuario no tiene pantallas disponibles en este restaurante. Pide acceso a quien lo administra."
   },
   "connectivity": {
     "offline": {
@@ -137,5 +138,12 @@
       "membership": "Ese restaurante ya no está disponible para tu cuenta.",
       "generic": "No se pudo completar la operación. Revisa tu conexión y vuelve a intentarlo."
     }
+  },
+  "subscription": {
+    "grace": "La suscripción venció y está en periodo de gracia. Registra el pago para evitar restricciones.",
+    "restricted": "Suscripción restringida: puedes consultar y cerrar lo pendiente, pero no iniciar operaciones nuevas.",
+    "expired_trial": "La prueba terminó: puedes consultar, pero no iniciar operaciones nuevas.",
+    "suspended": "La cuenta del restaurante está suspendida.",
+    "cancelled": "La suscripción está cancelada. Solo es posible consultar la información."
   }
 }
