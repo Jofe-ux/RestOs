@@ -115,8 +115,41 @@ Auditoría `audit_log` (clase A), outbox con secuencia por flujo y publicador, i
 7. No se preparan almacenamiento ni notificaciones posteriores al alta.
 8. ISO-27: cubierto en parte (sesión sin tenant no alcanza datos); ISO-28: respuesta uniforme probada, tiempos no medidos.
 
+## Bloque 5 — Autenticación y API de plataforma (hecho en backend)
+
+**Qué existe**
+
+| Pieza | Detalle |
+|---|---|
+| `platform_users` | Identidad separada, Argon2, 2FA TOTP obligatorio (secreto cifrado; un código no sirve dos veces), bloqueo de 15 min tras 5 fallos |
+| Sesión | Cookie `restoos_sid` con claves propias, vence tras 1 h sin uso, se revalida en cada petición; CSRF también en el login |
+| Roles | `superadmin`, `billing`, `support`, `auditor`; cada método declara su permiso y se deniega por defecto |
+| API `/api/v1/platform/` | Sesión; restaurantes (listar, detalle, alta idempotente, reenviar invitación, módulos, límites); planes y precios; suscripciones (pagos, anulación, suspender, reactivar, cancelar, cambio de plan, extensión de gracia); política de cobranza; auditoría |
+| Consola | `create_platform_user` |
+
+**Pruebas** (`tests/test_platform_api.py`): vectores RFC 6238; repetición de código; cifrado del secreto; fallos de login indistinguibles; bloqueo y límite por origen; desactivación cierra sesiones; CSRF; separación entre sesiones de plataforma y de restaurante; **todas** las rutas rechazan anónimos y sesiones de restaurante; matriz rol × ruta; operaciones principales y su auditoría. **Control negativo**: al aceptar cualquier permiso fallan 4 pruebas. Verificación manual contra el servidor local (cuenta, TOTP, plan, alta, pago, suspensión, auditoría) correcta el 2026-11-27.
+
+**Decisiones**
+
+| ID | Decisión | Motivo |
+|---|---|---|
+| D-26 | La clave que cifra el secreto TOTP se deriva de `DJANGO_SECRET_KEY` | Sin servicio de claves todavía; rotarla obliga a registrar de nuevo el segundo factor |
+| D-27 | Cambiar los módulos de un plan no altera a los restaurantes ya suscritos | Evitar desactivaciones silenciosas; se aplican al cambiar de plan |
+| D-28 | El alta por API envía la invitación dentro de la misma petición, después del COMMIT | En local no hay `worker`; si falla, el barrido reintenta |
+| D-29 | El pago por API exige referencia | Impide registrar dos veces el mismo pago |
+| D-30 | La prueba ISO-06 excluye `/platform/`, cubierta por la prueba de rechazo de todas sus rutas | No son recursos de un restaurante |
+
+**Límites y pendientes de este bloque**
+
+1. Sin recuperación ni cambio de contraseña, ni gestión de usuarios de plataforma por API (solo consola; sin comando para desactivar).
+2. Sin códigos de respaldo del segundo factor.
+3. Pagos reportados por el restaurante, panel global, tipo de cambio, tickets y soporte: sin implementar.
+4. El detalle de un restaurante no muestra uso (empleados, sucursales): la plataforma no lee tablas de tenant (RF-PLT-13 pendiente de la función de métricas).
+5. La API comparte servidor y dominio con la de restaurantes; falta restringirla por red en producción.
+6. Listados paginados solo con `offset` (50 por página), sin total.
+7. Sin pantallas de superadministrador en el frontend.
+
 ## Siguientes bloques (orden propuesto)
 
-5. Autenticación y API de plataforma (superadministrador).
-6. Permisos y roles (matriz completa), invitaciones de empleados, TOTP y PIN (P-26).
-7. Pantallas de invitación, login y selección de restaurante en el frontend.
+6. Permisos y roles (matriz completa), invitaciones de empleados, TOTP de restaurante y PIN (P-26).
+7. Pantallas de invitación, login, selección de restaurante y superadministrador en el frontend.

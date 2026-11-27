@@ -4,7 +4,7 @@ class PlatformRouter:
     Las migraciones se aplican una sola vez, en el alias ``default`` (con credenciales de propietario).
     """
 
-    platform_app_labels = {"tenancy", "identity", "billing", "provisioning"}
+    platform_app_labels = {"tenancy", "identity", "billing", "provisioning", "platform_admin"}
 
     def db_for_read(self, model, **hints):
         return "platform" if model._meta.app_label in self.platform_app_labels else None

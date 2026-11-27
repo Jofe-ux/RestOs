@@ -23,7 +23,7 @@ PLATFORM_TABLES = [
     "tenants", "identities", "identity_memberships", "modules", "plans", "plan_prices", "plan_modules", "plan_limits",
     "tenant_modules", "tenant_limit_overrides", "billing_policies", "subscriptions", "subscription_payments",
     "payment_reports", "grace_extensions", "platform_audit_log",
-    "provisioning_jobs", "tenant_seed_log", "auth_tokens",
+    "provisioning_jobs", "tenant_seed_log", "auth_tokens", "platform_users",
 ]
 SYSTEM_TABLES = ["django_migrations"]
 

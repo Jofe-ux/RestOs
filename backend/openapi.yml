@@ -182,6 +182,679 @@ paths:
                 type: object
                 additionalProperties: {}
           description: ''
+  /api/v1/platform/audit/:
+    get:
+      operationId: v1_platform_audit_list
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Audit'
+          description: ''
+  /api/v1/platform/auth/login/:
+    post:
+      operationId: v1_platform_auth_login_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlatformLogin'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+  /api/v1/platform/auth/logout/:
+    post:
+      operationId: v1_platform_auth_logout_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/platform/auth/me/:
+    get:
+      operationId: v1_platform_auth_me_retrieve
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+          description: ''
+  /api/v1/platform/billing-policies/:
+    get:
+      operationId: v1_platform_billing_policies_list
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Policy'
+          description: ''
+  /api/v1/platform/billing-policies/{policy_id}/:
+    patch:
+      operationId: v1_platform_billing_policies_partial_update
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: policy_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedPolicy'
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Policy'
+          description: ''
+  /api/v1/platform/modules/:
+    get:
+      operationId: v1_platform_modules_list
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Module'
+          description: ''
+  /api/v1/platform/payments/{payment_id}/void/:
+    post:
+      operationId: v1_platform_payments_void_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: payment_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reason'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
+  /api/v1/platform/plans/:
+    get:
+      operationId: v1_platform_plans_list
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Plan'
+          description: ''
+    post:
+      operationId: v1_platform_plans_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanInput'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+          description: ''
+  /api/v1/platform/plans/{plan_id}/:
+    get:
+      operationId: v1_platform_plans_retrieve
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: plan_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+          description: ''
+    put:
+      operationId: v1_platform_plans_update
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: plan_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanInput'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+          description: ''
+  /api/v1/platform/plans/{plan_id}/prices/:
+    post:
+      operationId: v1_platform_plans_prices_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: plan_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PriceInput'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+          description: ''
+  /api/v1/platform/subscriptions/:
+    get:
+      operationId: v1_platform_subscriptions_list
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/v1/platform/subscriptions/{subscription_id}/:
+    get:
+      operationId: v1_platform_subscriptions_retrieve
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: subscription_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/v1/platform/subscriptions/{subscription_id}/cancel/:
+    post:
+      operationId: v1_platform_subscriptions_cancel_create
+      description: 'Suspender, reactivar y cancelar: siempre con motivo.'
+      parameters:
+      - in: path
+        name: subscription_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reason'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/v1/platform/subscriptions/{subscription_id}/change-plan/:
+    post:
+      operationId: v1_platform_subscriptions_change_plan_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: subscription_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePlanInput'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/v1/platform/subscriptions/{subscription_id}/grace-extension/:
+    post:
+      operationId: v1_platform_subscriptions_grace_extension_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: subscription_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExtensionInput'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/v1/platform/subscriptions/{subscription_id}/payments/:
+    get:
+      operationId: v1_platform_subscriptions_payments_list
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: subscription_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Payment'
+          description: ''
+    post:
+      operationId: v1_platform_subscriptions_payments_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: subscription_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentInput'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
+  /api/v1/platform/subscriptions/{subscription_id}/reactivate/:
+    post:
+      operationId: v1_platform_subscriptions_reactivate_create
+      description: 'Suspender, reactivar y cancelar: siempre con motivo.'
+      parameters:
+      - in: path
+        name: subscription_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reason'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/v1/platform/subscriptions/{subscription_id}/suspend/:
+    post:
+      operationId: v1_platform_subscriptions_suspend_create
+      description: 'Suspender, reactivar y cancelar: siempre con motivo.'
+      parameters:
+      - in: path
+        name: subscription_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reason'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/v1/platform/tenants/:
+    get:
+      operationId: v1_platform_tenants_list
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tenant'
+          description: ''
+    post:
+      operationId: v1_platform_tenants_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProvisionInput'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProvisionResult'
+          description: ''
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProvisionResult'
+          description: ''
+  /api/v1/platform/tenants/{tenant_id}/:
+    get:
+      operationId: v1_platform_tenants_retrieve
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: tenant_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TenantDetail'
+          description: ''
+  /api/v1/platform/tenants/{tenant_id}/invitation/:
+    post:
+      operationId: v1_platform_tenants_invitation_create
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: tenant_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '200':
+          description: No response body
+  /api/v1/platform/tenants/{tenant_id}/limits/:
+    put:
+      operationId: v1_platform_tenants_limits_update
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: tenant_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LimitOverridesInput'
+        required: true
+      security:
+      - platformSession: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/platform/tenants/{tenant_id}/modules/{code}/:
+    put:
+      operationId: v1_platform_tenants_modules_update
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: code
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: tenant_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '204':
+          description: No response body
+    delete:
+      operationId: v1_platform_tenants_modules_destroy
+      description: '``required_permissions = {"get": "platform.x.view"}``. Un método
+        sin declarar se deniega.'
+      parameters:
+      - in: path
+        name: code
+        schema:
+          type: string
+        required: true
+      - in: path
+        name: tenant_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - platformSession: []
+      responses:
+        '204':
+          description: No response body
 components:
   schemas:
     Accept:
@@ -197,6 +870,51 @@ components:
       required:
       - password
       - token
+    Audit:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        actor:
+          type: string
+          maxLength: 120
+        action:
+          type: string
+          maxLength: 80
+        entity_type:
+          type: string
+          maxLength: 80
+        entity_id:
+          type: string
+          maxLength: 64
+        tenant_id:
+          type: string
+          format: uuid
+          nullable: true
+        details: {}
+        reason:
+          type: string
+          maxLength: 300
+      required:
+      - action
+      - actor
+      - created_at
+      - entity_type
+      - id
+    BillingCycleEnum:
+      enum:
+      - monthly
+      - annual
+      type: string
+      description: |-
+        * `monthly` - Monthly
+        * `annual` - Annual
     Branch:
       type: object
       properties:
@@ -221,6 +939,38 @@ components:
       - created_at
       - id
       - name
+    ChangePlanInput:
+      type: object
+      properties:
+        plan_id:
+          type: string
+          format: uuid
+      required:
+      - plan_id
+    ExtensionInput:
+      type: object
+      properties:
+        extra_days:
+          type: integer
+          maximum: 90
+          minimum: 1
+        reason:
+          type: string
+          maxLength: 300
+      required:
+      - extra_days
+      - reason
+    LimitOverridesInput:
+      type: object
+      properties:
+        limits:
+          type: object
+          additionalProperties:
+            type: integer
+            minimum: 0
+            nullable: true
+      required:
+      - limits
     Login:
       type: object
       properties:
@@ -243,6 +993,22 @@ components:
             $ref: '#/components/schemas/MembershipOption'
       required:
       - memberships
+    Me:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+        permissions:
+          type: array
+          items:
+            type: string
+      required:
+      - email
+      - permissions
+      - role
     MembershipOption:
       type: object
       properties:
@@ -258,6 +1024,401 @@ components:
       - membership_id
       - name
       - tenant_id
+    Module:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 40
+        name:
+          type: string
+          maxLength: 80
+        depends_on:
+          type: array
+          items:
+            type: string
+            maxLength: 40
+        is_core:
+          type: boolean
+      required:
+      - code
+      - name
+    PatchedPolicy:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        notice_days:
+          type: array
+          items:
+            type: integer
+            maximum: 365
+            minimum: 1
+          maxItems: 10
+        grace_days:
+          type: integer
+          maximum: 90
+          minimum: 0
+        post_grace_mode:
+          $ref: '#/components/schemas/PostGraceModeEnum'
+        restriction_cutoff_local:
+          type: string
+          format: time
+        allow_close_cash:
+          type: boolean
+        allow_resolve_orders:
+          type: boolean
+        allow_export:
+          type: boolean
+        is_default:
+          type: boolean
+          readOnly: true
+    Payment:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        subscription_id:
+          type: string
+          format: uuid
+          readOnly: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          maxLength: 3
+        method:
+          type: string
+          maxLength: 32
+        reference:
+          type: string
+          maxLength: 120
+        paid_on:
+          type: string
+          format: date
+        period_start:
+          type: string
+          format: date
+        period_end:
+          type: string
+          format: date
+        registered_by:
+          type: string
+          maxLength: 120
+        voided_at:
+          type: string
+          format: date-time
+          nullable: true
+        void_reason:
+          type: string
+          maxLength: 300
+        voided_by:
+          type: string
+          maxLength: 120
+      required:
+      - amount
+      - currency
+      - id
+      - method
+      - paid_on
+      - period_end
+      - period_start
+      - reference
+      - registered_by
+      - subscription_id
+    PaymentInput:
+      type: object
+      properties:
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+        method:
+          type: string
+          maxLength: 32
+        reference:
+          type: string
+          maxLength: 120
+        paid_on:
+          type: string
+          format: date
+        period_start:
+          type: string
+          format: date
+        period_end:
+          type: string
+          format: date
+      required:
+      - amount
+      - currency
+      - method
+      - paid_on
+      - reference
+    Plan:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        is_active:
+          type: boolean
+        trial_days:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        sort:
+          type: integer
+          maximum: 2147483647
+          minimum: -2147483648
+        modules:
+          type: array
+          items: {}
+          readOnly: true
+        limits:
+          type: object
+          additionalProperties: {}
+          readOnly: true
+        prices:
+          type: array
+          items: {}
+          readOnly: true
+      required:
+      - id
+      - limits
+      - modules
+      - name
+      - prices
+    PlanInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 80
+        is_active:
+          type: boolean
+          default: true
+        trial_days:
+          type: integer
+          maximum: 365
+          minimum: 0
+          default: 0
+        sort:
+          type: integer
+          default: 0
+        modules:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlanModuleInput'
+        limits:
+          type: object
+          additionalProperties:
+            type: integer
+            minimum: 0
+            nullable: true
+      required:
+      - name
+    PlanModuleInput:
+      type: object
+      properties:
+        module:
+          type: string
+          maxLength: 40
+        included:
+          type: boolean
+          default: true
+        addon_price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+      required:
+      - module
+    PlatformLogin:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          maxLength: 256
+        code:
+          type: string
+          maxLength: 6
+      required:
+      - code
+      - email
+      - password
+    Policy:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        notice_days:
+          type: array
+          items:
+            type: integer
+            maximum: 365
+            minimum: 1
+          maxItems: 10
+        grace_days:
+          type: integer
+          maximum: 90
+          minimum: 0
+        post_grace_mode:
+          $ref: '#/components/schemas/PostGraceModeEnum'
+        restriction_cutoff_local:
+          type: string
+          format: time
+        allow_close_cash:
+          type: boolean
+        allow_resolve_orders:
+          type: boolean
+        allow_export:
+          type: boolean
+        is_default:
+          type: boolean
+          readOnly: true
+      required:
+      - grace_days
+      - id
+      - is_default
+      - name
+      - notice_days
+    PostGraceModeEnum:
+      enum:
+      - restricted
+      - suspended
+      type: string
+      description: |-
+        * `restricted` - Restricted
+        * `suspended` - Suspended
+    PriceInput:
+      type: object
+      properties:
+        billing_cycle:
+          $ref: '#/components/schemas/BillingCycleEnum'
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+        valid_from:
+          type: string
+          format: date
+      required:
+      - amount
+      - billing_cycle
+      - currency
+      - valid_from
+    ProvisionInput:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        trade_name:
+          type: string
+          maxLength: 160
+        legal_name:
+          type: string
+          default: ''
+          maxLength: 200
+        plan_id:
+          type: string
+          format: uuid
+        admin_name:
+          type: string
+          maxLength: 160
+        admin_email:
+          type: string
+          format: email
+        branch_name:
+          type: string
+          default: Principal
+          maxLength: 120
+        branch_code:
+          type: string
+          default: CEN
+          maxLength: 24
+        currency:
+          type: string
+          default: BOB
+          pattern: ^[A-Z]{3}$
+        timezone:
+          type: string
+          default: America/La_Paz
+          maxLength: 64
+        billing_cycle:
+          allOf:
+          - $ref: '#/components/schemas/BillingCycleEnum'
+          default: monthly
+        trial:
+          type: boolean
+          default: true
+        limits:
+          type: object
+          additionalProperties:
+            type: integer
+            minimum: 0
+            nullable: true
+      required:
+      - admin_email
+      - admin_name
+      - plan_id
+      - slug
+      - trade_name
+    ProvisionResult:
+      type: object
+      properties:
+        tenant_id:
+          type: string
+          format: uuid
+        job_id:
+          type: string
+          format: uuid
+        job_status:
+          type: string
+        created:
+          type: boolean
+      required:
+      - created
+      - job_id
+      - job_status
+      - tenant_id
+    Reason:
+      type: object
+      properties:
+        reason:
+          type: string
+          maxLength: 300
+      required:
+      - reason
     Select:
       type: object
       properties:
@@ -278,6 +1439,162 @@ components:
       required:
       - membership_id
       - tenant_id
+    StatusEnum:
+      enum:
+      - trialing
+      - active
+      - grace
+      - restricted
+      - suspended
+      - cancelled
+      - expired_trial
+      type: string
+      description: |-
+        * `trialing` - Trialing
+        * `active` - Active
+        * `grace` - Grace
+        * `restricted` - Restricted
+        * `suspended` - Suspended
+        * `cancelled` - Cancelled
+        * `expired_trial` - Expired Trial
+    Subscription:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        tenant_id:
+          type: string
+          format: uuid
+        plan_id:
+          type: string
+          format: uuid
+          readOnly: true
+        plan_name:
+          type: string
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        billing_cycle:
+          $ref: '#/components/schemas/BillingCycleEnum'
+        billing_currency:
+          type: string
+          maxLength: 3
+        agreed_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,10}(?:\.\d{0,2})?$
+          nullable: true
+        started_on:
+          type: string
+          format: date
+        current_period_start:
+          type: string
+          format: date
+        current_period_end:
+          type: string
+          format: date
+        grace_until:
+          type: string
+          format: date
+          nullable: true
+        trial_ends_on:
+          type: string
+          format: date
+          nullable: true
+        status_reason:
+          type: string
+          maxLength: 300
+        version:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - current_period_end
+      - current_period_start
+      - id
+      - plan_id
+      - plan_name
+      - started_on
+      - status
+      - tenant_id
+    Tenant:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+        trade_name:
+          type: string
+        status:
+          type: string
+        currency:
+          type: string
+        timezone:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        subscription:
+          allOf:
+          - $ref: '#/components/schemas/Subscription'
+          nullable: true
+      required:
+      - created_at
+      - currency
+      - id
+      - slug
+      - status
+      - subscription
+      - timezone
+      - trade_name
+    TenantDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+        trade_name:
+          type: string
+        status:
+          type: string
+        currency:
+          type: string
+        timezone:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        subscription:
+          allOf:
+          - $ref: '#/components/schemas/Subscription'
+          nullable: true
+        modules:
+          type: array
+          items:
+            type: string
+        limit_overrides:
+          type: object
+          additionalProperties: {}
+        provisioning_status:
+          type: string
+          nullable: true
+      required:
+      - created_at
+      - currency
+      - id
+      - limit_overrides
+      - modules
+      - provisioning_status
+      - slug
+      - status
+      - subscription
+      - timezone
+      - trade_name
   securitySchemes:
     identitySession:
       type: apiKey
@@ -285,6 +1602,12 @@ components:
       name: restoos_sid
       description: Sesión del servidor con identidad autenticada (cookie HttpOnly);
         exige cabecera CSRF.
+    platformSession:
+      type: apiKey
+      in: cookie
+      name: restoos_sid
+      description: Sesión de personal de plataforma (con segundo factor); exige cabecera
+        CSRF.
     tenantSession:
       type: apiKey
       in: cookie

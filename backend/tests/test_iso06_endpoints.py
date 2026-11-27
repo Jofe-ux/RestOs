@@ -18,8 +18,13 @@ def _paths(tmp_path):
     return yaml.safe_load(out.read_text(encoding="utf-8"))["paths"]
 
 
+# La API de plataforma no es de ningún restaurante: su aislamiento (una sesión de tenant nunca entra) lo prueba
+# tests/test_platform_api.py recorriendo TODAS sus rutas.
+PLATFORM_PREFIX = "/api/v1/platform/"
+
+
 def test_todo_endpoint_con_id_esta_cubierto(tmp_path):
-    detail = {p for p in _paths(tmp_path) if "{" in p}
+    detail = {p for p in _paths(tmp_path) if "{" in p and not p.startswith(PLATFORM_PREFIX)}
     missing = detail - set(RESOURCE_OF)
     assert not missing, f"Endpoints con identificador sin prueba ISO-06: {sorted(missing)}"
     assert set(RESOURCE_OF) <= detail, "RESOURCE_OF contiene rutas que ya no existen"

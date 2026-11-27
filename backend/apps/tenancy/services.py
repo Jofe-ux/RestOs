@@ -41,3 +41,10 @@ def activate_tenant(tenant_id: uuid.UUID) -> None:
     from .models import Tenant
 
     Tenant.objects.filter(pk=tenant_id, status="provisioning").update(status="active")
+
+
+def platform_tenants():
+    """Listado para la API de plataforma (alias ``platform``; sin datos de negocio)."""
+    from .models import Tenant
+
+    return Tenant.objects.order_by("-created_at", "id")

@@ -399,3 +399,80 @@ def _overrides(tenant_id: uuid.UUID) -> dict:
     from .models import TenantLimitOverride
 
     return dict(TenantLimitOverride.objects.filter(tenant_id=tenant_id).values_list("key", "value"))
+
+
+# ------------------------------------------------------------------ catálogo y ajustes (superadministrador)
+def save_plan(plan, *, actor: str, name: str, is_active: bool, trial_days: int, sort: int, modules: list[dict], limits: dict):
+    """Crea o reemplaza un plan. Los restaurantes ya suscritos NO cambian de módulos hasta cambiar de plan."""
+    from .models import Plan, PlanLimit
+
+    with transaction.atomic(using=DB):
+        creating = plan is None
+        plan = Plan.objects.create(name=name) if creating else Plan.objects.select_for_update().get(pk=plan.pk)
+        plan.name, plan.is_active, plan.trial_days, plan.sort = name, is_active, trial_days, sort
+        plan.save(using=DB)
+        catalog = _modules()
+        codes = [m["module"] for m in modules]
+        if unknown := sorted(set(codes) - set(catalog)):
+            raise ModuleError(f"Módulos desconocidos: {unknown}")
+        if len(codes) != len(set(codes)):
+            raise ModuleError("Un módulo aparece repetido.")
+        PlanModule.objects.filter(plan=plan).delete()
+        for m in modules:
+            PlanModule.objects.create(
+                plan=plan, module_id=m["module"], included=m.get("included", True), addon_price=m.get("addon_price")
+            )
+        check_plan_modules(plan)
+        PlanLimit.objects.filter(plan=plan).delete()
+        for key, value in limits.items():
+            PlanLimit.objects.create(plan=plan, key=key, value=value)
+        _audit(actor, "plan.create" if creating else "plan.update", plan, modules=sorted(codes), limits=limits)
+        return plan
+
+
+def add_price(plan, *, actor: str, billing_cycle: str, currency: str, amount, valid_from: dt.date):
+    """Un precio nuevo es una fila nueva (histórico)."""
+    from .models import PlanPrice
+
+    with transaction.atomic(using=DB):
+        price = PlanPrice.objects.create(
+            plan=plan, billing_cycle=billing_cycle, currency=currency, amount=amount, valid_from=valid_from
+        )
+        _audit(actor, "plan.price", price, plan=plan.name, amount=amount, currency=currency, valid_from=valid_from)
+        return price
+
+
+def set_limit_overrides(tenant_id: uuid.UUID, limits: dict, *, actor: str) -> None:
+    """Reemplaza las sobrescrituras del restaurante (un diccionario vacío vuelve a los límites del plan)."""
+    from .models import TenantLimitOverride
+
+    with transaction.atomic(using=DB):
+        sub = Subscription.objects.select_for_update().exclude(status="cancelled").get(tenant_id=tenant_id)
+        before = _overrides(tenant_id)
+        TenantLimitOverride.objects.filter(tenant_id=tenant_id).delete()
+        for key, value in limits.items():
+            TenantLimitOverride.objects.create(tenant_id=tenant_id, key=key, value=value)
+        _audit(actor, "tenant.limits", sub, tenant_id, before=before, after=limits)
+
+
+def grant_grace_extension(subscription_id: uuid.UUID, *, actor: str, extra_days: int, reason: str) -> None:
+    """Extensión concedida directamente por la plataforma (RN-SUB-12)."""
+    with transaction.atomic(using=DB):
+        sub = _locked(subscription_id)
+        if sub.status in ("cancelled", "suspended"):
+            raise InvalidTransition("La suscripción no admite extensiones en su estado actual.")
+        extension = GraceExtension.objects.create(
+            subscription=sub, applies_to_period_end=sub.current_period_end, requested_by=actor, reason=reason[:300]
+        )
+        approve_grace_extension(extension.pk, actor=actor, extra_days=extra_days)
+
+
+def update_policy(policy_id: uuid.UUID, changes: dict, *, actor: str) -> BillingPolicy:
+    with transaction.atomic(using=DB):
+        policy = BillingPolicy.objects.select_for_update().get(pk=policy_id)
+        before = {k: str(getattr(policy, k)) for k in changes}
+        for key, value in changes.items():
+            setattr(policy, key, value)
+        policy.save(using=DB)
+        _audit(actor, "policy.update", policy, before=before, after={k: str(v) for k, v in changes.items()})
+        return policy

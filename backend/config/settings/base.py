@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     "apps.identity",
     "apps.billing",
     "apps.provisioning",
+    "apps.platform_admin",
     "apps.audit",
     "apps.realtime",
     "apps.idempotency",
@@ -133,6 +134,7 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "API de RestoOS (nombre provisional). Fase 0: base multi-tenant.",
     "VERSION": "0.1.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    "ENUM_NAME_OVERRIDES": {"BillingCycleEnum": "apps.billing.models.BillingCycle"},
 }
 
 LANGUAGE_CODE = "es"

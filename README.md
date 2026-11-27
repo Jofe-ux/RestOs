@@ -32,6 +32,14 @@ cd frontend; npm install; npm run dev            # http://localhost:5173
 
 Las migraciones se ejecutan **como `restoos_owner`** (DDL); en ejecución la aplicación usa `restoos_app` (sujeto a RLS) y `restoos_platform` (solo tablas de plataforma). Ningún rol tiene `BYPASSRLS`.
 
+### Cuenta de superadministrador
+
+```powershell
+docker compose run --rm backend python manage.py create_platform_user --email superadmin@ejemplo.test
+```
+
+Pide la contraseña por teclado y muestra una sola vez la dirección `otpauth://` para registrar el segundo factor. La API está bajo `/api/v1/platform/` (ver `/api/docs/`).
+
 ### Alta de un restaurante (desarrollo)
 
 ```powershell

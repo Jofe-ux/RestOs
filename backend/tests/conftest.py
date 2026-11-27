@@ -44,7 +44,7 @@ def _prepare_database(django_db_blocker):
     env = {**os.environ, "DJANGO_SETTINGS_MODULE": "config.settings.migrate", "DB_NAME": os.environ["DB_TEST_NAME"]}
     subprocess.run([sys.executable, "manage.py", "migrate", "--noinput"], cwd=BACKEND_DIR, env=env, check=True)
     with connect("owner", autocommit=True) as conn:
-        conn.execute("TRUNCATE tenants, identities, identity_memberships, plans, platform_audit_log CASCADE")
+        conn.execute("TRUNCATE tenants, identities, identity_memberships, plans, platform_audit_log, platform_users CASCADE")
     with django_db_blocker.unblock():
         yield
 

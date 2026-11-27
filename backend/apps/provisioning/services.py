@@ -199,3 +199,22 @@ def accept_invitation(raw_token: str, password_hash: str) -> bool:
     with transaction.atomic(using="default"), connections["default"].cursor() as cursor:
         cursor.execute("select auth.accept_invitation(%s, %s)", [token_hash(raw_token), password_hash])
         return cursor.fetchone()[0]
+
+
+def resend_invitation(tenant_id: uuid.UUID, *, actor: str) -> str:
+    """Genera y envía un enlace nuevo (el anterior deja de valer) si la invitación sigue sin usarse."""
+    with transaction.atomic(using=DB):
+        job = ProvisioningJob.objects.select_for_update().get(tenant_id=tenant_id)
+        if not AuthToken.objects.filter(tenant_id=tenant_id, kind=AuthToken.Kind.INVITE, used_at__isnull=True).exists():
+            raise ProvisioningError("La invitación ya fue aceptada.")
+        job.status, job.attempts, job.last_error = ProvisioningJob.Status.DB_COMMITTED, 0, ""
+        job.save(using=DB)
+        PlatformAuditLog.objects.create(
+            actor=actor, action="tenant.invitation_resend", entity_type="ProvisioningJob", entity_id=str(job.pk),
+            tenant_id=tenant_id,
+        )
+    return finish_provisioning(job.pk)
+
+
+def job_status(tenant_id: uuid.UUID) -> str | None:
+    return ProvisioningJob.objects.filter(tenant_id=tenant_id).values_list("status", flat=True).first()
