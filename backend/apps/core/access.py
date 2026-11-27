@@ -20,9 +20,15 @@ from rest_framework.permissions import BasePermission
 from apps.billing.access import enabled_modules
 
 from .catalog import TENANT_SCOPE, module_of
-from .models import MembershipBranchRole, RolePermission
+from .models import Device, MembershipBranchRole, RolePermission
 
 BRANCH_HEADER = "X-Branch-Id"
+# Un PIN de pocos dígitos no abre la administración: eso exige correo y contraseña.
+PIN_ALLOWED_CORE = frozenset({"core.notification.view"})
+
+
+def pin_restricted(permissions: frozenset[str]) -> frozenset[str]:
+    return frozenset(p for p in permissions if not p.startswith("core.") or p in PIN_ALLOWED_CORE)
 
 
 @dataclass(frozen=True)
@@ -62,7 +68,18 @@ def request_access(request) -> Access:
             branch_id = uuid.UUID(raw) if raw else None
         except ValueError as exc:
             raise PermissionDenied("Sucursal no válida.") from exc
-        cached = request._access = effective_access(request.user.membership_id, branch_id)
+        device_id = request._request.session.get("device_id")
+        if device_id:  # terminal: solo su sucursal
+            terminal_branch = Device.objects.values_list("branch_id", flat=True).get(pk=device_id)
+            if branch_id not in (None, terminal_branch):
+                raise PermissionDenied("Esta terminal pertenece a otra sucursal.")
+            full = effective_access(request.user.membership_id, terminal_branch)
+            cached = Access(
+                pin_restricted(full.permissions), terminal_branch, frozenset({terminal_branch}), full.role_codes
+            )
+        else:
+            cached = effective_access(request.user.membership_id, branch_id)
+        request._access = cached
     return cached
 
 

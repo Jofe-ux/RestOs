@@ -10,6 +10,7 @@ export interface Me {
   permissions: string[]
   modules: string[]
   subscription_status: string | null
+  branches: { id: string; name: string }[]
 }
 
 /** Permisos de la membresía activa. Solo sirven para mostrar u ocultar: el servidor verifica siempre. */

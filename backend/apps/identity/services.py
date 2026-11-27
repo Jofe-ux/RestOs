@@ -85,3 +85,9 @@ def list_memberships(identity_id: uuid.UUID) -> list[dict]:
 def resolve_membership(identity_id: uuid.UUID, membership_id: uuid.UUID) -> uuid.UUID | None:
     rows = _rows("select tenant_id from auth.resolve_membership(%s, %s)", [identity_id, membership_id])
     return rows[0][0] if rows else None
+
+
+def current_tenant_name() -> str:
+    """Nombre del restaurante del contexto (vista ``tenant_self_view``)."""
+    rows = _rows("select trade_name from tenant_self_view", [])
+    return rows[0][0] if rows else ""

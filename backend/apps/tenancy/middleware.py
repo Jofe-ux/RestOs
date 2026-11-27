@@ -18,9 +18,10 @@ from dataclasses import dataclass
 
 from django.db import transaction
 from django.http import JsonResponse
+from django.urls import Resolver404, resolve
 
 from .context import apply_db_context, request_meta, reset_request_context, revalidate_membership, set_request_context
-from .hooks import run_pre_commit, run_reset
+from .hooks import run_pre_commit, run_reset, session_is_valid
 
 
 @dataclass(frozen=True)
@@ -36,12 +37,25 @@ def _parse(value) -> uuid.UUID | None:
         return None
 
 
+def _is_sessionless(request) -> bool:
+    try:
+        view = resolve(request.path_info).func
+    except Resolver404:
+        return False
+    cls = getattr(view, "cls", None) or getattr(view, "view_class", None)
+    return bool(getattr(cls, "sessionless", False))
+
+
 class TenantContextMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
 
     def __call__(self, request):
         request.tenant_ctx = None
+        if _is_sessionless(request):
+            # Autenticación: no usa la sesión de restaurante. Envolverla en su transacción haría que un intento
+            # fallido (respuesta >= 400) revirtiera el contador de bloqueo.
+            return self.get_response(request)
         session = getattr(request, "session", None)
         tenant_id = _parse(session.get("tenant_id")) if session is not None else None
         membership_id = _parse(session.get("membership_id")) if session is not None else None
@@ -54,7 +68,7 @@ class TenantContextMiddleware:
         try:
             with transaction.atomic(using="default"):
                 apply_db_context("default", tenant_id, membership_id)
-                if not revalidate_membership("default"):
+                if not (revalidate_membership("default") and session_is_valid(request)):
                     transaction.set_rollback(True, using="default")
                     invalid = True
                 else:

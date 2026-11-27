@@ -72,7 +72,8 @@
   "pin": {
     "clear": "Borrar",
     "backspace": "Borrar último dígito",
-    "entered": "{{count}} de {{total}} dígitos"
+    "entered": "{{count}} de {{total}} dígitos",
+    "submit": "Ingresar"
   },
   "approval": {
     "required": "Autorización requerida",
@@ -102,7 +103,8 @@
       "title": "Ingresa a tu restaurante",
       "description": "Acceso para propietarios, administradores y personal de oficina.",
       "submit": "Ingresar",
-      "invitationHint": "¿Tienes una invitación pendiente? Abre el enlace que recibiste por correo."
+      "invitationHint": "¿Tienes una invitación pendiente? Abre el enlace que recibiste por correo.",
+      "terminal": "Ingresar con PIN en este equipo"
     },
     "select": {
       "title": "Elige un restaurante",
@@ -145,5 +147,69 @@
     "expired_trial": "La prueba terminó: puedes consultar, pero no iniciar operaciones nuevas.",
     "suspended": "La cuenta del restaurante está suspendida.",
     "cancelled": "La suscripción está cancelada. Solo es posible consultar la información."
+  },
+  "terminal": {
+    "title": "Ingreso con PIN",
+    "choose": "Elige tu nombre",
+    "back": "Elegir otra persona",
+    "empty": "Todavía no hay personal con PIN en esta sucursal.",
+    "unknownTitle": "Equipo sin vincular",
+    "unknown": "Un administrador debe vincular este navegador desde Usuarios y Roles.",
+    "goToLogin": "Ingresar con correo",
+    "errors": {
+      "invalid_pin": "PIN incorrecto.",
+      "pin_locked": "Demasiados intentos. Espera {{minutes}} min antes de volver a probar en este equipo.",
+      "pin_blocked": "Tu PIN está bloqueado. Pide a un administrador que lo restablezca.",
+      "terminal_locked": "Equipo bloqueado por demasiados intentos. Espera {{minutes}} min."
+    }
+  },
+  "users": {
+    "title": "Usuarios y terminales",
+    "staff": "Personal",
+    "name": "Nombre completo",
+    "role": "Rol",
+    "branch": "Sucursal",
+    "pin": "PIN (4 a 6 dígitos)",
+    "create": "Crear usuario",
+    "created": "Usuario creado.",
+    "newPin": "PIN nuevo",
+    "resetPin": "Restablecer PIN",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "saved": "PIN guardado.",
+    "deactivate": "Dar de baja",
+    "activate": "Reactivar",
+    "active": "Activo",
+    "suspended": "De baja",
+    "invited": "Invitado",
+    "ended": "Finalizado",
+    "noPin": "Sin PIN",
+    "blocked": "PIN bloqueado",
+    "withPin": "Con PIN",
+    "devices": "Terminales",
+    "deviceName": "Nombre del equipo",
+    "link": "Vincular este navegador",
+    "linked": "Este navegador quedó vinculado. Ya puede usarse en la pantalla de PIN.",
+    "openTerminal": "Abrir pantalla de PIN",
+    "revoke": "Revocar",
+    "revoked": "Revocada",
+    "noDevices": "No hay terminales vinculadas.",
+    "loadError": "No se pudo cargar la información.",
+    "forbidden": "No tienes permiso para ver esta sección.",
+    "roles": {
+      "PRO": "Propietario",
+      "ADM": "Administrador",
+      "GER": "Gerente",
+      "ENC": "Encargado de sucursal",
+      "MES": "Mesero",
+      "COC": "Cocina",
+      "CAJ": "Cajero",
+      "REC": "Recepcionista",
+      "INV": "Inventario",
+      "COM": "Compras",
+      "DEL": "Delivery",
+      "CON": "Contador",
+      "AUD": "Auditor"
+    }
   }
 }

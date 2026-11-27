@@ -4,9 +4,11 @@ import { AppHome } from './auth/AppHome'
 import { Login } from './auth/Login'
 import { RequireRestaurant } from './auth/RequireRestaurant'
 import { SelectRestaurant } from './auth/SelectRestaurant'
+import { Terminal } from './auth/Terminal'
 import { Home } from './pages/Home'
 import { Kiosk } from './pages/Kiosk'
 import { Placeholder } from './pages/Placeholder'
+import { Users } from './pages/Users'
 import { restaurantNav, superadminNav } from './shells/nav'
 import { Shell } from './shells/Shell'
 
@@ -17,6 +19,7 @@ export function App() {
       <Route path="/ingresar" element={<Login />} />
       <Route path="/ingresar/restaurante" element={<SelectRestaurant />} />
       <Route path="/invitacion" element={<AcceptInvitation />} />
+      <Route path="/terminal" element={<Terminal />} />
       <Route
         path="/app"
         element={
@@ -26,6 +29,7 @@ export function App() {
         }
       >
         <Route index element={<AppHome />} />
+        <Route path="users" element={<Users />} />
         <Route path="*" element={<Placeholder />} />
       </Route>
       <Route path="/admin" element={<Shell groups={superadminNav} variant="superadmin" />}>

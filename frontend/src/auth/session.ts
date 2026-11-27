@@ -10,6 +10,7 @@ export interface Membership {
 
 export interface SessionState {
   authenticated: boolean
+  via?: 'password' | 'pin' | null
   memberships: Membership[]
   current: Membership | null
 }
@@ -67,7 +68,7 @@ export function useSessionActions() {
     client.clear()
   }, [client])
 
-  return { login, select, logout }
+  return { login, select, logout, reload }
 }
 
 /** Clave de traducción para un fallo de las pantallas de acceso. */

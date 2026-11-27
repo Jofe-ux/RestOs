@@ -17,8 +17,9 @@ export function SessionMenu() {
   async function leave() {
     setFailed(false)
     try {
+      const backTo = session.data?.via === 'pin' ? '/terminal' : '/ingresar'
       await logout()
-      navigate('/ingresar', { replace: true })
+      navigate(backTo, { replace: true })
     } catch {
       setFailed(true) // la sesión sigue abierta: hay que decirlo
     }

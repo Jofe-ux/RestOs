@@ -2,11 +2,13 @@
 export class ApiError extends Error {
   readonly status: number
   readonly code: string
+  readonly retryAfter: number | null
 
-  constructor(status: number, code: string) {
+  constructor(status: number, code: string, retryAfter: number | null = null) {
     super(`HTTP ${status} ${code}`)
     this.status = status
     this.code = code
+    this.retryAfter = retryAfter
   }
 }
 
@@ -19,8 +21,8 @@ async function parse<T>(response: Response): Promise<T> {
     // respuesta no JSON (p. ej. un error del proxy)
   }
   if (!response.ok) {
-    const code = (body as { code?: unknown } | null)?.code
-    throw new ApiError(response.status, typeof code === 'string' ? code : '')
+    const { code, retry_after: retry } = (body ?? {}) as { code?: unknown; retry_after?: unknown }
+    throw new ApiError(response.status, typeof code === 'string' ? code : '', typeof retry === 'number' ? retry : null)
   }
   return body as T
 }
@@ -34,16 +36,20 @@ function csrfToken(): string {
   return match ? decodeURIComponent(match[1]) : ''
 }
 
-export async function apiPost<T>(path: string, body?: unknown): Promise<T> {
+export async function apiSend<T>(method: 'POST' | 'PUT', path: string, body?: unknown): Promise<T> {
   if (!csrfToken()) await fetch('/api/v1/auth/csrf/', { credentials: 'include' })
   return parse<T>(
     await fetch(path, {
-      method: 'POST',
+      method,
       credentials: 'include',
       headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRFToken': csrfToken() },
       body: body === undefined ? undefined : JSON.stringify(body),
     }),
   )
+}
+
+export function apiPost<T>(path: string, body?: unknown): Promise<T> {
+  return apiSend<T>('POST', path, body)
 }
 
 export interface Ready {

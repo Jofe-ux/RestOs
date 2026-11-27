@@ -33,3 +33,16 @@ def register_reset(fn: Callable[[], None]) -> None:
 def run_reset() -> None:
     for fn in list(_reset):
         fn()
+
+
+_session_checks: list[Callable] = []
+
+
+def register_session_check(fn: Callable) -> None:
+    """``fn(request) -> bool``: comprobación adicional de una sesión de restaurante, ya dentro de su contexto."""
+    if fn not in _session_checks:
+        _session_checks.append(fn)
+
+
+def session_is_valid(request) -> bool:
+    return all(fn(request) for fn in _session_checks)

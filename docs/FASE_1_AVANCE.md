@@ -213,7 +213,42 @@ Al cambiar de restaurante o salir se descarta todo lo cargado en el navegador. L
 3. La transcripción de la matriz no está revisada línea a línea por ti.
 4. El frontend no envía todavía `X-Branch-Id` ni permite elegir sucursal.
 
+## Bloque 8 — Personal, terminales y PIN (hecho, con límites)
+
+**Qué existe**
+
+| Pieza | Detalle |
+|---|---|
+| Tablas | `devices`, `membership_pins` (Argon2), `pin_terminal_states`, `pin_attempts` (solo inserción) |
+| Terminales | «Vincular este navegador»: token firmado en cookie `HttpOnly`, `SameSite=Strict`; en la base solo su hash; revocar corta sus sesiones |
+| PIN | Contadores A, B y C de P-26, serializados por terminal y persona; los bloqueos quedan en auditoría; restablecer el PIN los levanta |
+| Sesión con PIN | 30 minutos, limitada a la sucursal de la terminal y sin administración (`core.*` salvo notificaciones); no sirve sin la cookie del equipo |
+| Personal | Alta con PIN, restablecer PIN y dar de baja; el encargado solo gestiona mesero, cocina y cajero de su sucursal |
+| Frontend | `/terminal` (PIN) y `/app/users` (personal y terminales) |
+
+**Corrección de un fallo del bloque 2.** Con un navegador que ya tenía una sesión de restaurante, un intento de login fallido (respuesta 401) se revertía con la transacción de la petición y **el contador de bloqueo no se guardaba**. Las vistas de autenticación ahora declaran `sessionless` y el middleware no las envuelve. Dos pruebas fallan si se quita la corrección.
+
+**Pruebas** (`tests/test_staff_pin.py`, 33 casos; `terminal.test.tsx`, 11): vinculación, cookie y hash; flujo y restricciones; revocación, robo de sesión y CSRF; contadores A, B y C, duplicación y concurrencia; permisos de alta y gestión; PIN no válido; baja; intentos inalterables. Recorrido manual en el navegador (alta, vinculación, PIN erróneo y correcto a 375 px, menú del mesero, 403 en personal) correcto el 2026-11-27.
+
+**Decisiones**
+
+| ID | Decisión | Motivo |
+|---|---|---|
+| D-40 | Una sesión con PIN no tiene permisos de administración, ni siquiera para un propietario | Cuatro dígitos no sustituyen contraseña y segundo factor |
+| D-41 | La sesión con PIN dura 30 minutos (valor propuesto, sin renovación) | Equipos compartidos |
+| D-42 | Los roles de propietario, administrador, contador y auditor no se crean desde esta pantalla | Exigen identidad con correo (invitación) |
+| D-43 | Se rechaza un PIN de un solo dígito repetido | Evitar los más triviales |
+| D-44 | La pantalla de PIN muestra los nombres del personal de la sucursal a quien tenga el equipo vinculado | Es el diseño aprobado; revocar el equipo lo impide |
+
+**Límites y pendientes de este bloque**
+
+1. Sin notificaciones de bloqueo (solo auditoría) ni cambio de PIN propio desde la interfaz.
+2. Sin autorización por PIN de supervisor: llega con las operaciones que la requieren.
+3. Sin invitaciones de personal con correo, edición de roles ni asignación de varias sucursales (SoD-5, 6 y 13).
+4. La duración de la sesión no se renueva con la actividad ni hay cierre por inactividad en pantalla.
+5. Los WebSockets no comprueban todavía la revocación de la terminal.
+
 ## Siguientes bloques (orden propuesto)
 
-8. Empleados, terminales y PIN (P-26).
-9. TOTP de restaurante, recuperación de contraseña y pantallas de superadministrador.
+9. TOTP de restaurante, recuperación de contraseña e invitaciones de personal.
+10. Pantallas de superadministrador.

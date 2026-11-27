@@ -134,3 +134,69 @@ class RolePermission(TenantModel):
     class Meta:
         db_table = "role_permissions"
         constraints = [models.UniqueConstraint(fields=["role", "permission"], name="role_permission_uniq")]
+
+
+# ---------------------------------------------------------------- terminales y PIN (SEGURIDAD §2.3, P-26)
+class Device(TenantModel):
+    """Terminal vinculada por un administrador. Del token solo se guarda el hash; revocar no borra."""
+
+    class Kind(models.TextChoices):
+        POS = "pos"
+        WAITER = "waiter"
+        KDS = "kds"
+        DISPLAY = "display"
+
+    branch = models.ForeignKey(Branch, on_delete=models.PROTECT, db_constraint=False, related_name="devices")
+    name = models.CharField(max_length=80)
+    kind = models.CharField(max_length=8, choices=Kind.choices, default=Kind.POS)
+    token_hash = models.CharField(max_length=64)
+    last_seen_at = models.DateTimeField(null=True, blank=True)
+    locked_until = models.DateTimeField(null=True, blank=True)  # contador C
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "devices"
+
+
+class MembershipPin(TenantModel):
+    """PIN por restaurante (no por identidad). ``blocked_at``: contador B, solo lo levanta un administrador."""
+
+    membership = models.ForeignKey(Membership, on_delete=models.PROTECT, db_constraint=False, related_name="pins")
+    pin_hash = models.CharField(max_length=256)
+    set_at = models.DateTimeField()
+    blocked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "membership_pins"
+        constraints = [models.UniqueConstraint(fields=["membership"], name="membership_pin_uniq")]
+
+
+class PinTerminalState(TenantModel):
+    """Contador A: fallos consecutivos de una persona en una terminal."""
+
+    membership = models.ForeignKey(Membership, on_delete=models.PROTECT, db_constraint=False, related_name="+")
+    device = models.ForeignKey(Device, on_delete=models.PROTECT, db_constraint=False, related_name="+")
+    consecutive_fails = models.PositiveIntegerField(default=0)
+    lock_count = models.PositiveIntegerField(default=0)
+    locked_until = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        db_table = "pin_terminal_states"
+        constraints = [models.UniqueConstraint(fields=["membership", "device"], name="pin_terminal_state_uniq")]
+
+
+class PinAttempt(TenantModel):
+    """Intentos de PIN (solo inserción): base de los contadores B y C."""
+
+    updated_at = None
+    membership_id = models.UUIDField(null=True, blank=True)
+    device = models.ForeignKey(Device, on_delete=models.PROTECT, db_constraint=False, related_name="+")
+    success = models.BooleanField()
+    at = models.DateTimeField()
+
+    class Meta:
+        db_table = "pin_attempts"
+        indexes = [
+            models.Index(fields=["tenant_id", "device", "at"], name="pin_attempt_device_idx"),
+            models.Index(fields=["tenant_id", "membership_id", "at"], name="pin_attempt_member_idx"),
+        ]

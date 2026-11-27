@@ -336,7 +336,7 @@ def test_estado_de_la_sesion_en_cada_etapa(make_tenant, make_identity, link):
     link(b, ident)
     client = _client()
     url = "/api/v1/auth/session/"
-    assert client.get(url).json() == {"authenticated": False, "memberships": [], "current": None}
+    assert client.get(url).json() == {"authenticated": False, "via": None, "memberships": [], "current": None}
     _login(client, ident.email)
     state = client.get(url).json()
     assert state["authenticated"] and state["current"] is None and len(state["memberships"]) == 2

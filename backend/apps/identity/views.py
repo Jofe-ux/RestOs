@@ -6,6 +6,8 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.tenancy.authentication import TenantSessionAuthentication
+
 from . import services
 from .authentication import IdentitySessionAuthentication
 from .throttles import LoginThrottle
@@ -52,6 +54,7 @@ class CsrfView(APIView):
 
 class LoginView(APIView):
     subscription_exempt = True
+    sessionless = True
     authentication_classes: list = []
     permission_classes = [AllowAny]
     throttle_classes = [LoginThrottle]
@@ -101,6 +104,7 @@ class SelectView(APIView):
 
 class SessionStateSerializer(serializers.Serializer):
     authenticated = serializers.BooleanField()
+    via = serializers.CharField(allow_null=True)
     memberships = MembershipOptionSerializer(many=True)
     current = MembershipOptionSerializer(allow_null=True)
 
@@ -114,17 +118,26 @@ class SessionView(APIView):
 
     @extend_schema(responses={200: SessionStateSerializer})
     def get(self, request):
+        context = getattr(request._request, "tenant_ctx", None)
         if request.user is None:
-            return Response({"authenticated": False, "memberships": [], "current": None})
+            if context is not None and request._request.session.get("device_id"):  # sesión abierta con PIN
+                current = {
+                    "membership_id": str(context.membership_id),
+                    "tenant_id": str(context.tenant_id),
+                    "name": services.current_tenant_name(),
+                }
+                return Response({"authenticated": True, "via": "pin", "memberships": [current], "current": current})
+            return Response({"authenticated": False, "via": None, "memberships": [], "current": None})
         memberships = services.list_memberships(request.user.identity_id)
         selected = request._request.session.get("membership_id")
         current = next((m for m in memberships if m["membership_id"] == selected), None)
-        return Response({"authenticated": True, "memberships": memberships, "current": current})
+        return Response({"authenticated": True, "via": "password", "memberships": memberships, "current": current})
 
 
 class LogoutView(APIView):
     subscription_exempt = True
-    authentication_classes = [IdentitySessionAuthentication]
+    # también cierra una sesión abierta con PIN, que no tiene identidad
+    authentication_classes = [IdentitySessionAuthentication, TenantSessionAuthentication]
     permission_classes = [IsAuthenticated]
 
     @extend_schema(request=None, responses={204: None})

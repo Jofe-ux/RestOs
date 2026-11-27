@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { AuthLayout } from './AuthLayout'
 import { Field, FormError, PasswordField, SubmitButton } from './fields'
 import { errorKey, useSession, useSessionActions } from './session'
@@ -57,6 +57,9 @@ export function Login() {
         <SubmitButton pending={pending}>{t('auth.login.submit')}</SubmitButton>
       </form>
       <p className="text-body-sm text-on-surface-variant">{t('auth.login.invitationHint')}</p>
+      <Link to="/terminal" className="flex min-h-[44px] items-center text-label-lg text-primary hover:underline">
+        {t('auth.login.terminal')}
+      </Link>
     </AuthLayout>
   )
 }

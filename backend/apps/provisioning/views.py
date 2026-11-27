@@ -22,6 +22,7 @@ class AcceptInvitationView(APIView):
     """Canje público de una invitación de un solo uso. La respuesta no revela si la cuenta ya existía."""
 
     subscription_exempt = True
+    sessionless = True
     authentication_classes: list = []
     permission_classes = [AllowAny]
     throttle_classes = [LoginThrottle]

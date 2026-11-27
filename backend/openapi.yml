@@ -61,6 +61,7 @@ paths:
       - v1
       security:
       - identitySession: []
+      - tenantSession: []
       responses:
         '204':
           description: No response body
@@ -164,6 +165,139 @@ paths:
               schema:
                 $ref: '#/components/schemas/Branch'
           description: ''
+  /api/v1/devices/:
+    get:
+      operationId: v1_devices_list
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Device'
+          description: ''
+    post:
+      operationId: v1_devices_create
+      description: 'Vincula ESTE navegador: el token queda en una cookie que el código
+        de la página no puede leer.'
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeviceInput'
+        required: true
+      security:
+      - tenantSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Device'
+          description: ''
+  /api/v1/devices/{device_id}/revoke/:
+    post:
+      operationId: v1_devices_revoke_create
+      parameters:
+      - in: path
+        name: device_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/employees/:
+    get:
+      operationId: v1_employees_retrieve
+      tags:
+      - v1
+      security:
+      - tenantSession: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeList'
+          description: ''
+    post:
+      operationId: v1_employees_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeInput'
+        required: true
+      security:
+      - tenantSession: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+          description: ''
+  /api/v1/employees/{membership_id}/pin/:
+    put:
+      operationId: v1_employees_pin_update
+      parameters:
+      - in: path
+        name: membership_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PinInput'
+        required: true
+      security:
+      - tenantSession: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/employees/{membership_id}/status/:
+    put:
+      operationId: v1_employees_status_update
+      parameters:
+      - in: path
+        name: membership_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StatusInput'
+        required: true
+      security:
+      - tenantSession: []
+      responses:
+        '204':
+          description: No response body
   /api/v1/health/live/:
     get:
       operationId: v1_health_live_retrieve
@@ -888,6 +1022,37 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/v1/terminal/:
+    get:
+      operationId: v1_terminal_retrieve
+      description: Lo que muestra la pantalla de PIN de un equipo vinculado (sin sesión).
+      tags:
+      - v1
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Terminal'
+          description: ''
+  /api/v1/terminal/login/:
+    post:
+      operationId: v1_terminal_login_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TerminalLoginInput'
+        required: true
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
 components:
   schemas:
     Accept:
@@ -1020,6 +1185,119 @@ components:
       - permissions
       - roles
       - subscription_status
+    Device:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+          maxLength: 80
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        branch_id:
+          type: string
+          format: uuid
+        branch_name:
+          type: string
+        last_seen_at:
+          type: string
+          format: date-time
+          nullable: true
+        revoked_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - branch_id
+      - branch_name
+      - id
+      - name
+    DeviceInput:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 80
+        branch_id:
+          type: string
+          format: uuid
+        kind:
+          allOf:
+          - $ref: '#/components/schemas/KindEnum'
+          default: pos
+      required:
+      - branch_id
+      - name
+    Employee:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        display_name:
+          type: string
+        status:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+        branch_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        has_pin:
+          type: boolean
+        pin_blocked:
+          type: boolean
+        manageable:
+          type: boolean
+      required:
+      - branch_ids
+      - display_name
+      - has_pin
+      - id
+      - manageable
+      - pin_blocked
+      - roles
+      - status
+    EmployeeInput:
+      type: object
+      properties:
+        full_name:
+          type: string
+          maxLength: 160
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        branch_id:
+          type: string
+          format: uuid
+        pin:
+          type: string
+          maxLength: 6
+      required:
+      - branch_id
+      - full_name
+      - pin
+      - role
+    EmployeeList:
+      type: object
+      properties:
+        employees:
+          type: array
+          items:
+            $ref: '#/components/schemas/Employee'
+        assignable_roles:
+          type: array
+          items:
+            type: string
+      required:
+      - assignable_roles
+      - employees
     ExtensionInput:
       type: object
       properties:
@@ -1033,6 +1311,18 @@ components:
       required:
       - extra_days
       - reason
+    KindEnum:
+      enum:
+      - pos
+      - waiter
+      - kds
+      - display
+      type: string
+      description: |-
+        * `pos` - Pos
+        * `waiter` - Waiter
+        * `kds` - Kds
+        * `display` - Display
     LimitOverridesInput:
       type: object
       properties:
@@ -1239,6 +1529,14 @@ components:
       - method
       - paid_on
       - reference
+    PinInput:
+      type: object
+      properties:
+        pin:
+          type: string
+          maxLength: 6
+      required:
+      - pin
     Plan:
       type: object
       properties:
@@ -1492,6 +1790,28 @@ components:
           maxLength: 300
       required:
       - reason
+    RoleEnum:
+      enum:
+      - GER
+      - ENC
+      - MES
+      - COC
+      - CAJ
+      - REC
+      - INV
+      - COM
+      - DEL
+      type: string
+      description: |-
+        * `GER` - GER
+        * `ENC` - ENC
+        * `MES` - MES
+        * `COC` - COC
+        * `CAJ` - CAJ
+        * `REC` - REC
+        * `INV` - INV
+        * `COM` - COM
+        * `DEL` - DEL
     Select:
       type: object
       properties:
@@ -1517,6 +1837,9 @@ components:
       properties:
         authenticated:
           type: boolean
+        via:
+          type: string
+          nullable: true
         memberships:
           type: array
           items:
@@ -1529,6 +1852,7 @@ components:
       - authenticated
       - current
       - memberships
+      - via
     StatusEnum:
       enum:
       - trialing
@@ -1547,6 +1871,13 @@ components:
         * `suspended` - Suspended
         * `cancelled` - Cancelled
         * `expired_trial` - Expired Trial
+    StatusInput:
+      type: object
+      properties:
+        active:
+          type: boolean
+      required:
+      - active
     Subscription:
       type: object
       properties:
@@ -1685,6 +2016,44 @@ components:
       - subscription
       - timezone
       - trade_name
+    Terminal:
+      type: object
+      properties:
+        name:
+          type: string
+        branch_name:
+          type: string
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/TerminalMember'
+      required:
+      - branch_name
+      - members
+      - name
+    TerminalLoginInput:
+      type: object
+      properties:
+        membership_id:
+          type: string
+          format: uuid
+        pin:
+          type: string
+          maxLength: 6
+      required:
+      - membership_id
+      - pin
+    TerminalMember:
+      type: object
+      properties:
+        membership_id:
+          type: string
+          format: uuid
+        name:
+          type: string
+      required:
+      - membership_id
+      - name
   securitySchemes:
     identitySession:
       type: apiKey

@@ -52,6 +52,7 @@ def _me(email: str, role: str) -> dict:
 
 class LoginView(APIView):
     subscription_exempt = True
+    sessionless = True
     authentication_classes: list = []
     permission_classes = [AllowAny]
     throttle_classes = [LoginThrottle]

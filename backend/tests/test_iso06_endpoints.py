@@ -6,9 +6,21 @@ ruta nueva sin su prueba de aislamiento (docs/MODELO_MULTI_TENANT.md §11).
 import yaml
 from django.core.management import call_command
 
+
+def _device(tenant):
+    from apps.core.pins import create_device
+    from apps.tenancy.context import tenant_context
+
+    with tenant_context(tenant.id):
+        return create_device(tenant.branches[0], "Caja", "pos")[0].id
+
+
 # plantilla de ruta -> función que devuelve el id de un recurso del tenant indicado
 RESOURCE_OF = {
     "/api/v1/branches/{id}/": lambda tenant: tenant.branches[0].id,
+    "/api/v1/employees/{membership_id}/pin/": lambda tenant: tenant.membership.id,
+    "/api/v1/employees/{membership_id}/status/": lambda tenant: tenant.membership.id,
+    "/api/v1/devices/{device_id}/revoke/": _device,
 }
 
 
@@ -35,14 +47,15 @@ def test_iso06_el_id_de_otro_tenant_siempre_responde_404(tmp_path, make_tenant, 
     client = api_client_for(a)
     paths = _paths(tmp_path)
     for template, resource in RESOURCE_OF.items():
-        methods = {m for m in paths[template] if m in {"get", "put", "patch", "delete"}}
+        methods = {m for m in paths[template] if m in {"get", "put", "patch", "delete", "post"}}
         assert methods, template
-        own = template.replace("{id}", str(resource(a)))
-        foreign = template.replace("{id}", str(resource(b)))
+        parameter = template[template.index("{") : template.index("}") + 1]
+        foreign = template.replace(parameter, str(resource(b)))
         for method in methods:
             call = getattr(client, method)
-            kwargs = {"format": "json"} if method in {"put", "patch"} else {}
-            body = {} if method in {"put", "patch"} else None
-            resp = call(foreign, body, **kwargs) if body is not None else call(foreign)
+            # cuerpo válido para que la respuesta dependa del identificador y no de la validación
+            body = {"pin": "2580", "active": True}
+            resp = call(foreign, body, format="json") if method != "get" and method != "delete" else call(foreign)
             assert resp.status_code == 404, f"{method.upper()} {template} con id de otro tenant devolvió {resp.status_code}"
-        assert client.get(own).status_code == 200  # control positivo
+        if "get" in methods:  # control positivo
+            assert client.get(template.replace(parameter, str(resource(a)))).status_code == 200

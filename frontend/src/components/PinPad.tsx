@@ -4,13 +4,15 @@ import { Icon } from './ui'
 
 interface PinPadProps {
   length?: number
+  /** Si es menor que ``length``, se puede confirmar antes con el botón. */
+  minLength?: number
   onComplete: (pin: string) => void
   disabled?: boolean
   error?: string
 }
 
 /** Teclado numérico para el PIN de terminal y el PIN de supervisor. El PIN nunca se guarda ni se registra. */
-export function PinPad({ length = 4, onComplete, disabled = false, error }: PinPadProps) {
+export function PinPad({ length = 4, minLength = length, onComplete, disabled = false, error }: PinPadProps) {
   const { t } = useTranslation()
   const [pin, setPin] = useState('')
 
@@ -32,7 +34,7 @@ export function PinPad({ length = 4, onComplete, disabled = false, error }: PinP
           <span key={i} data-filled={i < pin.length} className={`h-4 w-4 rounded-full ${i < pin.length ? 'bg-primary-container' : 'bg-outline-variant/60'}`} />
         ))}
       </div>
-      {error && <p role="alert" className="text-body-sm text-error">{error}</p>}
+      {error && <p role="alert" className="max-w-xs text-center text-body-md text-error">{error}</p>}
       <div className="grid grid-cols-3 gap-space-sm">
         {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => (
           <button key={d} type="button" className={key} disabled={disabled} onClick={() => push(d)}>
@@ -49,6 +51,19 @@ export function PinPad({ length = 4, onComplete, disabled = false, error }: PinP
           <Icon name="backspace" className="text-[24px]" />
         </button>
       </div>
+      {minLength < length && (
+        <button
+          type="button"
+          disabled={disabled || pin.length < minLength}
+          onClick={() => {
+            onComplete(pin)
+            setPin('')
+          }}
+          className="h-12 w-full max-w-xs rounded-lg bg-primary text-label-lg text-on-primary disabled:opacity-50"
+        >
+          {t('pin.submit')}
+        </button>
+      )}
     </div>
   )
 }
