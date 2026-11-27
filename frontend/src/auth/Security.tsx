@@ -65,6 +65,15 @@ export function Security() {
     })
   }
 
+  const regenerate = () => {
+    void run(async () => {
+      const result = await apiPost<{ recovery_codes: string[] }>('/api/v1/auth/mfa/recovery-codes/', { code })
+      setCodes(result.recovery_codes)
+      setCode('')
+      await refresh()
+    })
+  }
+
   const disable = (event: FormEvent) => {
     event.preventDefault()
     void run(async () => {
@@ -102,6 +111,10 @@ export function Security() {
       ) : enabled ? (
         <form onSubmit={disable} className="flex flex-col gap-space-lg">
           <p role="status" className="text-body-lg">{t('security.enabled', { count: status.data!.recovery_left })}</p>
+          <p className="text-body-md text-on-surface-variant">{t('security.regenerateHint')}</p>
+          <button type="button" className={`${link} self-start`} disabled={pending || !code} onClick={regenerate}>
+            {t('security.regenerate')}
+          </button>
           <p className="text-body-md text-on-surface-variant">{t('security.disableHint')}</p>
           <PasswordField label={t('auth.password')} autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />
           <Field label={t('security.code')} icon="pin" autoComplete="one-time-code" required value={code} onChange={(e) => setCode(e.target.value)} />

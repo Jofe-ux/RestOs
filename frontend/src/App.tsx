@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { Accounts } from './admin/Accounts'
 import { Audit } from './admin/Audit'
 import { Collections, SubscriptionPage } from './admin/Collections'
 import { AdminHome } from './admin/Home'
@@ -15,7 +16,10 @@ import { SelectRestaurant } from './auth/SelectRestaurant'
 import { Terminal } from './auth/Terminal'
 import { Home } from './pages/Home'
 import { Kiosk } from './pages/Kiosk'
+import { Notifications } from './pages/Notifications'
 import { Placeholder } from './pages/Placeholder'
+import { Settings } from './pages/Settings'
+import { MySubscription } from './pages/Subscription'
 import { Users } from './pages/Users'
 import { restaurantNav, superadminNav } from './shells/nav'
 import { Shell } from './shells/Shell'
@@ -41,6 +45,9 @@ export function App() {
       >
         <Route index element={<AppHome />} />
         <Route path="users" element={<Users />} />
+        <Route path="notifications" element={<Notifications />} />
+        <Route path="subscription" element={<MySubscription />} />
+        <Route path="settings" element={<Settings />} />
         <Route path="*" element={<Placeholder />} />
       </Route>
       <Route path="/admin/ingresar" element={<PlatformLogin />} />
@@ -60,6 +67,7 @@ export function App() {
         <Route path="collections/:id" element={<SubscriptionPage />} />
         <Route path="plans" element={<Plans />} />
         <Route path="audit" element={<Audit />} />
+        <Route path="accounts" element={<Accounts />} />
         <Route path="*" element={<AdminHome />} />
       </Route>
       <Route path="/kiosk/kds" element={<Kiosk />} />

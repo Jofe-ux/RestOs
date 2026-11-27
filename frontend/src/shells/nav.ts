@@ -74,6 +74,7 @@ export const superadminNav: NavGroup[] = [
     items: [
       { key: 'plans', icon: 'price_change', path: '/admin/plans', permission: 'platform.plan.view', module: 'platform' },
       { key: 'globalAudit', icon: 'shield', path: '/admin/audit', permission: 'platform.audit.view', module: 'platform' },
+      { key: 'accounts', icon: 'lock_reset', path: '/admin/accounts', permission: 'platform.identity.reset_mfa', module: 'platform' },
     ],
   },
 ]

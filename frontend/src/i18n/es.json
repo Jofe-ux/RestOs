@@ -40,7 +40,8 @@
       "collections": "Vencimientos y Cobranza",
       "plans": "Planes y Suscripciones",
       "addons": "Licencias y Add-ons",
-      "globalAudit": "Logs y Auditoría Global"
+      "globalAudit": "Logs y Auditoría Global",
+      "accounts": "Cuentas"
     }
   },
   "shell": {
@@ -254,7 +255,9 @@
     "disableHint": "Para desactivarla confirma tu contraseña y un código.",
     "disable": "Desactivar",
     "invalid": "La contraseña o el código no son válidos.",
-    "back": "Volver al panel"
+    "back": "Volver al panel",
+    "regenerate": "Generar códigos nuevos",
+    "regenerateHint": "Para generar códigos de respaldo nuevos escribe un código de tu aplicación. Los anteriores dejan de valer."
   },
   "admin": {
     "loading": "Cargando…",
@@ -398,6 +401,22 @@
     },
     "audit": {
       "list": "Registro de la plataforma"
+    },
+    "requests": {
+      "reports": "Pagos reportados",
+      "grace": "Solicitudes de gracia",
+      "verify": "Verificar",
+      "verified": "Pago verificado.",
+      "reject": "Rechazar",
+      "approve": "Aprobar"
+    },
+    "accounts": {
+      "title": "Restablecer verificación en dos pasos",
+      "hint": "Quita el segundo factor de una cuenta de restaurante, cierra sus sesiones y le envía un aviso. Verifica la identidad antes, siguiendo el procedimiento.",
+      "reason": "Motivo y cómo se verificó la identidad",
+      "verified": "Verifiqué la identidad según el procedimiento",
+      "submit": "Restablecer",
+      "done": "Segundo factor restablecido."
     }
   },
   "roles": {
@@ -426,5 +445,41 @@
       "qr_menu": "Menú QR",
       "reports": "Reportes"
     }
+  },
+  "subscriptionPage": {
+    "go": "Ver mi suscripción",
+    "forbidden": "Solo el propietario o un administrador (con verificación en dos pasos) pueden ver la suscripción.",
+    "report": "Reportar un pago",
+    "reportHint": "Reportar no activa la cuenta: la plataforma verifica el pago y entonces se actualiza.",
+    "send": "Enviar reporte",
+    "reported": "Reporte enviado.",
+    "extension": "Pedir más días de gracia",
+    "ask": "Enviar solicitud",
+    "requested": "Solicitud enviada.",
+    "days": "{{count}} días adicionales",
+    "state": {
+      "pending": "Pendiente",
+      "verified": "Verificado",
+      "approved": "Aprobada",
+      "rejected": "Rechazado"
+    }
+  },
+  "notifications": {
+    "unread": "Sin leer: {{count}}",
+    "empty": "No hay notificaciones.",
+    "markRead": "Marcar como leída",
+    "severity": {
+      "info": "Aviso",
+      "warning": "Atención",
+      "critical": "Urgente"
+    }
+  },
+  "exportData": {
+    "title": "Exportar datos",
+    "none": "No hay opciones de configuración disponibles para tu usuario.",
+    "hint": "Descarga un archivo con los datos del restaurante. Los datos personales salen enmascarados.",
+    "personal": "Incluir datos personales sin enmascarar",
+    "download": "Descargar",
+    "done": "Exportación generada."
   }
 }

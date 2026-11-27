@@ -25,7 +25,11 @@ export default defineConfig({
   ],
   server: {
     port: 5173,
-    proxy: { '/api': { target: process.env.VITE_API_TARGET ?? 'http://localhost:8000', changeOrigin: true } },
+    proxy: {
+      '/api': { target: process.env.VITE_API_TARGET ?? 'http://localhost:8000', changeOrigin: true },
+      // Sin changeOrigin: el servidor comprueba que el origen del WebSocket coincida con el anfitrión.
+      '/ws': { target: process.env.VITE_API_TARGET ?? 'http://localhost:8000', ws: true },
+    },
   },
   test: {
     environment: 'jsdom',

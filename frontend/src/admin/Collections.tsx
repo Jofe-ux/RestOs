@@ -5,6 +5,7 @@ import { apiSend } from '../api/client'
 import { PageHeader, StatusChip } from '../components/ui'
 import { PAGE_SIZE, STATUSES, url, type Payment, type Plan, type Policy, type Subscription, type TenantDetail } from './api'
 import { useAction, useCan, usePlatform } from './hooks'
+import { Requests } from './Requests'
 import { Card, danger, input, Labeled, Loaded, Pager, plain, primary, row, SubscriptionChip } from './ui'
 
 export function Collections() {
@@ -51,6 +52,7 @@ export function Collections() {
           )}
         </Loaded>
       </Card>
+      <Requests />
       {policies.data?.filter((p) => p.is_default).map((p) => <PolicyForm key={p.id} policy={p} />)}
     </div>
   )

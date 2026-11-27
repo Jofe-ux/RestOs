@@ -74,6 +74,7 @@ function fakeServer(options: Options = {}) {
       if (path.startsWith('tenants/?')) return reply(json([TENANT]))
       if (path === `tenants/${TENANT.id}/`) return reply(json(TENANT))
       if (path === 'modules/') return reply(json(MODULES))
+      if (path.startsWith('payment-reports/') || path.startsWith('grace-requests/')) return reply(json([]))
       if (path === 'plans/') return reply(json(PLANS))
       if (path.startsWith('subscriptions/?')) return reply(json([SUB]))
       if (path === 'subscriptions/s1/') return reply(json(SUB))
