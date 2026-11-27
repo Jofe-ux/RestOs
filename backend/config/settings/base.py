@@ -103,8 +103,12 @@ PASSWORD_HASHERS = [
     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
 ]
 LOGIN_THROTTLE_RATE = "20/min"
+# Propietario y administrador no tienen permisos hasta activar y usar el segundo factor (P-17).
+MFA_REQUIRED_FOR_ADMINS = True
 # Correo: en desarrollo se imprime en consola. El proveedor real es una decisión pendiente (O-08).
 EMAIL_BACKEND = env("DJANGO_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+# La recuperación envía en segundo plano para no revelar, por la demora, si la cuenta existe.
+ACCOUNT_EMAIL_IN_BACKGROUND = True
 DEFAULT_FROM_EMAIL = env("DJANGO_DEFAULT_FROM_EMAIL", "no-responder@restoos.test")
 FRONTEND_URL = env("FRONTEND_URL", "http://localhost:5173")
 CSRF_COOKIE_SECURE = not DEBUG

@@ -13,6 +13,8 @@ from django.contrib.auth.hashers import check_password, make_password
 from django.db import connections
 from django.utils import timezone
 
+from . import security
+
 MAX_ATTEMPTS = 5
 LOCK_MINUTES = 15
 MIN_PASSWORD_LENGTH = 12
@@ -27,7 +29,9 @@ def _dummy_hash() -> str:
 class LoginResult:
     ok: bool
     identity_id: uuid.UUID | None = None
-    code: str = "invalid_credentials"  # invalid_credentials | mfa_required | ok
+    code: str = "invalid_credentials"  # invalid_credentials | mfa_required | mfa_invalid | ok
+    session_version: int = 0
+    mfa: bool = False
 
 
 def normalize_email(email: str) -> str:
@@ -55,7 +59,7 @@ def _rows(sql: str, params: list) -> list[tuple]:
         return cur.fetchall()
 
 
-def authenticate(email: str, password: str) -> LoginResult:
+def authenticate(email: str, password: str, code: str = "") -> LoginResult:
     rows = _rows(
         "select identity_id, password_hash, status, mfa_enabled, locked_until from auth.get_credentials(%s)",
         [normalize_email(email)],
@@ -67,14 +71,24 @@ def authenticate(email: str, password: str) -> LoginResult:
     identity_id, _hash, status, mfa_enabled, locked_until = row
     if status != "active" or (locked_until is not None and locked_until > timezone.now()):
         return LoginResult(False)  # no se cuenta el intento: un bloqueo no se prolonga con tráfico del atacante
-    _rows("select auth.record_login_result(%s, %s, %s, %s)", [identity_id, password_ok, MAX_ATTEMPTS, LOCK_MINUTES])
+
+    def record(success: bool) -> None:
+        _rows("select auth.record_login_result(%s, %s, %s, %s)", [identity_id, success, MAX_ATTEMPTS, LOCK_MINUTES])
+
     if not password_ok:
+        record(False)
         return LoginResult(False)
+    details = security.get(identity_id)
     if mfa_enabled:
-        # El 2FA se pide DESPUÉS de verificar la contraseña. La verificación TOTP llega en el siguiente bloque:
-        # hasta entonces una identidad con 2FA no puede iniciar sesión (falla cerrado).
-        return LoginResult(False, code="mfa_required")
-    return LoginResult(True, identity_id=identity_id, code="ok")
+        # El segundo factor se pide DESPUÉS de verificar la contraseña. El contador de fallos solo se reinicia
+        # cuando ambos factores son correctos: si no, la contraseña daría intentos ilimitados de código.
+        if not code.strip():
+            return LoginResult(False, code="mfa_required")
+        if not security.verify_second_factor(identity_id, details, code):
+            record(False)
+            return LoginResult(False, code="mfa_invalid")
+    record(True)
+    return LoginResult(True, identity_id=identity_id, code="ok", session_version=details.session_version, mfa=mfa_enabled)
 
 
 def list_memberships(identity_id: uuid.UUID) -> list[dict]:

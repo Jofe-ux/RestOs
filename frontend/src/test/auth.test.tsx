@@ -151,7 +151,6 @@ describe('acceso al panel', () => {
 
   it.each([
     [401, 'invalid_credentials', es.auth.errors.credentials],
-    [401, 'mfa_required', es.auth.errors.mfa],
     [429, '', es.auth.errors.throttled],
     [500, '', es.auth.errors.generic],
   ])('un fallo %s %s se explica y borra la contraseña', async (loginStatus, loginCode, message) => {

@@ -8,16 +8,44 @@ from rest_framework.views import APIView
 
 from apps.tenancy.authentication import TenantSessionAuthentication
 
-from . import services
+from . import security, services
 from .authentication import IdentitySessionAuthentication
 from .throttles import LoginThrottle
 
 INVALID = {"code": "invalid_credentials", "message": "Credenciales no válidas."}
+MFA_ERRORS = {
+    "mfa_required": {"code": "mfa_required", "message": "Se requiere verificación en dos pasos."},
+    "mfa_invalid": {"code": "mfa_invalid", "message": "El código no es válido."},
+}
 
 
 class LoginSerializer(serializers.Serializer):
     email = serializers.EmailField(max_length=254)
     password = serializers.CharField(max_length=256, trim_whitespace=False)
+    code = serializers.CharField(max_length=20, required=False, allow_blank=True, default="")
+
+
+class CodeSerializer(serializers.Serializer):
+    code = serializers.CharField(max_length=20)
+
+
+class DisableMfaSerializer(serializers.Serializer):
+    password = serializers.CharField(max_length=256, trim_whitespace=False)
+    code = serializers.CharField(max_length=20)
+
+
+class MfaStatusSerializer(serializers.Serializer):
+    enabled = serializers.BooleanField()
+    recovery_left = serializers.IntegerField()
+
+
+class MfaSetupSerializer(serializers.Serializer):
+    secret = serializers.CharField()
+    uri = serializers.CharField()
+
+
+class RecoveryCodesSerializer(serializers.Serializer):
+    recovery_codes = serializers.ListField(child=serializers.CharField())
 
 
 class SelectSerializer(serializers.Serializer):
@@ -64,16 +92,17 @@ class LoginView(APIView):
         data = LoginSerializer(data=request.data)
         if not data.is_valid():
             return Response(INVALID, status=status.HTTP_401_UNAUTHORIZED)
-        result = services.authenticate(data.validated_data["email"], data.validated_data["password"])
+        result = services.authenticate(
+            data.validated_data["email"], data.validated_data["password"], data.validated_data["code"]
+        )
         if not result.ok:
-            if result.code == "mfa_required":
-                body = {"code": "mfa_required", "message": "Se requiere verificación en dos pasos."}
-            else:
-                body = INVALID
+            body = MFA_ERRORS.get(result.code, INVALID)
             return Response(body, status=status.HTTP_401_UNAUTHORIZED)
         session = request._request.session
         session.flush()  # sesión nueva: evita la fijación de sesión
         session["identity_id"] = str(result.identity_id)
+        session["session_version"] = result.session_version
+        session["mfa"] = result.mfa
         return Response({"memberships": services.list_memberships(result.identity_id)})
 
 
@@ -95,7 +124,9 @@ class SelectView(APIView):
                 status=status.HTTP_403_FORBIDDEN,
             )
         session = request._request.session
+        carried = {key: session.get(key) for key in ("session_version", "mfa")}
         session.flush()
+        session.update(carried)
         session["identity_id"] = str(identity_id)
         session["tenant_id"] = str(tenant_id)
         session["membership_id"] = str(membership_id)
@@ -143,4 +174,56 @@ class LogoutView(APIView):
     @extend_schema(request=None, responses={204: None})
     def post(self, request):
         request._request.session.flush()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class _MfaView(APIView):
+    """Gestión del propio segundo factor. No usa la transacción del restaurante: sus fallos deben guardarse."""
+
+    subscription_exempt = True
+    sessionless = True
+    authentication_classes = [IdentitySessionAuthentication]
+    permission_classes = [IsAuthenticated]
+
+
+class MfaView(_MfaView):
+    @extend_schema(responses={200: MfaStatusSerializer})
+    def get(self, request):
+        details = security.get(request.user.identity_id)
+        return Response({"enabled": details.mfa_enabled, "recovery_left": details.recovery_left})
+
+
+class MfaSetupView(_MfaView):
+    @extend_schema(request=None, responses={200: MfaSetupSerializer})
+    def post(self, request):
+        started = security.start_enrollment(request.user.identity_id)
+        if started is None:
+            return Response({"code": "mfa_already_enabled", "message": "Ya está activado."}, status=409)
+        return Response({"secret": started[0], "uri": started[1]})
+
+
+class MfaConfirmView(_MfaView):
+    throttle_classes = [LoginThrottle]
+
+    @extend_schema(request=CodeSerializer, responses={200: RecoveryCodesSerializer})
+    def post(self, request):
+        data = CodeSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        codes = security.confirm_enrollment(request.user.identity_id, data.validated_data["code"])
+        if codes is None:
+            return Response(MFA_ERRORS["mfa_invalid"], status=status.HTTP_400_BAD_REQUEST)
+        request._request.session["mfa"] = True  # acaba de demostrar el segundo factor
+        return Response({"recovery_codes": codes})
+
+
+class MfaDisableView(_MfaView):
+    throttle_classes = [LoginThrottle]
+
+    @extend_schema(request=DisableMfaSerializer, responses={204: None})
+    def post(self, request):
+        data = DisableMfaSerializer(data=request.data)
+        data.is_valid(raise_exception=True)
+        if not security.disable(request.user.identity_id, **data.validated_data):
+            return Response(INVALID, status=status.HTTP_400_BAD_REQUEST)
+        request._request.session["mfa"] = False
         return Response(status=status.HTTP_204_NO_CONTENT)

@@ -48,6 +48,8 @@ docker compose run --rm backend python manage.py provision_tenant --slug mi-loca
 
 El correo con el enlace de invitación se imprime en la consola. Con el frontend en marcha (`npm run dev`), abre ese enlace para definir la contraseña y entra por `http://localhost:5173/ingresar`.
 
+El propietario y el administrador deben activar la verificación en dos pasos (`/seguridad`) la primera vez que entran; sin ella no tienen permisos. Los correos de invitación y de recuperación se imprimen en `docker compose logs backend`.
+
 ### Si la base ya existía antes del aprovisionamiento
 
 El script de roles solo corre al crear el volumen. En un volumen anterior hay que crear lo nuevo una vez (o borrar el volumen):

@@ -21,6 +21,7 @@ RESOURCE_OF = {
     "/api/v1/employees/{membership_id}/pin/": lambda tenant: tenant.membership.id,
     "/api/v1/employees/{membership_id}/status/": lambda tenant: tenant.membership.id,
     "/api/v1/devices/{device_id}/revoke/": _device,
+    "/api/v1/employees/{membership_id}/invitation/": lambda tenant: tenant.membership.id,
 }
 
 

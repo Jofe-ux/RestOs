@@ -50,8 +50,8 @@ export function useSessionActions() {
   )
 
   const login = useCallback(
-    async (email: string, password: string) => {
-      const { memberships } = await apiPost<{ memberships: Membership[] }>('/api/v1/auth/login/', { email, password })
+    async (email: string, password: string, code = '') => {
+      const { memberships } = await apiPost<{ memberships: Membership[] }>('/api/v1/auth/login/', { email, password, code })
       // Con un solo restaurante no hay nada que elegir.
       if (memberships.length === 1) return select(memberships[0].membership_id)
       return reload()
@@ -76,7 +76,7 @@ export function errorKey(error: unknown): string {
   if (error instanceof ApiError) {
     if (error.status === 429) return 'auth.errors.throttled'
     if (error.code === 'invalid_credentials') return 'auth.errors.credentials'
-    if (error.code === 'mfa_required') return 'auth.errors.mfa'
+    if (error.code === 'mfa_invalid') return 'auth.errors.mfaInvalid'
     if (error.code === 'invalid_invitation') return 'auth.errors.invitation'
     if (error.code === 'membership_unavailable') return 'auth.errors.membership'
   }

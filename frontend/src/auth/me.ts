@@ -11,6 +11,7 @@ export interface Me {
   modules: string[]
   subscription_status: string | null
   branches: { id: string; name: string }[]
+  mfa_enrollment_required?: boolean
 }
 
 /** Permisos de la membresía activa. Solo sirven para mostrar u ocultar: el servidor verifica siempre. */

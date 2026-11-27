@@ -248,7 +248,40 @@ Al cambiar de restaurante o salir se descarta todo lo cargado en el navegador. L
 4. La duración de la sesión no se renueva con la actividad ni hay cierre por inactividad en pantalla.
 5. Los WebSockets no comprueban todavía la revocación de la terminal.
 
+## Bloque 9 — Segundo factor, recuperación e invitaciones (hecho)
+
+**Qué existe**
+
+| Pieza | Detalle |
+|---|---|
+| Segundo factor | TOTP para cuentas de restaurante, secreto cifrado, un código no sirve dos veces, 10 códigos de respaldo de un solo uso, activar y desactivar; obligatorio para propietario y administrador (P-17): sin él no tienen permisos |
+| Recuperación | `/auth/password/forgot/` responde siempre igual; enlace de 30 minutos y un solo uso; como máximo uno cada dos minutos; restablecer cierra todas las sesiones y conserva el segundo factor |
+| Sesiones | `session_version` por identidad: cambiar la contraseña o deshabilitar la cuenta cierra sus sesiones en la siguiente petición |
+| Invitaciones | Por correo desde «Usuarios y terminales», incluidos los roles globales según quién invita; reenvío que anula el enlace anterior |
+| Base de datos | La aplicación solo toca la seguridad mediante funciones `auth.*` |
+| Frontend | Código en el ingreso, `/recuperar`, `/restablecer`, `/seguridad`, invitación por correo |
+
+**Pruebas**: `tests/test_account_security.py` y `security.test.tsx`. Recorrido manual en el navegador (recuperación, contraseña nueva, redirección a activar el segundo factor, activación, invitación, 375 px) correcto el 2026-11-27.
+
+**Decisiones**
+
+| ID | Decisión | Motivo |
+|---|---|---|
+| D-45 | Sin segundo factor, propietario y administrador conservan la lectura de sus sucursales pero ningún permiso | Pueden activarlo sin quedar fuera |
+| D-46 | El correo de recuperación se envía en un hilo aparte | La demora no revela si la cuenta existe; con un `worker` pasará a una tarea |
+| D-47 | La clave TOTP se muestra como texto y enlace, sin código QR | No se añadió una librería de QR |
+| D-48 | El módulo TOTP pasó a `identity` y lo usa también la plataforma | Una sola implementación |
+
+**Límites y pendientes de este bloque**
+
+1. Sin código QR ni regeneración de códigos de respaldo (hay que desactivar y activar).
+2. Quien pierde el segundo factor y los códigos no tiene vía de recuperación: hace falta un procedimiento de soporte.
+3. Recuperación solo para cuentas de restaurante; el personal de plataforma no la tiene.
+4. Sin cambio de contraseña desde la sesión ni rechazo de contraseñas filtradas (SEGURIDAD §2.2).
+5. El correo sigue en consola (O-08); si el envío falla hay que pedir otro enlace.
+6. Quien tiene varias sucursales y un rol no global sigue sin permisos mientras el frontend no envíe `X-Branch-Id`.
+
 ## Siguientes bloques (orden propuesto)
 
-9. TOTP de restaurante, recuperación de contraseña e invitaciones de personal.
 10. Pantallas de superadministrador.
+11. Selector de sucursal, edición de roles y notificaciones; cierre de la fase 1 (pruebas con PgBouncer y revisión de criterios de salida).

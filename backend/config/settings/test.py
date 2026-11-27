@@ -21,3 +21,4 @@ CHANNEL_LAYERS = {
 }
 LOGIN_THROTTLE_RATE = "100000/min"  # una prueba dedicada la reduce con override_settings
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+ACCOUNT_EMAIL_IN_BACKGROUND = False

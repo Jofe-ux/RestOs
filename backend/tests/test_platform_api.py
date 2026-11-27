@@ -16,7 +16,8 @@ from psycopg import errors
 from rest_framework.test import APIClient
 
 from apps.billing.models import PlatformAuditLog, Subscription
-from apps.platform_admin import services, totp
+from apps.identity import totp
+from apps.platform_admin import services
 from apps.platform_admin.api.base import PlatformView
 from apps.platform_admin.models import PlatformUser
 from apps.platform_admin.permissions import PERMISSIONS, ROLE_PERMISSIONS

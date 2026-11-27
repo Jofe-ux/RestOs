@@ -41,6 +41,16 @@ export function SessionMenu() {
           <Icon name="swap_horiz" className="text-[22px]" />
         </Link>
       )}
+      {session.data?.via !== 'pin' && (
+        <Link
+          to="/seguridad"
+          aria-label={t('security.title')}
+          title={t('security.title')}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-on-surface-variant hover:bg-surface-container"
+        >
+          <Icon name="shield_lock" className="text-[22px]" />
+        </Link>
+      )}
       <button
         type="button"
         aria-label={t('auth.logout')}

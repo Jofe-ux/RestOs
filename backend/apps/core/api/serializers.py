@@ -19,3 +19,4 @@ class CurrentMemberSerializer(serializers.Serializer):
     branch_id = serializers.UUIDField(allow_null=True)
     branches = BranchSerializer(many=True)
     subscription_status = serializers.CharField(allow_null=True)
+    mfa_enrollment_required = serializers.BooleanField()

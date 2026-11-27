@@ -104,7 +104,10 @@
       "description": "Acceso para propietarios, administradores y personal de oficina.",
       "submit": "Ingresar",
       "invitationHint": "¿Tienes una invitación pendiente? Abre el enlace que recibiste por correo.",
-      "terminal": "Ingresar con PIN en este equipo"
+      "terminal": "Ingresar con PIN en este equipo",
+      "code": "Código de verificación",
+      "codeHint": "El de tu aplicación de autenticación o un código de respaldo.",
+      "forgot": "¿Olvidaste tu contraseña?"
     },
     "select": {
       "title": "Elige un restaurante",
@@ -134,11 +137,27 @@
     },
     "errors": {
       "credentials": "El correo o la contraseña no son válidos.",
-      "mfa": "Esta cuenta tiene verificación en dos pasos, que todavía no está disponible. Contacta con soporte.",
       "throttled": "Demasiados intentos. Espera un minuto y vuelve a probar.",
       "invitation": "La invitación no es válida o ya venció. Pide que te envíen una nueva.",
       "membership": "Ese restaurante ya no está disponible para tu cuenta.",
-      "generic": "No se pudo completar la operación. Revisa tu conexión y vuelve a intentarlo."
+      "generic": "No se pudo completar la operación. Revisa tu conexión y vuelve a intentarlo.",
+      "mfaInvalid": "El código no es válido. Usa el código actual de tu aplicación o un código de respaldo."
+    },
+    "forgot": {
+      "title": "Recuperar contraseña",
+      "description": "Te enviaremos un enlace temporal.",
+      "submit": "Enviar enlace",
+      "sent": "Si el correo está registrado, recibirás instrucciones en unos minutos. El enlace vence en 30 minutos."
+    },
+    "reset": {
+      "title": "Define una contraseña nueva",
+      "description": "Al guardarla se cerrarán todas tus sesiones.",
+      "submit": "Guardar contraseña",
+      "invalid": "El enlace no es válido o ya venció. Pide uno nuevo.",
+      "doneTitle": "Contraseña actualizada",
+      "done": "Ya puedes ingresar con tu contraseña nueva.",
+      "missingTitle": "Falta el enlace",
+      "missing": "Abre esta página desde el enlace que recibiste o pide uno nuevo."
     }
   },
   "subscription": {
@@ -210,6 +229,30 @@
       "DEL": "Delivery",
       "CON": "Contador",
       "AUD": "Auditor"
-    }
+    },
+    "invite": "Invitar por correo",
+    "sendInvitation": "Enviar invitación",
+    "invitationSent": "Invitación enviada.",
+    "resend": "Reenviar invitación",
+    "resent": "Invitación reenviada."
+  },
+  "security": {
+    "title": "Seguridad de la cuenta",
+    "description": "Verificación en dos pasos con una aplicación de autenticación.",
+    "required": "Como propietario o administrador debes activar la verificación en dos pasos para usar el panel.",
+    "start": "Activar verificación en dos pasos",
+    "scan": "Agrega esta clave en tu aplicación de autenticación (tipo «basada en tiempo») y escribe el código que muestre.",
+    "secret": "Clave secreta",
+    "openApp": "Abrir en la aplicación de autenticación",
+    "code": "Código de verificación",
+    "confirm": "Confirmar",
+    "recovery": "Guarda estos códigos de respaldo en un lugar seguro. Cada uno sirve una vez y no se volverán a mostrar.",
+    "recoveryList": "Códigos de respaldo",
+    "saved": "Ya los guardé",
+    "enabled": "Verificación en dos pasos activada. Códigos de respaldo disponibles: {{count}}.",
+    "disableHint": "Para desactivarla confirma tu contraseña y un código.",
+    "disable": "Desactivar",
+    "invalid": "La contraseña o el código no son válidos.",
+    "back": "Volver al panel"
   }
 }

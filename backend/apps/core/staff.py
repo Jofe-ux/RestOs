@@ -5,9 +5,11 @@ asignan por invitación, no aquí.
 """
 from __future__ import annotations
 
+from django.db import connection
 from rest_framework.exceptions import PermissionDenied
 
 from apps.audit.services import record, register_auditable
+from apps.tenancy.base import new_uuid
 
 from .access import Access
 from .catalog import ROLES, TENANT_SCOPE, defaults_for
@@ -62,7 +64,63 @@ def set_active(actor: Access, membership: Membership, active: bool) -> None:
     ensure_can_manage(actor, membership)
     if str(membership.pk) == str(getattr(actor, "membership_id", "")):
         raise PermissionDenied("No puedes darte de baja.")
+    if membership.status not in ("active", "suspended"):
+        raise PermissionDenied("Esta persona todavía no activó su acceso.")
     before = membership.status
     membership.status = "active" if active else "suspended"
     membership.save()
     record("employee.status", "Employee", membership.pk, before={"status": before}, after={"status": membership.status})
+
+
+def invitable_roles(actor: Access) -> tuple[str, ...]:
+    """Con correo: el propietario invita cualquier rol; el administrador, todos menos propietario (nota ¹)."""
+    if "PRO" in actor.role_codes:
+        return tuple(ROLES)
+    if "ADM" in actor.role_codes:
+        return tuple(code for code in ROLES if code != "PRO")
+    return BRANCH_MANAGER_ROLES if "ENC" in actor.role_codes else ()
+
+
+def invite_member(actor: Access, *, full_name: str, email: str, role_code: str, branch: Branch) -> Membership:
+    """Crea la membresía ``invited``. El correo y la identidad se completan al canjear la invitación."""
+    if role_code not in invitable_roles(actor):
+        raise PermissionDenied("No puedes asignar ese rol.")
+    if actor.branch_ids is not None and branch.pk not in actor.branch_ids:
+        raise PermissionDenied("No tienes acceso a esa sucursal.")
+    role = Role.objects.filter(base_code=role_code).first()
+    if role is None:
+        raise PermissionDenied("El rol no existe en este restaurante.")
+    email = email.strip().lower()
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "select 1 from memberships where lower(invited_email) = %s and status in ('invited', 'active', 'suspended')",
+            [email],
+        )
+        if cursor.fetchone():
+            raise AlreadyMember()
+    membership_id = new_uuid()
+    with connection.cursor() as cursor:
+        cursor.execute(
+            "insert into memberships (id, created_at, updated_at, display_name, status, invited_email, invited_at) "
+            "values (%s, now(), now(), %s, 'invited', %s, now())",
+            [membership_id, full_name, email],
+        )
+    membership = Membership.objects.get(pk=membership_id)
+    EmployeeProfile.objects.create(membership=membership, full_name=full_name)
+    MembershipBranchRole.objects.create(membership=membership, branch=branch, role=role)
+    record(
+        "employee.invite", "Employee", membership.pk, branch_id=branch.pk,
+        after={"full_name": full_name, "role": role_code, "branch": str(branch.pk), "status": "invited"},
+    )
+    return membership
+
+
+def ensure_can_invite(actor: Access, membership: Membership) -> None:
+    codes = set(MembershipBranchRole.objects.filter(membership=membership).values_list("role__base_code", flat=True))
+    branches = set(MembershipBranchRole.objects.filter(membership=membership).values_list("branch_id", flat=True))
+    if not codes or not codes <= set(invitable_roles(actor)) or (actor.branch_ids is not None and not branches <= actor.branch_ids):
+        raise PermissionDenied("No puedes gestionar a esta persona.")
+
+
+class AlreadyMember(Exception):
+    pass

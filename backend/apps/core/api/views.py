@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.billing.access import current_state, enabled_modules, enforce_limit
-from apps.core.access import request_access
+from apps.core.access import mfa_enrollment_required, request_access
 from apps.core.models import Branch, Membership
 
 from .serializers import BranchSerializer, CurrentMemberSerializer
@@ -57,5 +57,6 @@ class MeView(APIView):
             "branch_id": access.branch_id,
             "branches": branches,
             "subscription_status": current_state().status,
+            "mfa_enrollment_required": mfa_enrollment_required(request, access),
         }
         return Response(CurrentMemberSerializer(data).data)

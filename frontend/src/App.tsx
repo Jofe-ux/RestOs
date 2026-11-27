@@ -2,7 +2,9 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { AcceptInvitation } from './auth/AcceptInvitation'
 import { AppHome } from './auth/AppHome'
 import { Login } from './auth/Login'
+import { ForgotPassword, ResetPassword } from './auth/Password'
 import { RequireRestaurant } from './auth/RequireRestaurant'
+import { Security } from './auth/Security'
 import { SelectRestaurant } from './auth/SelectRestaurant'
 import { Terminal } from './auth/Terminal'
 import { Home } from './pages/Home'
@@ -20,6 +22,9 @@ export function App() {
       <Route path="/ingresar/restaurante" element={<SelectRestaurant />} />
       <Route path="/invitacion" element={<AcceptInvitation />} />
       <Route path="/terminal" element={<Terminal />} />
+      <Route path="/recuperar" element={<ForgotPassword />} />
+      <Route path="/restablecer" element={<ResetPassword />} />
+      <Route path="/seguridad" element={<Security />} />
       <Route
         path="/app"
         element={

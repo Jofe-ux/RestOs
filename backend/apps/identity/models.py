@@ -3,6 +3,7 @@
 El rol de aplicación no puede leer estas tablas; la autenticación usa las funciones ``auth.*``.
 """
 
+from django.contrib.postgres.fields import ArrayField
 from django.db import models
 
 from apps.tenancy.base import new_uuid
@@ -21,6 +22,9 @@ class Identity(models.Model):
     password_hash = models.CharField(max_length=256)
     mfa_secret_enc = models.TextField(blank=True, default="")
     mfa_enabled = models.BooleanField(default=False)
+    mfa_last_step = models.BigIntegerField(default=0, db_default=0)  # un código no sirve dos veces
+    mfa_recovery_hashes = ArrayField(models.CharField(max_length=64), null=True, blank=True)
+    session_version = models.PositiveIntegerField(default=1, db_default=1)  # cambiarla cierra todas las sesiones
     email_verified_at = models.DateTimeField(null=True, blank=True)
     status = models.CharField(max_length=16, choices=Status.choices, default=Status.ACTIVE)
     password_changed_at = models.DateTimeField(null=True, blank=True)

@@ -37,6 +37,7 @@ class EmployeeSerializer(serializers.Serializer):
 class EmployeeListSerializer(serializers.Serializer):
     employees = EmployeeSerializer(many=True)
     assignable_roles = serializers.ListField(child=serializers.CharField())
+    invitable_roles = serializers.ListField(child=serializers.CharField())
 
 
 class EmployeeInput(serializers.Serializer):
@@ -104,6 +105,7 @@ class EmployeeListView(APIView):
         data = {
             "employees": _employees(access, Membership.objects.order_by("display_name", "pk")),
             "assignable_roles": list(staff.assignable_roles(access)),
+            "invitable_roles": list(staff.invitable_roles(access)),
         }
         return Response(EmployeeListSerializer(data).data)
 

@@ -10,8 +10,8 @@ from django.db import transaction
 from django.utils import timezone
 
 from apps.billing.models import PlatformAuditLog
+from apps.identity import totp
 
-from . import totp
 from .models import PlatformUser
 
 DB = "platform"

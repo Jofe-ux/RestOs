@@ -70,7 +70,7 @@ function Staff({ me }: { me: Me }) {
   const key = ['employees', me.membership_id]
   const list = useQuery({
     queryKey: key,
-    queryFn: () => apiGet<{ employees: Employee[]; assignable_roles: string[] }>('/api/v1/employees/'),
+    queryFn: () => apiGet<{ employees: Employee[]; assignable_roles: string[]; invitable_roles: string[] }>('/api/v1/employees/'),
   })
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null)
   const [editing, setEditing] = useState<string | null>(null)
@@ -79,6 +79,7 @@ function Staff({ me }: { me: Me }) {
   const [busy, setBusy] = useState(false)
   const canCreate = me.permissions.includes('core.user.create')
   const roles = list.data?.assignable_roles ?? []
+  const invitable = list.data?.invitable_roles ?? []
   const role = form.role || roles[0] || ''
   const branch = form.branch_id || me.branches[0]?.id || ''
 
@@ -131,7 +132,17 @@ function Staff({ me }: { me: Me }) {
             <StatusChip tone={e.pin_blocked ? 'bad' : e.has_pin ? 'info' : 'mute'}>
               {t(e.pin_blocked ? 'users.blocked' : e.has_pin ? 'users.withPin' : 'users.noPin')}
             </StatusChip>
-            {canCreate && e.manageable && e.id !== me.membership_id && (
+            {canCreate && e.status === 'invited' && e.roles.every((r) => invitable.includes(r)) && (
+              <button
+                type="button"
+                className={plain}
+                disabled={busy}
+                onClick={() => void run(() => apiPost(`/api/v1/employees/${e.id}/invitation/`), t('users.resent'))}
+              >
+                {t('users.resend')}
+              </button>
+            )}
+            {canCreate && e.manageable && e.status !== 'invited' && e.id !== me.membership_id && (
               <>
                 <button type="button" className={plain} onClick={() => { setEditing(e.id); setPin('') }}>
                   {t('users.resetPin')}
@@ -179,7 +190,51 @@ function Staff({ me }: { me: Me }) {
           <button type="submit" className={primary} disabled={busy}>{t('users.create')}</button>
         </form>
       )}
+      {canCreate && invitable.length > 0 && <Invite roles={invitable} me={me} run={run} busy={busy} />}
     </Card>
+  )
+}
+
+function Invite({ roles, me, run, busy }: {
+  roles: string[]
+  me: Me
+  run: (action: () => Promise<unknown>, done: string) => Promise<boolean>
+  busy: boolean
+}) {
+  const { t } = useTranslation()
+  const [form, setForm] = useState({ full_name: '', email: '', role: '', branch_id: '' })
+  const role = form.role || (roles.includes('ADM') ? 'ADM' : roles[0])
+  const branch = form.branch_id || me.branches[0]?.id || ''
+
+  async function submit(event: FormEvent) {
+    event.preventDefault()
+    const body = { ...form, role, branch_id: branch }
+    if (await run(() => apiPost('/api/v1/employees/invitations/', body), t('users.invitationSent'))) {
+      setForm({ full_name: '', email: '', role: '', branch_id: '' })
+    }
+  }
+
+  return (
+    <form aria-label={t('users.invite')} onSubmit={(e) => void submit(e)} className="grid grid-cols-1 items-end gap-gutter sm:grid-cols-2 xl:grid-cols-5">
+      <h3 className="text-headline-sm sm:col-span-2 xl:col-span-5">{t('users.invite')}</h3>
+      <Labeled label={t('users.name')}>
+        <input className={input} required value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} />
+      </Labeled>
+      <Labeled label={t('auth.email')}>
+        <input className={input} type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+      </Labeled>
+      <Labeled label={t('users.role')}>
+        <select className={input} value={role} onChange={(e) => setForm({ ...form, role: e.target.value })}>
+          {roles.map((r) => <option key={r} value={r}>{t(`users.roles.${r}`)}</option>)}
+        </select>
+      </Labeled>
+      <Labeled label={t('users.branch')}>
+        <select className={input} value={branch} onChange={(e) => setForm({ ...form, branch_id: e.target.value })}>
+          {me.branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+        </select>
+      </Labeled>
+      <button type="submit" className={primary} disabled={busy}>{t('users.sendInvitation')}</button>
+    </form>
   )
 }
 

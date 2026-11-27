@@ -3,6 +3,8 @@ import uuid
 from rest_framework import authentication, exceptions
 from rest_framework.authentication import CSRFCheck
 
+from .security import check_identity_session
+
 
 class IdentityPrincipal:
     is_authenticated = True
@@ -22,6 +24,9 @@ class IdentitySessionAuthentication(authentication.BaseAuthentication):
         try:
             identity_id = uuid.UUID(str(session.get("identity_id")))
         except (ValueError, TypeError):
+            return None
+        if not check_identity_session(request._request):  # contraseña cambiada o cuenta deshabilitada
+            session.flush()
             return None
         check = CSRFCheck(lambda r: None)
         check.process_request(request)

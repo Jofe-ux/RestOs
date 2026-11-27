@@ -117,6 +117,7 @@ def api_client_for():
         session = SessionStore()
         session["tenant_id"] = str(tenant.id)
         session["membership_id"] = str((membership or tenant.membership).id)
+        session["mfa"] = True  # segundo factor ya verificado
         session.save()
         client.cookies["restoos_sid"] = session.session_key
         return client

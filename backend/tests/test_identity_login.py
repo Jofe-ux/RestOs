@@ -106,7 +106,7 @@ def test_un_acceso_correcto_reinicia_el_contador(make_identity):
     assert ident.failed_login_count == 0 and ident.last_login_at is not None
 
 
-def test_identidad_con_2fa_no_inicia_sesion_hasta_implementar_totp(make_identity):
+def test_identidad_con_2fa_pide_el_codigo(make_identity):
     ident = make_identity()
     Identity.objects.filter(pk=ident.pk).update(mfa_enabled=True)
     client = _client()
@@ -179,7 +179,7 @@ def test_identidad_deshabilitada_despues_del_login_no_puede_elegir_tenant(make_t
     client = _client()
     _login(client, ident.email)
     Identity.objects.filter(pk=ident.pk).update(status="disabled")
-    assert client.post(SELECT, {"membership_id": str(m.id)}, format="json").status_code == 403
+    assert client.post(SELECT, {"membership_id": str(m.id)}, format="json").status_code == 401  # la sesión queda revocada
 
 
 def test_membresia_suspendida_desaparece_de_la_lista_y_no_se_puede_elegir(make_tenant, make_identity, link, owner_conn):
@@ -283,7 +283,7 @@ def test_funciones_auth_endurecidas(owner_conn):
     nombres = {r[0] for r in rows}
     assert {"get_credentials", "list_memberships", "resolve_membership", "record_login_result", "sync_identity_membership"} <= nombres
     for nombre, secdef, owner, config in rows:
-        expected = "restoos_invitations" if nombre == "accept_invitation" else "restoos_auth"
+        expected = "restoos_invitations" if nombre in ("accept_invitation", "create_invitation") else "restoos_auth"
         assert secdef and owner == expected, nombre
         assert any("search_path=pg_catalog, pg_temp" in c for c in config), nombre
     for rol in ("restoos_platform", "public"):

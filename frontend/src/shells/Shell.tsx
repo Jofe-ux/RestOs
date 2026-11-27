@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { Navigate, NavLink, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useMe, visibleNav } from '../auth/me'
 import { SessionMenu } from '../auth/SessionMenu'
@@ -27,6 +27,8 @@ export function Shell({ groups, variant }: ShellProps) {
   const me = useMe().data
   // El panel del restaurante muestra solo lo permitido; el de superadmin aún es de muestra.
   const menu = dark ? groups : visibleNav(groups, me)
+  // Propietario y administrador activan el segundo factor antes de usar el panel (el servidor lo exige).
+  if (!dark && me?.mfa_enrollment_required) return <Navigate to="/seguridad" replace />
   const subtitle = dark ? t('shell.superadminSubtitle') : t('shell.restaurantSubtitle')
   return (
     <div className="min-h-screen bg-background text-on-surface" data-shell={variant}>

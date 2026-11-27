@@ -22,6 +22,7 @@ from apps.tenancy.context import tenant_context
 from apps.tenancy.models import Tenant
 
 from .conftest import sql_session
+from .test_account_security import enroll
 
 PASSWORD = "una-contrasena-larga-1"
 ACCEPT = "/api/v1/auth/invitations/accept/"
@@ -112,6 +113,7 @@ def test_flujo_de_punta_a_punta_invitacion_login_y_uso(plan, api_client_for):
     assert [m["name"] for m in login.json()["memberships"]] == ["Mi Local"]
     membership = login.json()["memberships"][0]["membership_id"]
     assert client.post("/api/v1/auth/select/", {"membership_id": membership}, format="json").status_code == 200
+    enroll(client)  # el propietario administra solo con el segundo factor
     branches = client.get("/api/v1/branches/").json()
     assert [b["name"] for b in branches] == ["Principal"]  # AC-F1: solo sus datos
     # el límite del plan rige: 2 sucursales

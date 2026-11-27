@@ -14,6 +14,7 @@ from __future__ import annotations
 import uuid
 from dataclasses import dataclass
 
+from django.conf import settings
 from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import BasePermission
 
@@ -79,8 +80,17 @@ def request_access(request) -> Access:
             )
         else:
             cached = effective_access(request.user.membership_id, branch_id)
+        if mfa_enrollment_required(request, cached):
+            cached = Access(frozenset(), cached.branch_id, cached.branch_ids, cached.role_codes)
         request._access = cached
     return cached
+
+
+def mfa_enrollment_required(request, access: Access) -> bool:
+    session = request._request.session
+    if not settings.MFA_REQUIRED_FOR_ADMINS or session.get("device_id"):  # el PIN ya excluye la administración
+        return False
+    return bool(access.role_codes & {"PRO", "ADM"}) and not session.get("mfa")
 
 
 class HasDeclaredPermission(BasePermission):
